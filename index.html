@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Funnel+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#141414;--ink:#f6f5f1;--ink2:#ebebe0;--dim:#f6f5f180;--mut:#8c8c8c;--line:#404040;--card:#292929;--acc:#e1ff2a;--pad:clamp(16px,5.56vw,80px);color-scheme:dark}
+:root{--bg:#141414;--ink:#f6f5f1;--ink2:#ebebe0;--dim:#f6f5f180;--mut:#8c8c8c;--line:#404040;--card:#292929;--acc:#e1ff2a;--pad:clamp(16px,5.56vw,80px);--out:cubic-bezier(.22,1,.36,1);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arimo,Arial,sans-serif;overflow-x:clip}
@@ -21,8 +21,9 @@ p{margin:0}
 .wrap{max-width:1440px;margin:0 auto}
 .fs{font-family:"Funnel Sans",Arimo,sans-serif}
 .band{padding-inline:var(--pad)}
-.rule{border-top:1px solid var(--line)}
-nav{display:flex;justify-content:space-between;align-items:center;height:60px;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5;background:#141414e6;backdrop-filter:blur(8px)}
+.rule{position:relative;padding-top:1px}
+.rule::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line);transform-origin:0 50%}
+nav{view-transition-name:nav;display:flex;justify-content:space-between;align-items:center;height:60px;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5;background:#141414e6;backdrop-filter:blur(8px)}
 nav a.on{color:var(--acc)}
 main[hidden]{display:none}
 
@@ -65,10 +66,8 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .c-a{grid-template-columns:750fr 500fr}.c-b{grid-template-columns:500fr 750fr}.c-c{grid-template-columns:repeat(3,minmax(0,1fr))}.c-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:flex;flex-direction:column;gap:12px}
 .card .im{border-radius:5px;overflow:hidden;background:var(--card);aspect-ratio:var(--ar,3/2)}
-.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .im img{transform:scale(1.03)}
-.card .n{font-size:18px;color:var(--ink)}
-.card:hover .n{color:var(--acc)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}
+.card .n{font-size:18px;color:var(--ink);transition:color .25s}
 .card .k{font-size:13px;color:var(--mut)}
 .c-a>.card:first-child .im,.c-b>.card:last-child .im{--ar:3/2}
 .c-a>.card:last-child .im,.c-b>.card:first-child .im{--ar:500/340}
@@ -123,8 +122,52 @@ footer .lk>div{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 @media(min-width:1440px){.mark{font-size:140px}}
 .copy{font-size:12px;color:var(--mut);padding-top:20px;padding-bottom:40px}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
+/* hover */
+nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--out),color .25s}
+.visit{background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 0 no-repeat #f6f5f10d;transition:background-size .4s var(--out),color .25s}
+.tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;background:var(--acc);color:#141414;border-radius:5px;padding:8px 12px;font:700 14px/1.1 "Funnel Sans",sans-serif;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .35s var(--out)}
+.tip.on{opacity:1;scale:1}
+@media(hover:hover) and (pointer:fine){
+ nav a:hover,.crumb a:hover,footer .info a:hover,.filters button:hover,.grid h2 a:hover{background-size:100% 1px}
+ .visit:hover{background-size:100% 100%;color:#141414}
+ .card:hover .n{color:var(--acc)}
+ .card:hover .im img{transform:scale(1.06) translate(calc(var(--mx,0)*-2%),calc(var(--my,0)*-2%))}
+}
+.visit:focus-visible{background-size:100% 100%;color:#141414}
+.card .im{transition:scale .3s var(--out)}
+.card:active .im{scale:.985}
+
+/* scroll reveals: text lifts, covers uncover, big titles rise, rules draw. JS removes rv/up once played */
+@media(prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--d,0s),transform .9s var(--out) var(--d,0s)}
+ .rv.in{opacity:1;transform:none}
+ .card.rv,.shot.rv{opacity:1;transform:none;transition:none}
+ .card.rv .im,.shot.rv{clip-path:inset(100% 0 0 round 5px);transition:clip-path 1s var(--out) var(--d,0s)}
+ .card.rv .im img{transform:scale(1.2);transition:transform 1.3s var(--out) var(--d,0s)}
+ .card.rv .im+div{opacity:0;transition:opacity .6s calc(var(--d,0s) + .35s)}
+ .card.rv.in .im,.shot.rv.in{clip-path:inset(0 0 0 round 5px)}
+ .card.rv.in .im img{transform:none}
+ .card.rv.in .im+div{opacity:1}
+ .up{clip-path:inset(-.1em -1em -.2em)}
+ .up>span{display:inline-block;transform:translateY(135%);transition:transform 1s var(--out) var(--d,0s)}
+ .up>span+span{transition-delay:calc(var(--d,0s) + .09s)}
+ .up.in>span{transform:none}
+ .rule::before{transform:scaleX(0);transition:transform 1.4s var(--out)}
+ .rule.in::before{transform:none}
+}
+
+/* page transitions */
+::view-transition{pointer-events:none}
+::view-transition-old(root){animation:vt-out .2s ease both}
+::view-transition-new(root){animation:vt-in .45s .05s ease both}
+/* filtering: only the cards move, the page around them holds still */
+.sorting::view-transition-old(root){animation:none;opacity:0}
+.sorting::view-transition-new(root){animation:none}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+::view-transition-group(*){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-group(cover){overflow:clip;border-radius:5px}
+::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;animation-duration:.4s}
 
 @media(max-width:1000px){
  .about{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
@@ -151,7 +194,7 @@ footer .lk>div{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
  h2{font-size:32px}
  .sw i{width:96px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.sub .first{transition:none}.card .im img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
 </style>
 </head>
 <body>
@@ -159,47 +202,47 @@ footer .lk>div{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 <nav class="band"><a href="#" id="n-home">maryna khanina</a><a href="#projects" id="n-proj">projects</a></nav>
 
 <main id="home">
- <section class="band hero"><h1>maryna khanina</h1><p class="tag">UX/UI &amp; Creative Designer</p></section>
+ <section class="band hero"><h1 class="up"><span>maryna</span> <span>khanina</span></h1><p class="tag">UX/UI &amp; Creative Designer</p></section>
  <section class="band sub"><span class="first">Веб-дизайнер з понад 2 роками досвіду, </span>спеціалізуюся на створенні сайтів та інтерфейсів з акцентом на зручність користувача.</section>
- <section class="band about rv">
-  <img src="img/photo.webp" alt="Марина Ханіна" width="300" height="380">
-  <div><p class="lbl">про мене</p><p class="l1">маю практику у проектуванні user flow, адаптивних веб-рішень і промо-лендингів, що допомагають брендам збільшувати охоплення й утримувати аудиторію. у графічному дизайні розробляю банери, пости, рекламні креативи та візуали для соціальних мереж і digital-кампаній, орієнтуючись на підвищення залучення та впізнаваності компанії.</p></div>
-  <div class="c2"><p class="l2">додатково володію навичками ретуші та фотообробки, створюю анімовану графіку для промо-матеріалів, роликів і відео.</p></div>
+ <section class="band about">
+  <img class="shot rv" src="img/photo.webp" alt="Марина Ханіна" width="300" height="380">
+  <div class="rv"><p class="lbl">про мене</p><p class="l1">маю практику у проектуванні user flow, адаптивних веб-рішень і промо-лендингів, що допомагають брендам збільшувати охоплення й утримувати аудиторію. у графічному дизайні розробляю банери, пости, рекламні креативи та візуали для соціальних мереж і digital-кампаній, орієнтуючись на підвищення залучення та впізнаваності компанії.</p></div>
+  <div class="c2 rv"><p class="l2">додатково володію навичками ретуші та фотообробки, створюю анімовану графіку для промо-матеріалів, роликів і відео.</p></div>
  </section>
- <section class="band rule row rv"><h3>досвід</h3>
-  <div class="ent"><p class="t">web дизайнер</p><p class="s">devpulse</p><p class="s">грудень 2024 – теперішній час</p><ul><li>розробка дизайна вебсайту компанії (devpulse.io), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul></div>
-  <div class="ent"><p class="t">графічний дизайнер</p><p class="s">noir atelier | kick (онлайн-магазин)</p><p class="s">липень 2022 – вересень 2024</p><ul><li>розробка та ведення соціальних мереж (instagram, facebook).</li><li>дизайн банерів, постів, сторіз та анімаційного контенту.</li><li>адаптація візуального контенту під фірмовий стиль бренду.</li></ul></div>
+ <section class="band rule row"><h3 class="rv">досвід</h3>
+  <div class="ent rv"><p class="t">web дизайнер</p><p class="s">devpulse</p><p class="s">грудень 2024 – теперішній час</p><ul><li>розробка дизайна вебсайту компанії (devpulse.io), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul></div>
+  <div class="ent rv"><p class="t">графічний дизайнер</p><p class="s">noir atelier | kick (онлайн-магазин)</p><p class="s">липень 2022 – вересень 2024</p><ul><li>розробка та ведення соціальних мереж (instagram, facebook).</li><li>дизайн банерів, постів, сторіз та анімаційного контенту.</li><li>адаптація візуального контенту під фірмовий стиль бренду.</li></ul></div>
  </section>
- <section class="band rule row rv"><h3>додаткова активність</h3>
-  <div class="ent"><p class="t">ux/ui дизайнер</p><p class="s" style="font-size:13px">(фріланс)</p><p class="s">вересень 2023 – теперішній час</p><ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul></div>
-  <div class="ent"><p class="t">волонтер-графічний дизайнер</p><p class="s">міжнародна організація "червоний хрест"</p><p class="s">2023</p><ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul></div>
+ <section class="band rule row"><h3 class="rv">додаткова активність</h3>
+  <div class="ent rv"><p class="t">ux/ui дизайнер</p><p class="s" style="font-size:13px">(фріланс)</p><p class="s">вересень 2023 – теперішній час</p><ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul></div>
+  <div class="ent rv"><p class="t">волонтер-графічний дизайнер</p><p class="s">міжнародна організація "червоний хрест"</p><p class="s">2023</p><ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul></div>
  </section>
- <section class="band rule row rv"><h3>education</h3>
-  <div class="ent"><p class="t">бакалавр з графічного дизайну</p><p class="s">it академія, одеса</p><p class="s">(грудень 2021 – березень 2025).</p></div>
-  <div class="ent"><p class="t">бакалавр з перекладу</p><p class="s">харківський національний університет імені в.н. каразіна</p><p class="s">(вересень 2020 – травень 2024).</p></div>
+ <section class="band rule row"><h3 class="rv">education</h3>
+  <div class="ent rv"><p class="t">бакалавр з графічного дизайну</p><p class="s">it академія, одеса</p><p class="s">(грудень 2021 – березень 2025).</p></div>
+  <div class="ent rv"><p class="t">бакалавр з перекладу</p><p class="s">харківський національний університет імені в.н. каразіна</p><p class="s">(вересень 2020 – травень 2024).</p></div>
  </section>
- <section class="band rule row rv"><h3>сертифікація</h3>
-  <div class="ent"><p class="t">social media marketing (2021)</p></div>
-  <div class="ent"><p class="t">official autodesk 3ds max та maya -<br>3d-моделювання (2024)</p></div>
+ <section class="band rule row"><h3 class="rv">сертифікація</h3>
+  <div class="ent rv"><p class="t">social media marketing (2021)</p></div>
+  <div class="ent rv"><p class="t">official autodesk 3ds max та maya -<br>3d-моделювання (2024)</p></div>
  </section>
- <section class="band rule row rv"><h3>мова</h3>
-  <div class="ent"><p class="t">українська</p><p class="s" style="font-size:13px">(рідна)</p></div>
-  <div class="ent"><p class="t">англійська</p><p class="s" style="font-size:13px">b2+</p></div>
+ <section class="band rule row"><h3 class="rv">мова</h3>
+  <div class="ent rv"><p class="t">українська</p><p class="s" style="font-size:13px">(рідна)</p></div>
+  <div class="ent rv"><p class="t">англійська</p><p class="s" style="font-size:13px">b2+</p></div>
  </section>
  <section class="band rule skills">
-  <h2>Hard Skills</h2>
-  <div class="hard rv" id="hard"></div>
-  <h2>Soft Skills</h2>
-  <div class="soft rv" id="soft"></div>
+  <h2 class="up"><span>Hard Skills</span></h2>
+  <div class="hard" id="hard"></div>
+  <h2 class="up"><span>Soft Skills</span></h2>
+  <div class="soft" id="soft"></div>
  </section>
  <section class="band grid">
-  <h2><a href="#projects">Projects</a></h2>
+  <h2 class="up"><span><a href="#projects">Projects</a></span></h2>
   <div id="home-cards" class="grid" style="padding:0"></div>
  </section>
 </main>
 
 <main id="projects" hidden>
- <section class="band"><h1 class="title">selected work</h1></section>
+ <section class="band"><h1 class="title up"><span>selected work</span></h1></section>
  <div class="band filters" id="filters" role="group" aria-label="Фільтр проєктів"></div>
  <section class="band grid"><div class="cards c-2" id="proj-cards"></div></section>
 </main>
@@ -214,10 +257,11 @@ footer .lk>div{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
    <div><b>socials</b><a href="https://www.instagram.com/163cm_e/">instagram</a><a href="https://www.behance.net/adbd60c7">behance</a><a href="https://www.linkedin.com/in/maryna-khanina-a3687a347/">linkedin</a></div>
   </div>
  </div>
- <p class="mark">maryna khanina</p>
+ <p class="mark up"><span>maryna</span> <span>khanina</span></p>
  <p class="copy">© 2026 maryna khanina. all rights reserved</p>
 </footer>
 </div>
+<div class="tip" id="tip" aria-hidden="true">view case</div>
 
 <script>
 {
@@ -971,21 +1015,26 @@ const src=k=>IMGS.has(k+'.webp')?'img/'+k+'.webp':null;
 const thumb=k=>src(k)||src(P[k].cover);
 const card=k=>{const s=thumb(k);return `<a class="card rv" href="#${k}"><div class="im">${s?`<img src="${s}" alt="${esc(NAMES[k])}" loading="lazy">`:''}</div><div><p class="n">${esc(NAMES[k])}</p><p class="k">${esc(P[k].meta[0][1])}</p></div></a>`};
 
-$('hard').innerHTML=HARD.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
-$('soft').innerHTML=SOFT.map((t,i)=>`<div><b>${i+1}</b><p>${t}</p></div>`).join('');
+$('hard').innerHTML=HARD.map(([a,b])=>`<div class="rv"><b>${a}</b><p>${b}</p></div>`).join('');
+$('soft').innerHTML=SOFT.map((t,i)=>`<div class="rv"><b>${i+1}</b><p>${t}</p></div>`).join('');
 const rows=[['c-a',['devpulse','fuarry']],['c-b',['moodtune','kick']],['c-c',['hootnotes','winzip','oishi']]];
 $('home-cards').innerHTML=rows.map(([c,ks])=>`<div class="cards ${c}">${ks.map(card).join('')}</div>`).join('');
 
 let filter='all';
+$('filters').innerHTML=FILTERS.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
 const drawProjects=()=>{
- $('filters').innerHTML=FILTERS.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
  $('proj-cards').innerHTML=ORDER.filter(k=>filter==='all'||TAGS[k].includes(filter)).map(card).join('');
- observe();
 };
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;drawProjects()});
+$('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.dataset.f===filter)return;filter=b.dataset.f;
+ for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);
+ const cards=()=>[...$('proj-cards').children];
+ transition(()=>cards().filter(onScreen).forEach(c=>name(c,'card-'+keyOf(c))),
+  ()=>{drawProjects();cards().forEach(c=>{settle(c);name(c,'card-'+keyOf(c))})},true);
+});
 
 const block=b=>{
- if(b.t==='cols')return `<div class="cols rv" style="grid-template-columns:repeat(${b.n},minmax(0,1fr))">${b.items.map(([l,t])=>`<div><p class="sm">${esc(l)}</p><p class="big">${esc(t)}</p></div>`).join('')}</div>`;
+ if(b.t==='cols')return `<div class="cols" style="grid-template-columns:repeat(${b.n},minmax(0,1fr))">${b.items.map(([l,t])=>`<div class="rv"><p class="sm">${esc(l)}</p><p class="big">${esc(t)}</p></div>`).join('')}</div>`;
  if(b.t==='card'){const s=b.img&&src(b.img);return `<div class="box rv"><p class="sm">${esc(b.label)}</p><div class="in"><p class="big">${esc(b.text)}</p>${s?`<img src="${s}" alt="" loading="lazy">`:''}</div></div>`}
  if(b.t==='text')return `<div class="ovw rv" style="padding:20px 0 0"><p class="sm">${esc(b.label)}</p><p class="big">${esc(b.text)}</p></div>`;
  if(b.t==='swatches')return `<div class="ovw rv" style="padding:0"><p class="sm">${esc(b.label)}</p><p class="big">${esc(b.text)}</p><div class="sw">${b.colors.map(c=>`<div><i style="background:${c}"></i>${c}</div>`).join('')}</div></div>`;
@@ -999,29 +1048,118 @@ const block=b=>{
 const drawCase=k=>{
  const p=P[k], cv=src(p.cover)||thumb(k);
  const others=ORDER.filter(x=>x!==k);const i=ORDER.indexOf(k);const nx=[1,2,3].map(d=>ORDER[(i+d)%ORDER.length]).filter(x=>x!==k);
- $('case').innerHTML=`<section class="band ph"><p class="crumb"><a href="#projects">projects</a><span>•</span><span>${esc(p.crumb)}</span></p><div class="h"><h1>${esc(p.title)}</h1>${p.visit?`<a class="visit" href="${p.visit}">visit website</a>`:''}</div></section>
+ $('case').innerHTML=`<section class="band ph"><p class="crumb"><a href="#projects">projects</a><span>•</span><span>${esc(p.crumb)}</span></p><div class="h"><h1 class="up"><span>${esc(p.title)}</span></h1>${p.visit?`<a class="visit" href="${p.visit}">visit website</a>`:''}</div></section>
  <section class="band cover"><div>${cv?`<img src="${cv}" alt="${esc(p.title)}">`:''}</div></section>
- <section class="band ovw"><p class="sm">project overview</p><p class="big">${esc(p.overview)}</p></section>
+ <section class="band ovw rv"><p class="sm">project overview</p><p class="big">${esc(p.overview)}</p></section>
  <section class="band rule meta" id="meta">${p.meta.map(([a,b])=>`<div><p class="sm">${esc(a)}</p><p data-t="${esc(b)}">${RM()?esc(b):''}</p></div>`).join('')}</section>
  <section class="band gal">${p.blocks.map(block).join('')}</section>
- <section class="band rule other"><h2>other projects</h2><div class="cards c-c">${nx.map(card).join('')}</div></section>`;
+ <section class="band rule other"><h2 class="up"><span>other projects</span></h2><div class="cards c-c">${nx.map(card).join('')}</div></section>`;
 };
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const observe=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+/* reveals: elements entering together play one after another */
+const settle=el=>el.classList.remove('rv','up');
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(({isIntersecting,target:el})=>{
+ if(!isIntersecting)return;
+ io.unobserve(el);
+ if(!el.matches('.rv,.up')){el.classList.add('in');return}
+ const d=Math.min(n++,5)*.08;
+ el.style.setProperty('--d',d+'s');el.classList.add('in');
+ setTimeout(()=>{settle(el);el.classList.remove('in');el.style.removeProperty('--d')},d*1000+1500);
+})},{rootMargin:'0px 0px -8% 0px'});
+const observe=()=>document.querySelectorAll('.rv:not(.in),.up:not(.in),.rule:not(.in)').forEach(el=>io.observe(el));
 
-const route=()=>{
- const h=location.hash.slice(1);
- const view=P[h]?'case':h==='projects'?'projects':'home';
+/* page transitions: the clicked cover grows into the case cover, and shrinks back on return */
+const onScreen=el=>{const r=el.getBoundingClientRect();return r.height>0&&r.bottom>60&&r.top<innerHeight};
+const keyOf=c=>c.getAttribute('href').slice(1);
+let named=[],run=0;
+const name=(el,n)=>{el.style.viewTransitionName=n;named.push(el)};
+const unname=()=>{named.forEach(el=>el.style.viewTransitionName='');named=[]};
+const transition=(before,update,sorting=false)=>{
+ if(!document.startViewTransition||RM()){update();unname();observe();return}
+ const id=++run;
+ document.documentElement.classList.toggle('sorting',sorting);
+ unname();before();
+ const t=document.startViewTransition(async()=>{unname();await update();observe()});
+ t.ready.catch(()=>{});
+ t.finished.catch(()=>{}).finally(()=>{if(id===run)unname()});
+};
+const ready=img=>{if(!img)return;img.loading='eager';return Promise.race([img.decode().catch(()=>{}),new Promise(r=>setTimeout(r,300))])};
+
+const hash=()=>location.hash.slice(1);
+const viewOf=h=>P[h]?'case':h==='projects'?'projects':'home';
+const scrolls={};
+let cur=hash();
+history.scrollRestoration='manual';
+
+const route=y=>{
+ const h=cur, view=viewOf(h);
  for(const m of ['home','projects','case'])$(m).hidden=m!==view;
  if(view==='case'){drawCase(h);metaIo.observe($('meta'))}
  if(view==='projects')drawProjects();
  $('n-home').classList.toggle('on',view==='home');
  $('n-proj').classList.toggle('on',view==='projects');
  document.title=view==='case'?P[h].title+' — Maryna Khanina':'Maryna Khanina — portfolio';
- window.scrollTo(0,0);
- observe();
+ scrollTo({top:y||0,behavior:'instant'});
+ /* coming back: what was already seen stays in place instead of replaying */
+ if(y!==undefined)$(view).querySelectorAll('.rv,.up').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)settle(el)});
 };
+const go=(h,{from,back,instant}={})=>{
+ const prev=cur;cur=h;
+ hideTip();
+ const update=async()=>{
+  route(back?scrolls[h]||0:undefined);
+  if(viewOf(h)==='home'&&!back)typeIo.observe(first);
+  const el=P[h]?$('case').querySelector('.cover div'):P[prev]&&$(viewOf(h)).querySelector(`.card[href="#${prev}"] .im`);
+  if(!el||!onScreen(el))return;
+  const c=el.closest('.card');if(c)settle(c);
+  if(!instant&&!RM()&&document.startViewTransition){await ready(el.querySelector('img'));if(cur===h)name(el,'cover')}
+ };
+ if(instant){update().then(observe);return}
+ transition(()=>{
+  const el=from?from.querySelector('.im'):P[prev]&&$('case').querySelector('.cover div');
+  if(el&&onScreen(el))name(el,'cover');
+ },update);
+};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ const h=a.getAttribute('href').slice(1);
+ if(h===cur){scrollTo({top:0});return}
+ scrolls[cur]=scrollY;
+ history.pushState(null,'','#'+h);
+ go(h,{from:a.closest('.card')});
+});
+addEventListener('popstate',e=>{
+ const h=hash();if(h===cur)return;
+ scrolls[cur]=scrollY;
+ go(h,{back:true,instant:e.hasUAVisualTransition});
+});
+
+/* pointer: the cover leans towards the cursor, a label follows it */
+const tip=$('tip');let px=0,py=0,tx=0,ty=0,over=null,raf=0;
+const follow=()=>{
+ tx+=(px-tx)*.2;ty+=(py-ty)*.2;
+ tip.style.translate=`${Math.min(tx+16,innerWidth-tip.offsetWidth-8)}px ${Math.min(ty+16,innerHeight-tip.offsetHeight-8)}px`;
+ raf=over||Math.abs(px-tx)>.5?requestAnimationFrame(follow):0;
+};
+const hideTip=()=>{over=null;tip.classList.remove('on')};
+const point=t=>{
+ const im=t&&t.closest&&t.closest('.card .im');
+ if(!im){if(over)hideTip();return}
+ if(im!==over){if(!over&&!raf){tx=px;ty=py}over=im;tip.classList.add('on');if(!raf)raf=requestAnimationFrame(follow)}
+ const r=im.getBoundingClientRect();
+ im.style.setProperty('--mx',((px-r.left)/r.width-.5).toFixed(3));
+ im.style.setProperty('--my',((py-r.top)/r.height-.5).toFixed(3));
+};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;point(e.target)},{passive:true});
+ addEventListener('scroll',()=>{if(over)point(document.elementFromPoint(px,py))},{passive:true});
+ document.documentElement.addEventListener('pointerleave',hideTip);
+}
+/* fetch a case cover as soon as its card is hovered or touched */
+document.addEventListener('pointerover',e=>{const c=e.target.closest('.card');const s=c&&src(P[keyOf(c)].cover);if(s)new Image().src=s});
+
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const typeText=(el,full,speed,cb)=>{let i=0;el.textContent='';el.classList.add('typing');
  const step=()=>{el.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,speed);else{el.classList.remove('typing');cb&&cb()}};setTimeout(step,150)};
@@ -1029,17 +1167,16 @@ const metaIo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)re
  if(RM())return;const ps=[...e.target.querySelectorAll('[data-t]')];
  const next=j=>{if(j<ps.length)typeText(ps[j],ps[j].dataset.t,60,()=>next(j+1))};next(0)}),{threshold:.5});
 const first=document.querySelector('.sub .first'), full=first.textContent;
-const type=()=>{
+let typing=0;
+const type=()=>{const id=++typing;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){first.classList.add('done');return}
- let i=0;first.textContent='';first.classList.remove('done');first.classList.add('typing');
- const step=()=>{first.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,45);else{first.classList.remove('typing');first.classList.add('done')}};
+ let i=0;first.textContent=full;first.style.minHeight=first.offsetHeight+'px';first.textContent='';first.classList.remove('done');first.classList.add('typing');
+ const step=()=>{if(id!==typing)return;first.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,45);else{first.classList.remove('typing');first.classList.add('done');first.style.minHeight=''}};
  setTimeout(step,200);
 };
 const typeIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){typeIo.unobserve(first);type()}}),{threshold:.6});
 typeIo.observe(first);
-addEventListener('hashchange',()=>{if(location.hash.slice(1)===''||location.hash==='#'){typeIo.observe(first)}});
-addEventListener('hashchange',route);
-route();
+route();observe();
 }
 </script>
 </body>
