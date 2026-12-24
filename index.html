@@ -41,17 +41,19 @@ main[hidden]{display:none}
 .lbl{font-weight:700;font-size:20px;color:var(--mut)}
 .about .l1{font-size:24px;line-height:1.3;margin-top:12px}
 .about .l2{font-size:24px;line-height:1.3;color:var(--dim);padding-top:38px}
-/* experience tiles. Rows split 6/3/3, 7/5, 5/7, 3/3/6. Three text sizes: figures 64, titles 28, the rest 16 */
-.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:12px;padding-top:40px;padding-bottom:70px}
+/* experience tiles. Rows split 6/3/3, 7/5, 5/7, 6/6, 6/6. Three text sizes: figures 64, titles 28, the rest 16 */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;padding-top:40px;padding-bottom:70px}
 .tile{--cap:#a9a9a6;position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:20px;padding:24px;font-size:16px;line-height:1.4;color:var(--ink2);transition:background-color .35s,color .35s}
 .tile.light{--cap:#5c5c55;background:var(--ink2);color:#141414}
 .tile.lime{--cap:#141414;background:var(--acc);color:#141414}
 .half{grid-column:span 6}.q{grid-column:span 3}.wide{grid-column:span 7}.slim{grid-column:span 5}
-@media(min-width:1001px){.wide.right{grid-column:6/13}.slim.left{grid-column:1/6}}
 .tile .top,.tile .org{color:var(--cap);transition:color .35s}
 .tile .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;margin-bottom:28px}
 .tile h3{margin:0;font-size:28px;line-height:1.15;font-weight:400;letter-spacing:-.02em}
 .tile .org{margin-top:8px}
+.tile a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tile a:hover{color:inherit;text-decoration-thickness:2px}
+.tile a:focus-visible{outline-color:currentColor}
 .tile ul{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .tile .num{font-size:64px;line-height:1;letter-spacing:-.04em;margin-top:auto;padding-bottom:8px}
 .half.lime,.tiles>.q{min-height:210px}
@@ -195,7 +197,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 }
 @media(max-width:1000px){
  .tiles>*{grid-column:span 6}
- .tiles>.half{grid-column:1/-1}
+ .tiles>:is(div.half,.solo){grid-column:1/-1}
  .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .certs .tile{grid-template-columns:minmax(0,1fr)}
  .certs .num{padding-bottom:8px}
@@ -210,7 +212,6 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .tiles{gap:10px}
  .tiles>*{grid-column:1/-1}
  .tiles>div.q{grid-column:span 6;min-height:170px}
- .tiles>article.q{min-height:0}
  .certs{grid-template-columns:minmax(0,1fr);gap:10px}
  .tile{padding:20px}
  .tile .num{font-size:min(48px,12.8vw)}
@@ -243,16 +244,17 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
   <div class="tile half lime rv"><p class="top">досвід</p><p class="num">2+</p><p>роки досвіду</p><svg class="arr" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56 54 10M16 10h38v38"/></svg></div>
   <div class="tile q rv"><p class="top">мова</p><p class="num">рідна</p><p>українська</p></div>
   <div class="tile q light rv"><p class="top">мова</p><p class="num">b2+</p><p>англійська</p></div>
-  <article class="tile wide light rv"><p class="top"><span>досвід</span><span>грудень 2024 – теперішній час</span></p><h3>web дизайнер</h3><p class="org">devpulse</p><ul><li>розробка дизайна вебсайту компанії (devpulse.io), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul></article>
+  <article class="tile wide light rv"><p class="top"><span>досвід</span><span>грудень 2024 – теперішній час</span></p><h3>web дизайнер</h3><p class="org"><a href="https://devpulse.com">devpulse.com</a></p><ul><li>розробка дизайна вебсайту компанії (devpulse.com), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul></article>
+  <article class="tile slim rv"><p class="top"><span>досвід</span><span>2026</span></p><h3>web дизайнер</h3><p class="org"><a href="https://www.corel.com/en/">corel corporation</a> (winzip)</p><ul><li>редизайн застосунку winzip system utilities зі збереженням структури та функцій.</li><li>розробка концепцій у світлій і темній темах.</li><li>фінальний дизайн у стилі windows 11.</li></ul></article>
   <article class="tile slim rv"><p class="top"><span>досвід</span><span>липень 2022 – вересень 2024</span></p><h3>графічний дизайнер</h3><p class="org">noir atelier | kick (онлайн-магазин)</p><ul><li>розробка та ведення соціальних мереж (instagram, facebook).</li><li>дизайн банерів, постів, сторіз та анімаційного контенту.</li><li>адаптація візуального контенту під фірмовий стиль бренду.</li></ul></article>
-  <article class="tile wide right rv"><p class="top"><span>додаткова активність</span><span>вересень 2023 – теперішній час</span></p><h3>ux/ui дизайнер</h3><p class="org">(фріланс)</p><ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul></article>
-  <article class="tile slim left rv"><p class="top"><span>додаткова активність</span><span>2023</span></p><h3>волонтер-графічний дизайнер</h3><p class="org">міжнародна організація "червоний хрест"</p><ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul></article>
-  <article class="tile q rv"><p class="top"><span>education</span><span>грудень 2021 – березень 2025</span></p><h3>бакалавр з графічного дизайну</h3><p class="org">it академія, одеса</p></article>
-  <article class="tile q rv"><p class="top"><span>education</span><span>вересень 2020 – травень 2024</span></p><h3>бакалавр з перекладу</h3><p class="org">харківський національний університет імені в.н. каразіна</p></article>
+  <article class="tile wide rv"><p class="top"><span>додаткова активність</span><span>вересень 2023 – теперішній час</span></p><h3>ux/ui дизайнер</h3><p class="org">(фріланс)</p><ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul></article>
+  <article class="tile half solo rv"><p class="top"><span>додаткова активність</span><span>2023</span></p><h3>волонтер-графічний дизайнер</h3><p class="org">міжнародна організація "червоний хрест"</p><ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul></article>
   <div class="half certs">
   <div class="tile rv"><p class="top">сертифікація</p><p class="num">2021</p><p>social media marketing</p></div>
   <div class="tile light rv"><p class="top">сертифікація</p><p class="num">2024</p><p>official autodesk 3ds max та maya - 3d&#8209;моделювання</p></div>
   </div>
+  <article class="tile half rv"><p class="top"><span>education</span><span>грудень 2021 – березень 2025</span></p><h3>бакалавр з графічного дизайну</h3><p class="org">it академія, одеса</p></article>
+  <article class="tile half rv"><p class="top"><span>education</span><span>вересень 2020 – травень 2024</span></p><h3>бакалавр з перекладу</h3><p class="org">харківський національний університет імені в.н. каразіна</p></article>
  </section>
  <section class="band rule skills">
   <h2 class="up"><span>Hard Skills</span></h2>
