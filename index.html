@@ -36,39 +36,20 @@ main[hidden]{display:none}
 .sub .first.done{color:var(--acc)}
 .typing::after{content:"";display:inline-block;width:.06em;height:.85em;margin-left:.04em;vertical-align:-.05em;background:currentColor;animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-/* about: bento tiles, 12 columns on desktop, 6 on tablet, 2 on phone */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:12px;padding-top:20px;padding-bottom:70px}
-.tile{--cap:#a9a9a6;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--card);color:var(--ink2);border-radius:20px;padding:24px}
-.tile.light{--cap:#5c5c55;background:var(--ink2);color:#141414}
-.tile.lime{--cap:#141414;background:var(--acc);color:#141414}
-.tile .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:15px;line-height:1.3;color:var(--cap);padding-bottom:28px}
-.tile h3{margin:0;font:400 clamp(28px,2.8vw,40px)/1.05 "Funnel Sans",Arimo,sans-serif;letter-spacing:-.03em;text-wrap:balance}
-.tile .org{font-size:17px;line-height:1.35;color:var(--cap);margin-top:8px}
-.tile ul{list-style:none;margin:auto 0 0;padding:28px 0 0;font-size:16px;line-height:1.4}
-.tile li{break-inside:avoid;padding-bottom:10px}
-.tile li:last-child{padding-bottom:0}
-.num{font:400 clamp(36px,3.4vw,48px)/1 "Funnel Sans",Arimo,sans-serif;letter-spacing:-.04em;margin-top:auto}
-.cap{font-size:17px;line-height:1.3;color:var(--cap);margin-top:6px}
-.t-photo{--r:20px;grid-column:span 4;grid-row:span 2;padding:0}
-.t-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.t-about{grid-column:span 8}
-.t-about .l1{font-size:clamp(19px,1.67vw,24px);line-height:1.35}
-.t-about .l2{font-size:17px;line-height:1.45;color:var(--cap);margin-top:20px;max-width:62ch}
-.t-years{grid-column:span 4;min-height:200px}
-.t-years .num{font-size:clamp(88px,8.4vw,120px);line-height:.8;margin-bottom:10px}
-.star{position:absolute;right:-22px;top:-22px;width:170px;transform:rotate(14deg);transition:transform 1s var(--out);fill:#141414;stroke:#141414;stroke-width:6;stroke-linejoin:round}
-.star .st{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-dasharray:6 4}
-.t-lang{grid-column:span 2}
-.t-dev{grid-column:span 7}.t-kick{grid-column:span 5}
-.t-free{grid-column:5/13}.t-cross{grid-column:1/5}
-.t-dev ul,.t-free ul{columns:2;column-gap:32px}
-.t-edu{grid-column:span 4}
-.t-edu h3{margin-top:auto;font-size:clamp(26px,2.3vw,32px)}
-.t-certs{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
-.t-certs .tile{flex:1}
-.t-certs .top{padding-bottom:16px}
-.cert{display:flex;align-items:center;gap:20px;margin-top:auto;font-size:16px;line-height:1.3}
-.cert .num{margin:0;flex:none}
+.about{display:grid;grid-template-columns:300px minmax(0,413px) minmax(0,1fr);gap:40px;padding-top:20px;padding-bottom:60px}
+.about img{width:300px;height:380px;object-fit:cover;border-radius:5px}
+.lbl{font-weight:700;font-size:20px;color:var(--mut)}
+.about .l1{font-size:24px;line-height:1.3;margin-top:12px}
+.about .l2{font-size:24px;line-height:1.3;color:var(--dim);padding-top:38px}
+/* experience tiles: one module (half or quarter width), one title size (24px), everything else 16px */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:40px;padding-bottom:70px}
+.tile{grid-column:span 2;background:var(--card);border-radius:5px;padding:24px;font-size:16px;line-height:1.4;color:var(--ink2);transition:background-color .35s,color .35s}
+.tile.q{grid-column:span 1}
+.tile .top,.tile .org{color:#a9a9a6;transition:color .35s}
+.tile .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;margin-bottom:24px}
+.tile h3{margin:0;font-size:24px;line-height:1.3;font-weight:400}
+.tile .org{margin-top:4px}
+.tile ul{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .skills{padding-top:60px;padding-bottom:70px;display:flex;flex-direction:column;gap:40px}
 h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .hard>div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:center;min-height:110px;padding:20px 24px;border-radius:5px}
@@ -152,7 +133,8 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 @media(hover:hover) and (pointer:fine){
  nav a:hover,.crumb a:hover,footer .info a:hover,.filters button:hover,.grid h2 a:hover{background-size:100% 1px}
  .visit:hover{background-size:100% 100%;color:#141414}
- .t-years:hover .star{transform:rotate(86deg)}
+ .tile:hover{background-color:var(--acc);color:#000}
+ .tile:hover :is(.top,.org){color:#000}
  .hard>div:hover{background-color:var(--acc)}
  .hard>div:hover :is(b,p){color:#000}
  .card:hover .n{color:var(--acc)}
@@ -169,10 +151,10 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--d,0s),transform .9s var(--out) var(--d,0s)}
  .rv.in{opacity:1;transform:none}
  .card.rv,.shot.rv{opacity:1;transform:none;transition:none}
- .card.rv .im,.shot.rv{clip-path:inset(100% 0 0 round var(--r,5px));transition:clip-path 1s var(--out) var(--d,0s)}
+ .card.rv .im,.shot.rv{clip-path:inset(100% 0 0 round 5px);transition:clip-path 1s var(--out) var(--d,0s)}
  .card.rv .im img{transform:scale(1.2);transition:transform 1.3s var(--out) var(--d,0s)}
  .card.rv .im+div{opacity:0;transition:opacity .6s calc(var(--d,0s) + .35s)}
- .card.rv.in .im,.shot.rv.in{clip-path:inset(0 0 0 round var(--r,5px))}
+ .card.rv.in .im,.shot.rv.in{clip-path:inset(0 0 0 round 5px)}
  .card.rv.in .im img{transform:none}
  .card.rv.in .im+div{opacity:1}
  .up{clip-path:inset(-.1em -1em -.2em)}
@@ -196,27 +178,20 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 ::view-transition-group(cover){overflow:clip;border-radius:5px}
 ::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;animation-duration:.4s}
 
-@media(max-width:1100px){
- .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
- .t-photo,.t-about,.t-kick,.t-cross,.t-edu{grid-column:span 3;grid-row:auto}
- .t-years,.t-lang{grid-column:span 2}
- .t-dev,.t-free,.t-certs{grid-column:span 6}
- .t-certs{flex-direction:row}
- .star{width:120px}
-}
 @media(max-width:1000px){
+ .about{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+ .about .c2{grid-column:2}
+ .about img{width:100%;height:auto;aspect-ratio:300/380}
+ .tile.q{grid-column:span 2}
  .hard>div{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px}
  .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 }
 @media(max-width:700px){
- .soft,.cards,.c-a,.c-b,.c-c,.c-2,.cols{grid-template-columns:minmax(0,1fr)!important}
- .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .bento>*{grid-column:span 2}
- .bento>.t-lang{grid-column:span 1}
- .t-photo{aspect-ratio:760/956}
- .t-dev ul,.t-free ul{columns:1}
- .t-certs{flex-direction:column;gap:10px}
- .tile{padding:20px}
+ .about,.soft,.cards,.c-a,.c-b,.c-c,.c-2,.cols{grid-template-columns:minmax(0,1fr)!important}
+ .about .c2{grid-column:auto}
+ .about .l1,.about .l2{font-size:19px}.about .l2{padding-top:0}
+ .about img{max-width:300px}
+ .tile,.tile.q{grid-column:1/-1;padding:20px}
  .hard>div{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0}
  .hard p,.soft p{font-size:17px}
  .card .im{--ar:3/2!important}
@@ -227,7 +202,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  h2{font-size:32px}
  .sw i{width:96px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.star,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
 </style>
 </head>
 <body>
@@ -237,39 +212,22 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 <main id="home">
  <section class="band hero"><h1 class="up"><span>maryna</span> <span>khanina</span></h1><p class="tag">UX/UI &amp; Creative Designer</p></section>
  <section class="band sub"><span class="first">Веб-дизайнер з понад 2 роками досвіду, </span>спеціалізуюся на створенні сайтів та інтерфейсів з акцентом на зручність користувача.</section>
- <section class="band bento">
-  <div class="tile t-photo shot rv"><img src="img/photo.webp" alt="Марина Ханіна"></div>
-  <div class="tile t-about rv"><p class="top">про мене</p><p class="l1">маю практику у проектуванні user flow, адаптивних веб-рішень і промо-лендингів, що допомагають брендам збільшувати охоплення й утримувати аудиторію. у графічному дизайні розробляю банери, пости, рекламні креативи та візуали для соціальних мереж і digital-кампаній, орієнтуючись на підвищення залучення та впізнаваності компанії.</p><p class="l2">додатково володію навичками ретуші та фотообробки, створюю анімовану графіку для промо-матеріалів, роликів і відео.</p></div>
-  <div class="tile t-years lime rv"><p class="num">2+</p><p class="cap">роки досвіду</p>
-   <svg class="star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0-50 14.7-20.2 47.6-15.5 23.8 7.7 29.4 40.5 0 25-29.4 40.5-23.8 7.7-47.6-15.5-14.7-20.2Z"/><path class="st" d="M0-50 14.7-20.2 47.6-15.5 23.8 7.7 29.4 40.5 0 25-29.4 40.5-23.8 7.7-47.6-15.5-14.7-20.2Z" transform="scale(.8)"/></svg></div>
-  <div class="tile t-lang rv"><p class="top">мова</p><p class="num">рідна</p><p class="cap">українська</p></div>
-  <div class="tile t-lang light rv"><p class="top">мова</p><p class="num">b2+</p><p class="cap">англійська</p></div>
-  <article class="tile t-dev light rv">
-   <p class="top"><span>досвід</span><span>грудень 2024 – теперішній час</span></p>
-   <h3>web дизайнер</h3><p class="org">devpulse</p>
-   <ul><li>розробка дизайна вебсайту компанії (devpulse.io), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul>
-  </article>
-  <article class="tile t-kick rv">
-   <p class="top"><span>досвід</span><span>липень 2022 – вересень 2024</span></p>
-   <h3>графічний дизайнер</h3><p class="org">noir atelier | kick (онлайн-магазин)</p>
-   <ul><li>розробка та ведення соціальних мереж (instagram, facebook).</li><li>дизайн банерів, постів, сторіз та анімаційного контенту.</li><li>адаптація візуального контенту під фірмовий стиль бренду.</li></ul>
-  </article>
-  <article class="tile t-free rv">
-   <p class="top"><span>додаткова активність</span><span>вересень 2023 – теперішній час</span></p>
-   <h3>ux/ui дизайнер</h3><p class="org">(фріланс)</p>
-   <ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul>
-  </article>
-  <article class="tile t-cross rv">
-   <p class="top"><span>додаткова активність</span><span>2023</span></p>
-   <h3>волонтер-графічний дизайнер</h3><p class="org">міжнародна організація "червоний хрест"</p>
-   <ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul>
-  </article>
-  <div class="tile t-edu rv"><p class="top"><span>education</span><span>грудень 2021 – березень 2025</span></p><h3>бакалавр з графічного дизайну</h3><p class="org">it академія, одеса</p></div>
-  <div class="tile t-edu rv"><p class="top"><span>education</span><span>вересень 2020 – травень 2024</span></p><h3>бакалавр з перекладу</h3><p class="org">харківський національний університет імені в.н. каразіна</p></div>
-  <div class="t-certs">
-   <div class="tile rv"><p class="top">сертифікація</p><div class="cert"><p class="num">2021</p><p>social media marketing</p></div></div>
-   <div class="tile light rv"><p class="top">сертифікація</p><div class="cert"><p class="num">2024</p><p>official autodesk 3ds max та maya - 3d-моделювання</p></div></div>
-  </div>
+ <section class="band about">
+  <img class="shot rv" src="img/photo.webp" alt="Марина Ханіна" width="300" height="380">
+  <div class="rv"><p class="lbl">про мене</p><p class="l1">маю практику у проектуванні user flow, адаптивних веб-рішень і промо-лендингів, що допомагають брендам збільшувати охоплення й утримувати аудиторію. у графічному дизайні розробляю банери, пости, рекламні креативи та візуали для соціальних мереж і digital-кампаній, орієнтуючись на підвищення залучення та впізнаваності компанії.</p></div>
+  <div class="c2 rv"><p class="l2">додатково володію навичками ретуші та фотообробки, створюю анімовану графіку для промо-матеріалів, роликів і відео.</p></div>
+ </section>
+ <section class="band rule tiles">
+  <article class="tile rv"><p class="top"><span>досвід</span><span>грудень 2024 – теперішній час</span></p><h3>web дизайнер</h3><p class="org">devpulse</p><ul><li>розробка дизайна вебсайту компанії (devpulse.io), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul></article>
+  <article class="tile rv"><p class="top"><span>досвід</span><span>липень 2022 – вересень 2024</span></p><h3>графічний дизайнер</h3><p class="org">noir atelier | kick (онлайн-магазин)</p><ul><li>розробка та ведення соціальних мереж (instagram, facebook).</li><li>дизайн банерів, постів, сторіз та анімаційного контенту.</li><li>адаптація візуального контенту під фірмовий стиль бренду.</li></ul></article>
+  <article class="tile rv"><p class="top"><span>додаткова активність</span><span>вересень 2023 – теперішній час</span></p><h3>ux/ui дизайнер</h3><p class="org">(фріланс)</p><ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul></article>
+  <article class="tile rv"><p class="top"><span>додаткова активність</span><span>2023</span></p><h3>волонтер-графічний дизайнер</h3><p class="org">міжнародна організація "червоний хрест"</p><ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul></article>
+  <article class="tile rv"><p class="top"><span>education</span><span>грудень 2021 – березень 2025</span></p><h3>бакалавр з графічного дизайну</h3><p class="org">it академія, одеса</p></article>
+  <article class="tile rv"><p class="top"><span>education</span><span>вересень 2020 – травень 2024</span></p><h3>бакалавр з перекладу</h3><p class="org">харківський національний університет імені в.н. каразіна</p></article>
+  <article class="tile q rv"><p class="top"><span>сертифікація</span><span>2021</span></p><h3>social media marketing</h3></article>
+  <article class="tile q rv"><p class="top"><span>сертифікація</span><span>2024</span></p><h3>official autodesk 3ds max та maya - 3d-моделювання</h3></article>
+  <article class="tile q rv"><p class="top"><span>мова</span></p><h3>українська</h3><p class="org">рідна</p></article>
+  <article class="tile q rv"><p class="top"><span>мова</span></p><h3>англійська</h3><p class="org">b2+</p></article>
  </section>
  <section class="band rule skills">
   <h2 class="up"><span>Hard Skills</span></h2>
