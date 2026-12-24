@@ -123,6 +123,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .meta div p:last-child{font-size:20px;color:var(--acc);min-height:1.2em}
 .gal{display:flex;flex-direction:column;gap:40px;padding-top:20px;padding-bottom:80px}
 .pic img{width:100%;height:auto;border-radius:5px}
+.pic.near{margin-top:-28px}
 .pic.bleed{margin-inline:calc(var(--pad)*-1);overflow:hidden}
 .pic.bleed img{border-radius:0}
 .pic.wide img{max-width:none;margin-left:var(--ml)}
@@ -159,7 +160,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .sl{position:absolute;top:0;left:calc(50% - var(--w)/2);width:var(--w);height:100%;border-radius:5px;overflow:hidden;container-type:size;background:var(--bg);
  transform:translateX(calc(var(--d)*88%)) translateZ(calc(var(--a)*-190px)) rotateY(calc(var(--d)*-26deg));will-change:transform}
 .sl::before{content:"";position:absolute;inset:0;z-index:1;background:#141414;opacity:calc(var(--a)*.55);pointer-events:none}
-.sl::after{content:"";position:absolute;inset:4px;z-index:2;border:1px solid #141414;opacity:0;pointer-events:none;transition:opacity .35s,inset .5s var(--out);--c:conic-gradient(#000 0 0);-webkit-mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;-webkit-mask-repeat:no-repeat;mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;mask-repeat:no-repeat}
+.sl::after{content:"";position:absolute;inset:4px;z-index:2;border:1px solid var(--br);opacity:0;pointer-events:none;transition:opacity .35s,inset .5s var(--out);--c:conic-gradient(#000 0 0);-webkit-mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;-webkit-mask-repeat:no-repeat;mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;mask-repeat:no-repeat}
 .sl.on::after{opacity:1;inset:12px}
 .sl>img{position:absolute;inset:7cqh 5cqw;width:90cqw;height:86cqh;max-width:none;object-fit:contain}
 .sl .pan{position:absolute;inset:8cqh 0 auto;display:flex;justify-content:center;gap:4cqw}
@@ -716,6 +717,23 @@ const P={
 "t": "tiles",
 "items": [
 [
+"Architecture & Prototypes",
+"The structure is clear and logical, making it easy for users to navigate through a variety of categories and features. The architecture of the KICK website is designed to provide an intuitive and seamless user experience, reflecting the brand’s dedication to sneaker culture and customer-centric functionality."
+]
+]
+},
+{
+"t": "img",
+"id": "kick-structure",
+"w": 1281,
+"h": 1117,
+"near": 1,
+"alt": "kick site structure and wireframes"
+},
+{
+"t": "tiles",
+"items": [
+[
 "Solution 1",
 "Built a bold visual identity: a black-and-white base with a vibrant neon-green (#40FF00) accent, paired with bold display type (Trial Rooftop) to capture streetwear energy."
 ],
@@ -730,66 +748,48 @@ const P={
 ]
 },
 {
-"t": "tiles",
-"items": [
-[
-"Architecture & Prototypes",
-"The structure is clear and logical, making it easy for users to navigate through a variety of categories and features.The architecture of the KICK website is designed to provide an intuitive and seamless user experience, reflecting the brand’s dedication to sneaker culture and customer-centric functionality."
+"t": "caro",
+"label": "kick screens",
+"slides": [
+{
+"id": "kick-home",
+"cap": "homepage",
+"bg": "#40ff00",
+"w": 84,
+"tall": 30
+},
+{
+"id": "kick-catalog",
+"cap": "catalog",
+"bg": "#ebebe0"
+},
+{
+"id": "kick-product",
+"cap": "product page",
+"bg": "#292929",
+"w": 76,
+"tall": 16
+},
+{
+"id": "kick-basket",
+"cap": "basket",
+"bg": "#40ff00"
+},
+{
+"id": "kick-checkout",
+"cap": "checkout",
+"bg": "#ebebe0",
+"w": 76,
+"tall": 14
+}
 ]
-]
-},
-{
-"t": "img",
-"id": "1_3019",
-"w": 1281,
-"h": 1121,
-"x": 0,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_3046",
-"w": 1280,
-"h": 3680,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_3067",
-"w": 1280,
-"h": 927,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_3078",
-"w": 1280,
-"h": 1625,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_3088",
-"w": 1280,
-"h": 958,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_3098",
-"w": 1280,
-"h": 1417,
-"x": 80,
-"bleed": false
 },
 {
 "t": "final",
 "label": "Result",
-"text": "The result is a complete 5-screen UI kit (Homepage, Catalog, Product Page, Basket, Checkout) with a consistent, energetic visual identity across the whole site."
+"text": "The result is a complete 5-screen UI kit (Homepage, Catalog, Product Page, Basket, Checkout) with a consistent, energetic visual identity across the whole site.",
+"bg": "#40ff00",
+"img": "kick-phones"
 }
 ],
 "visit": null,
@@ -1139,7 +1139,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1219,20 +1219,20 @@ const ARR='<svg class="arr" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 5
 const slide=(m,i)=>{
  const img=(alt)=>`<img src="${src(m.id)}" alt="${alt}" draggable="false">`;
  const in_=m.tall?`<div class="pan">${Array.from({length:m.copies||1},(_,n)=>img(n?'':esc(m.cap))).join('')}</div>`:img(esc(m.cap));
- return `<div class="sl${m.tall?' tall':''}" data-i="${i}" style="--bg:${m.bg};--iw:${m.w||0}cqw;--t:${m.tall||0}s">${in_}</div>`;
+ return `<div class="sl${m.tall?' tall':''}" data-i="${i}" style="--bg:${m.bg};--br:${lum(m.bg)>.25?'#141414':'#f6f5f1'};--iw:${m.w||0}cqw;--t:${m.tall||0}s">${in_}</div>`;
 };
 const block=b=>{
  if(b.t==='tiles'){const n=b.items.length,c=n===1?'full row':n===2?'half':'third';
   return `<div class="tiles">${b.items.map(([l,t],i)=>`<div class="tile ${c}${i%2?' light':''} rv"><p class="top">${esc(l)}</p><p class="say">${esc(t)}</p></div>`).join('')}</div>`}
  if(b.t==='swatches')return `<div class="sw rv">${b.colors.map(c=>`<div style="background:${c};color:${lum(c)>.4?'#141414':'#fff'}">${c}</div>`).join('')}</div>`;
- if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text)}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
+ if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
  if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${src(b.img)}" alt="" loading="lazy"></div></div>`;
  if(b.t==='caro')return `<div class="caro rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
  if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
-  const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':'pic';
+  const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
   const st=wide?`style="width:${b.w/14.4}%;--ml:${b.x/14.4*1.0}%"`:(!b.bleed&&b.w<1280?`style="width:${b.w/12.8}%"`:'');
-  return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
+  return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="${esc(b.alt||'')}" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
 };
 /* carousel: drag, swipe, sideways scroll, arrow keys, buttons or a click on a side slide. It loops */
