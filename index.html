@@ -134,6 +134,37 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .pic.bleed{margin-inline:calc(var(--pad)*-1);overflow:hidden}
 .pic.bleed img{border-radius:0}
 .pic.wide img{max-width:none;margin-left:var(--ml)}
+.gal .tiles{padding:0}
+.third{grid-column:span 4}.eight{grid-column:span 8}.full{grid-column:1/-1}
+.tile .say{font-size:20px;line-height:1.4;text-wrap:pretty}
+.tile .say.xl{font-size:28px;line-height:1.25;letter-spacing:-.02em;max-width:36em;padding-right:96px}
+.logo{display:grid;place-items:center;border-radius:5px;padding:32px;min-height:260px}
+.logo img{width:min(56%,200px)}
+.gal .soft{margin-top:0}
+.part{display:flex;flex-direction:column;gap:40px;padding-top:40px}
+/* carousel: slides sit on a curve, JS sets --d (distance from the middle) on each. Tall mockups pan while in front */
+.caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);padding-block:20px;overflow:clip;outline:none}
+.caro:focus-visible .bar b{outline:2px solid var(--acc);outline-offset:6px}
+.ring{position:relative;height:calc(var(--w)*.625);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none}
+.ring.drag{cursor:grabbing}
+.sl{position:absolute;top:0;left:calc(50% - var(--w)/2);width:var(--w);height:100%;border-radius:5px;overflow:hidden;container-type:size;background:var(--bg);
+ transform:translateX(calc(var(--d)*88%)) translateZ(calc(var(--a)*-190px)) rotateY(calc(var(--d)*-26deg));will-change:transform}
+.sl::before{content:"";position:absolute;inset:0;z-index:1;background:#141414;opacity:calc(var(--a)*.55);pointer-events:none}
+.sl::after{content:"";position:absolute;inset:4px;z-index:2;border:1px solid #141414;opacity:0;pointer-events:none;transition:opacity .35s,inset .5s var(--out);--c:conic-gradient(#000 0 0);-webkit-mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;-webkit-mask-repeat:no-repeat;mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;mask-repeat:no-repeat}
+.sl.on::after{opacity:1;inset:12px}
+.sl>img{position:absolute;inset:7cqh 5cqw;width:90cqw;height:86cqh;max-width:none;object-fit:contain}
+.sl .pan{position:absolute;inset:8cqh 0 auto;display:flex;justify-content:center;gap:4cqw}
+.sl .pan img{width:var(--iw);height:auto;flex:none;align-self:flex-start;animation:pan var(--t) ease-in-out infinite alternate paused}
+.sl.on .pan img{animation-play-state:running}
+.sl .pan img:nth-child(2){animation-direction:alternate-reverse}
+@keyframes pan{0%,8%{transform:none}92%,to{transform:translateY(calc(84cqh - 100%))}}
+.bar{display:flex;align-items:center;gap:24px;padding:24px var(--pad) 0;max-width:1440px;margin:0 auto}
+.bar b{font:300 64px/1 "Funnel Sans",sans-serif;letter-spacing:-.04em;min-width:1.25em}
+.bar p{font-size:20px;line-height:1.3;flex:1}
+.bar button{all:unset;box-sizing:border-box;cursor:pointer;width:56px;height:56px;display:grid;place-items:center;border-radius:5px;background:var(--card);transition:background-color .35s,color .35s}
+.bar button+button{margin-left:-12px}
+.bar button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.bar svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
 .other{padding-top:60px;padding-bottom:60px;display:flex;flex-direction:column;gap:40px}
 .other h2{font-size:clamp(40px,5.56vw,80px)}
 
@@ -151,14 +182,15 @@ footer .lk>div{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 /* hover */
 nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--out),color .25s}
 .visit{background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 0 no-repeat #f6f5f10d;transition:background-size .4s var(--out),color .25s}
-.tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;background:var(--acc);color:#141414;border-radius:5px;padding:8px 12px;font:700 14px/1.1 "Funnel Sans",sans-serif;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .35s var(--out)}
+.tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;background:var(--acc);color:#141414;border-radius:5px;padding:8px 12px;font:300 14px/1.1 "Funnel Sans",sans-serif;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .35s var(--out)}
 .tip.on{opacity:1;scale:1}
 @media(hover:hover) and (pointer:fine){
  nav a:hover,.crumb a:hover,footer .info a:hover,.filters button:hover,.grid h2 a:hover{background-size:100% 1px}
  .visit:hover{background-size:100% 100%;color:#141414}
  .tile:hover{--cap:#000;background-color:var(--acc);color:#000}
  .tile:hover .arr{translate:8px -8px}
- .hard>div:hover{background-color:var(--acc)}
+ .hard>div:hover,.bar button:hover{background-color:var(--acc)}
+ .bar button:hover{color:#141414}
  .hard>div:hover :is(b,p){color:#000}
  .hard>div:hover::before{opacity:1;inset:10px}
  .card:hover .n{color:var(--acc)}
@@ -210,6 +242,8 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 @media(max-width:1000px){
  .tiles>*{grid-column:span 6}
  .tiles>:is(div.half,.solo){grid-column:1/-1}
+ .tiles>.logo{grid-column:1/-1}
+ .tiles>.third,.tiles>.eight{grid-column:1/-1}
  .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .certs .tile{grid-template-columns:minmax(0,1fr)}
  .certs .num{padding-bottom:8px}
@@ -220,6 +254,12 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .soft{--left:64px;gap:10px}
  .count{--fs:64px;margin:0}
  .code{display:none}
+ .caro{--w:82vw}
+ .ring{height:calc(var(--w)*1.1)}
+ .sl .pan img:only-child{width:min(var(--iw)*1.25,90cqw)}
+ .bar{gap:16px}.bar b{font-size:48px}.bar p{font-size:17px}.bar button{width:48px;height:48px}.bar button+button{margin-left:-6px}
+ .tile .say{font-size:17px}.tile .say.xl{font-size:22px;padding-right:0}
+ .full .arr{display:none}
  .cards-soft{gap:10px}
  .cards-soft>div{min-height:190px;padding:26px}
  .about,.cards,.c-a,.c-b,.c-c,.c-2,.cols{grid-template-columns:minmax(0,1fr)!important}
@@ -242,7 +282,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  h2{font-size:32px}
  .sw i{width:96px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img{animation:none}.sl.tall{overflow-y:auto}}
 </style>
 </head>
 <body>
@@ -385,105 +425,71 @@ const P={
 ]
 ],
 "blocks": [
-{
-"t": "cols",
-"n": 3,
-"items": [
-[
-"Solution 1",
-"I developed a streamlined system for posting and browsing animal adoption ads. This allows shelters, volunteers, and pet seekers to connect easily and ensures a transparent adoption process."
-],
-[
-"Solution 2",
-"A dedicated section facilitates recruiting volunteers, connecting them to shelters in need, and encouraging participation in online or in-person roles across Ukraine."
-],
-[
-"Solution 3",
-"The platform includes resources to support shelters, such as tools for fundraising and donations. It also raises awareness about animal welfare challenges in Ukraine and encourages collaboration to tackle them."
+ {
+  "t": "tiles",
+  "items": [
+   [
+    "Solution 1",
+    "I developed a streamlined system for posting and browsing animal adoption ads. This allows shelters, volunteers, and pet seekers to connect easily and ensures a transparent adoption process."
+   ],
+   [
+    "Solution 2",
+    "A dedicated section facilitates recruiting volunteers, connecting them to shelters in need, and encouraging participation in online or in-person roles across Ukraine."
+   ],
+   [
+    "Solution 3",
+    "The platform includes resources to support shelters, such as tools for fundraising and donations. It also raises awareness about animal welfare challenges in Ukraine and encourages collaboration to tackle them."
+   ]
+  ],
+  "end": [
+   "Result",
+   "FUARRY was created to unite volunteers, shelters and ordinary people in the common cause of helping animals who are looking for a home or need help."
+  ]
+ },
+ {
+  "t": "logo",
+  "label": "Visual concept",
+  "text": "FUARRY’s visual identity seamlessly integrates its core mission is helping animals in Ukraine with a modern and inviting aesthetic. The name FUARRY combines \"Furry\", symbolizing animals, and \"UA\", highlighting its Ukrainian roots, which is reflected in every element of the design. The visual concept reinforces FUARRY's mission of building trust, fostering connections, and creating a friendly, inclusive space for everyone involved in animal welfare.",
+  "img": "fuarry-logo",
+  "bg": "#4e35f1"
+ },
+ {
+  "t": "caro",
+  "label": "fuarry screens",
+  "slides": [
+{"id": "fuarry-home", "cap": "home page", "bg": "#f2b705", "w": 82, "tall": 26},
+{"id": "fuarry-adopt", "cap": "adopt a pet", "bg": "#4e35f1"},
+{"id": "fuarry-mobile", "cap": "mobile version", "bg": "#ffa5aa", "w": 25, "tall": 30, "copies": 3},
+{"id": "fuarry-about", "cap": "about us", "bg": "#ebebe0", "w": 66, "tall": 14},
+{"id": "fuarry-donate", "cap": "donations and sponsorship", "bg": "#f2b705"},
+{"id": "fuarry-shelters", "cap": "shelters and foster homes", "bg": "#ebebe0", "w": 66, "tall": 14},
+{"id": "fuarry-contacts", "cap": "contacts", "bg": "#4e35f1"},
+{"id": "fuarry-events", "cap": "events", "bg": "#f2b705", "w": 66, "tall": 10},
+{"id": "fuarry-news", "cap": "news", "bg": "#ffa5aa", "w": 66, "tall": 10}
 ]
-]
-},
-{
-"t": "card",
-"label": "Result",
-"text": "FUARRY was created to unite volunteers, shelters and ordinary people in the common cause of helping animals who are looking for a home or need help."
-},
-{
-"t": "card",
-"label": "Visual concept",
-"text": "FUARRY’s visual identity seamlessly integrates its core mission is helping animals in Ukraine with a modern and inviting aesthetic. The name FUARRY combines \"Furry\", symbolizing animals, and \"UA\", highlighting its Ukrainian roots, which is reflected in every element of the design. The visual concept reinforces FUARRY's mission of building trust, fostering connections, and creating a friendly, inclusive space for everyone involved in animal welfare.",
-"img": "1_1656"
-},
-{
-"t": "img",
-"id": "1_1659",
-"w": 1271,
-"h": 2618,
-"x": 80,
-"bleed": false
-},
-{
-"t": "cols",
-"n": 2,
-"items": [
-[
-"Segment 1",
-"Young adults aged 18–30, both men and women, who are single and without children. They primarily live in cities. This segment includes students and young professionals interested in volunteering, animal protection initiatives, ecology, and social networks. They may experience loneliness or difficulties finding their place in society, while remaining active, socially engaged, and willing to participate in volunteer projects."
-],
-[
-"Segment 2",
-"Families with children aged 30–35, including both men and women. They are married and live in suburbs or cities of different sizes. They typically work in stable companies or are involved in entrepreneurship. Their interests include travel, work, children's education, pets, and business. They are concerned about their children's future and family health and tend to be family-oriented, enjoy active recreation, and prioritize caring for their children."
-],
-[
-"Segment 3",
-"People aged 60 and above, both men and women, who may be divorced or married and often have adult children. They live in villages, small towns, small cities, or large cities and may rely on pensions or child support. Their interests include gardening, animal care, needlework, cooking, and maintaining social connections. They may face loneliness, illness, or financial instability and generally prefer a calm, domestic lifestyle with special attention to their health."
-],
-[
-"Segment 4",
-"Beneficiaries/sponsors/ interested persons aged 18–60, both men and women. They are interested in charity, the development of public projects, and innovations. Their motivations may include maintaining their social status and avoiding negative impacts on their reputation. They are generally active, involved in social and charity events, and interested in networking."
-]
-]
-},
-{
-"t": "img",
-"id": "1_1695",
-"w": 1282,
-"h": 964,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_1702",
-"w": 1255,
-"h": 515,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_1712",
-"w": 1282,
-"h": 748,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_1719",
-"w": 1297,
-"h": 563,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_1729",
-"w": 1440,
-"h": 1387,
-"x": 0,
-"bleed": true
-}
+ },
+ {
+  "t": "count",
+  "title": "target audience",
+  "items": [
+   [
+    "Segment 1",
+    "Young adults aged 18–30, both men and women, who are single and without children. They primarily live in cities. This segment includes students and young professionals interested in volunteering, animal protection initiatives, ecology, and social networks. They may experience loneliness or difficulties finding their place in society, while remaining active, socially engaged, and willing to participate in volunteer projects."
+   ],
+   [
+    "Segment 2",
+    "Families with children aged 30–35, including both men and women. They are married and live in suburbs or cities of different sizes. They typically work in stable companies or are involved in entrepreneurship. Their interests include travel, work, children's education, pets, and business. They are concerned about their children's future and family health and tend to be family-oriented, enjoy active recreation, and prioritize caring for their children."
+   ],
+   [
+    "Segment 3",
+    "People aged 60 and above, both men and women, who may be divorced or married and often have adult children. They live in villages, small towns, small cities, or large cities and may rely on pensions or child support. Their interests include gardening, animal care, needlework, cooking, and maintaining social connections. They may face loneliness, illness, or financial instability and generally prefer a calm, domestic lifestyle with special attention to their health."
+   ],
+   [
+    "Segment 4",
+    "Beneficiaries/sponsors/ interested persons aged 18–60, both men and women. They are interested in charity, the development of public projects, and innovations. Their motivations may include maintaining their social status and avoiding negative impacts on their reputation. They are generally active, involved in social and charity events, and interested in networking."
+   ]
+  ]
+ }
 ],
 "visit": null,
 "thumb": "fuarry"
@@ -1050,7 +1056,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "hootnotes.webp", "kick.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1089,20 +1095,24 @@ $('soft').innerHTML=SOFT.map(([h,t,more])=>`<div class="rv"><p>${t} <span>${more
 $('reel').innerHTML=SOFT.map((_,i)=>`<i>${i+1}</i>`).join('');
 /* the faint code behind the cards is this page's own stylesheet */
 $('code').textContent=document.querySelector('style').textContent.trim().slice(0,16000);
-/* The number starts at 01 when the block arrives and reaches 08 when the last card is fully in view.
+/* The number starts at 01 when the block arrives and reaches the end when the last card is fully in view.
    Measured from scroll, because observer margins are ignored inside an embedded preview. */
-const softCards=[...$('soft').children];
-let softNow=-1;
-const countSoft=()=>{
- const r=$('soft').getBoundingClientRect();if(!r.height)return;
- const start=160,end=Math.min(innerHeight-80-r.height,start-480);
- const p=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
- /* cards differ in height on phones, so find the one at this depth of the list */
- const n=Math.max(0,softCards.findLastIndex(c=>c.offsetTop<=p*r.height));
- if(n===softNow)return;softNow=n;
- softCards.forEach((c,i)=>c.classList.toggle('on',i===n));
- $('reel').style.setProperty('--n',n);
+const counter=(list,reel)=>{
+ const cards=[...list.children];let now=-1;
+ return ()=>{
+  const r=list.getBoundingClientRect();if(!r.height)return;
+  const start=160,end=Math.min(innerHeight-80-r.height,start-480);
+  const p=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
+  /* cards differ in height on phones, so find the one at this depth of the list */
+  const n=Math.max(0,cards.findLastIndex(c=>c.offsetTop<=p*r.height));
+  if(n===now)return;now=n;
+  cards.forEach((c,i)=>c.classList.toggle('on',i===n));
+  reel.style.setProperty('--n',n);
+ };
 };
+const countHome=counter($('soft'),$('reel'));
+let countCase=null;
+const countSoft=()=>{countHome();if(countCase)countCase()};
 addEventListener('scroll',countSoft,{passive:true});addEventListener('resize',countSoft);countSoft();
 const rows=[['c-a',['devpulse','fuarry']],['c-b',['moodtune','kick']],['c-c',['hootnotes','winzip','oishi']]];
 $('home-cards').innerHTML=rows.map(([c,ks])=>`<div class="cards ${c}">${ks.map(card).join('')}</div>`).join('');
@@ -1120,7 +1130,18 @@ $('filters').addEventListener('click',e=>{
   ()=>{drawProjects();cards().forEach(c=>{settle(c);name(c,'card-'+keyOf(c))})},true);
 });
 
+const two=n=>String(n).padStart(2,'0');
+const ARR='<svg class="arr" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56 54 10M16 10h38v38"/></svg>';
+const slide=(m,i)=>{
+ const img=(alt)=>`<img src="${src(m.id)}" alt="${alt}" draggable="false">`;
+ const in_=m.tall?`<div class="pan">${Array.from({length:m.copies||1},(_,n)=>img(n?'':esc(m.cap))).join('')}</div>`:img(esc(m.cap));
+ return `<div class="sl${m.tall?' tall':''}" data-i="${i}" style="--bg:${m.bg};--iw:${m.w||0}cqw;--t:${m.tall||0}s">${in_}</div>`;
+};
 const block=b=>{
+ if(b.t==='tiles')return `<div class="tiles">${b.items.map(([l,t],i)=>`<div class="tile third${i%2?' light':''} rv"><p class="top">${esc(l)}</p><p class="say">${esc(t)}</p></div>`).join('')}${b.end?`<div class="tile full lime rv"><p class="top">${esc(b.end[0])}</p><p class="say xl">${esc(b.end[1])}</p>${ARR}</div>`:''}</div>`;
+ if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${src(b.img)}" alt="" loading="lazy"></div></div>`;
+ if(b.t==='caro')return `<div class="caro rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
+ if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
  if(b.t==='cols')return `<div class="cols" style="grid-template-columns:repeat(${b.n},minmax(0,1fr))">${b.items.map(([l,t])=>`<div class="rv"><p class="sm">${esc(l)}</p><p class="big">${esc(t)}</p></div>`).join('')}</div>`;
  if(b.t==='card'){const s=b.img&&src(b.img);return `<div class="box rv"><p class="sm">${esc(b.label)}</p><div class="in"><p class="big">${esc(b.text)}</p>${s?`<img src="${s}" alt="" loading="lazy">`:''}</div></div>`}
  if(b.t==='text')return `<div class="ovw rv" style="padding:20px 0 0"><p class="sm">${esc(b.label)}</p><p class="big">${esc(b.text)}</p></div>`;
@@ -1132,6 +1153,49 @@ const block=b=>{
   return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
 };
+/* carousel: drag, swipe, sideways scroll, arrow keys, buttons or a click on a side slide. It loops */
+const carousel=(el,slides)=>{
+ const ring=el.querySelector('.ring'),sl=[...ring.children],n=sl.length,num=el.querySelector('.bar b'),cap=el.querySelector('.bar p');
+ let pos=0,to=0,raf=0,last=0,now=-1,down=null,moved=false,wheel=0;
+ const mod=x=>((x%n)+n)%n;
+ const draw=()=>{
+  sl.forEach((s,i)=>{const d=mod(i-pos+n/2)-n/2,a=Math.abs(d);
+   s.style.setProperty('--d',d.toFixed(4));s.style.setProperty('--a',Math.min(a,1.6).toFixed(4));
+   s.style.zIndex=20-Math.round(a*4);s.style.visibility=a>2.4?'hidden':''});
+  const i=mod(Math.round(pos));if(i===now)return;now=i;
+  sl.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i)});
+  num.textContent=two(i+1);cap.textContent=slides[i].cap;
+ };
+ const step=t=>{
+  const k=RM()?1:1-Math.exp(-Math.min(t-last,50)/(down?40:130));last=t;pos+=(to-pos)*k;
+  if(Math.abs(to-pos)<.0005)pos=to;
+  draw();raf=pos!==to&&el.isConnected?requestAnimationFrame(step):0;
+ };
+ const move=x=>{to=x;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+ const by=d=>move(Math.round(to)+d);
+ const [prev,next]=el.querySelectorAll('button');
+ prev.onclick=()=>by(-1);next.onclick=()=>by(1);
+ el.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();by(d)}});
+ ring.addEventListener('pointerdown',e=>{if(e.button)return;down={x:e.clientX,at:to,px:e.clientX,t:e.timeStamp,v:0};moved=false});
+ ring.addEventListener('pointermove',e=>{
+  if(!down)return;const dx=e.clientX-down.x;
+  if(!moved){if(Math.abs(dx)<6)return;moved=true;ring.setPointerCapture(e.pointerId);ring.classList.add('drag')}
+  const dt=e.timeStamp-down.t;if(dt>0)down.v=.6*down.v+.4*(e.clientX-down.px)/dt;
+  down.px=e.clientX;down.t=e.timeStamp;
+  move(down.at-dx/(sl[0].offsetWidth*.8));
+ });
+ const up=e=>{if(!down)return;const d=down;down=null;ring.classList.remove('drag');
+  if(!moved)return;
+  const v=e.timeStamp-d.t<80?d.v:0,base=Math.round(d.at);let x=Math.round(to);
+  if(x===base&&Math.abs(v)>.3)x=base-Math.sign(v);
+  move(x)};
+ ring.addEventListener('pointerup',up);ring.addEventListener('pointercancel',up);
+ ring.addEventListener('click',e=>{if(moved)return;const s=e.target.closest('.sl');if(!s)return;
+  const d=Math.round(mod(s.dataset.i-to+n/2)-n/2);if(d)by(d)});
+ ring.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
+  move(to+e.deltaX/(sl[0].offsetWidth*.8));clearTimeout(wheel);wheel=setTimeout(()=>move(Math.round(to)),140)},{passive:false});
+ draw();
+};
 const drawCase=k=>{
  const p=P[k], cv=src(p.cover)||thumb(k);
  const others=ORDER.filter(x=>x!==k);const i=ORDER.indexOf(k);const nx=[1,2,3].map(d=>ORDER[(i+d)%ORDER.length]).filter(x=>x!==k);
@@ -1141,6 +1205,10 @@ const drawCase=k=>{
  <section class="band rule meta" id="meta">${p.meta.map(([a,b])=>`<div><p class="sm">${esc(a)}</p><p data-t="${esc(b)}">${RM()?esc(b):''}</p></div>`).join('')}</section>
  <section class="band gal">${p.blocks.map(block).join('')}</section>
  <section class="band rule other"><h2 class="up"><span>other projects</span></h2><div class="cards c-c">${nx.map(card).join('')}</div></section>`;
+ const caros=p.blocks.filter(b=>b.t==='caro');
+ $('case').querySelectorAll('.caro').forEach((el,i)=>carousel(el,caros[i].slides));
+ const list=$('case').querySelector('.cards-soft');
+ countCase=list&&counter(list,$('case').querySelector('.reel'));if(countCase)countCase();
 };
 
 /* reveals: elements entering together play one after another */
@@ -1232,9 +1300,9 @@ const follow=()=>{
 };
 const hideTip=()=>{over=null;tip.classList.remove('on')};
 const point=t=>{
- const im=t&&t.closest&&t.closest('.card .im');
+ const im=t&&t.closest&&t.closest('.card .im,.ring');
  if(!im){if(over)hideTip();return}
- if(im!==over){if(!over&&!raf){tx=px;ty=py}over=im;tip.classList.add('on');if(!raf)raf=requestAnimationFrame(follow)}
+ if(im!==over){if(!over&&!raf){tx=px;ty=py}over=im;tip.textContent=im.matches('.ring')?'drag':'view case';tip.classList.add('on');if(!raf)raf=requestAnimationFrame(follow)}
  const r=im.getBoundingClientRect();
  im.style.setProperty('--mx',((px-r.left)/r.width-.5).toFixed(3));
  im.style.setProperty('--my',((py-r.top)/r.height-.5).toFixed(3));
