@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryna Khanina — portfolio</title>
+<meta name="description" content="Портфоліо Maryna Khanina, UX/UI &amp; Creative Designer: досвід, навички та вибрані проєкти.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Funnel+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--ink:#f6f5f1;--ink2:#ebebe0;--dim:#f6f5f180;--mut:#8c8c8c;--line:#404040;--card:#292929;--acc:#e1ff2a;--pad:clamp(16px,5.56vw,80px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arimo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+p{margin:0}
+.wrap{max-width:1440px;margin:0 auto}
+.fs{font-family:"Funnel Sans",Arimo,sans-serif}
+.band{padding-inline:var(--pad)}
+.rule{border-top:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:60px;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5;background:#141414e6;backdrop-filter:blur(8px)}
+nav a.on{color:var(--acc)}
+main[hidden]{display:none}
+
+/* home */
+.hero h1{margin:0;font:700 12.85vw/1 "Funnel Sans",sans-serif;letter-spacing:-.03em;white-space:nowrap;padding-top:20px}
+@media(min-width:1440px){.hero h1{font-size:185px}}
+.tag{text-align:right;color:var(--mut);font:400 clamp(16px,1.67vw,24px) "Funnel Sans",sans-serif;padding:8px 0 20px}
+.sub{padding-top:60px;padding-bottom:40px;font:400 clamp(28px,4.72vw,68px)/1 "Funnel Sans",sans-serif;letter-spacing:-.05em;color:var(--dim)}
+.sub .first{color:var(--ink);display:block;min-height:1em;transition:color 1.2s ease}
+.sub .first.done{color:var(--acc)}
+.typing::after{content:"";display:inline-block;width:.06em;height:.85em;margin-left:.04em;vertical-align:-.05em;background:currentColor;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.about{display:grid;grid-template-columns:300px minmax(0,413px) minmax(0,1fr);gap:40px;padding-top:20px;padding-bottom:60px}
+.about img{width:300px;height:380px;object-fit:cover;border-radius:5px}
+.lbl{font-weight:700;font-size:20px;color:var(--mut)}
+.about .l1{font-size:24px;line-height:1.3;margin-top:12px}
+.about .l2{font-size:24px;line-height:1.3;color:var(--dim);padding-top:38px}
+.row{display:grid;grid-template-columns:180px minmax(0,420px) minmax(0,420px);gap:40px;padding-block:40px}
+.row h3{margin:0;font-size:20px;font-weight:700}
+.ent{display:flex;flex-direction:column;gap:6px}
+.ent .t{font-size:20px;color:var(--ink2)}
+.ent .s{font-size:14px;color:var(--mut)}
+.ent ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.1}
+.skills{padding-top:60px;padding-bottom:70px;display:flex;flex-direction:column;gap:40px}
+h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
+.hard>div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:center;min-height:110px;padding:20px 24px;border-radius:5px}
+.hard>div:nth-child(odd){background:var(--card);box-shadow:0 4px 4px #00000040}
+.hard b{font-size:20px;color:var(--ink2);line-height:1.3}
+.hard p{font-size:20px;line-height:1.4;color:var(--mut)}
+.hard p b{display:block}
+.hard p small{display:block;font-size:14px;margin-top:6px}
+.soft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.soft div{background:var(--card);border-radius:5px;padding:20px 24px;display:flex;flex-direction:column;gap:8px}
+.soft b{color:var(--acc);font-size:28px}
+.soft p{font-size:20px;line-height:1.4;color:var(--ink2)}
+
+/* project cards */
+.grid{display:flex;flex-direction:column;gap:40px;padding-bottom:60px}
+.cards{display:grid;gap:24px}
+.c-a{grid-template-columns:750fr 500fr}.c-b{grid-template-columns:500fr 750fr}.c-c{grid-template-columns:repeat(3,minmax(0,1fr))}.c-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;gap:12px}
+.card .im{border-radius:5px;overflow:hidden;background:var(--card);aspect-ratio:var(--ar,3/2)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .im img{transform:scale(1.03)}
+.card .n{font-size:18px;color:var(--ink)}
+.card:hover .n{color:var(--acc)}
+.card .k{font-size:13px;color:var(--mut)}
+.c-a>.card:first-child .im,.c-b>.card:last-child .im{--ar:3/2}
+.c-a>.card:last-child .im,.c-b>.card:first-child .im{--ar:500/340}
+.c-c .im{--ar:628/400}
+.c-2 .im{--ar:628/560}
+.title{padding-block:10px;font:700 clamp(48px,9vw,130px)/1.1 "Funnel Sans",sans-serif;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:20px;padding-bottom:40px}
+.filters button{all:unset;cursor:pointer;color:var(--mut);font-size:16px;padding:6px 0}
+.filters button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.filters button:hover{color:var(--acc)}
+
+/* case */
+.ph{padding-top:80px;padding-bottom:40px;display:flex;flex-direction:column;gap:10px}
+.crumb{font:400 20px/1.08 "Funnel Sans",sans-serif;color:var(--dim);display:flex;gap:8px}
+.crumb span:last-child{color:var(--acc);text-transform:lowercase}
+.ph .h{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.ph h1{margin:0;font:700 clamp(40px,6.8vw,98px)/1.05 "Funnel Sans",sans-serif;letter-spacing:-.02em;color:var(--ink2);text-transform:capitalize;max-width:1180px}
+.visit{flex:none;background:#f6f5f10d;border-radius:5px;padding:10px;font:400 14px/1.08 "Funnel Sans",sans-serif;margin-top:12px}
+.cover{padding-block:30px}
+.cover div{aspect-ratio:1280/701;border-radius:5px;overflow:hidden;background:var(--card)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.ovw{padding-top:20px;padding-bottom:40px;display:flex;flex-direction:column;gap:16px}
+.sm{font-weight:700;font-size:14px;color:var(--mut)}
+.big{font-size:clamp(19px,1.8vw,26px);line-height:1.35;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:24px 80px;padding-top:30px;padding-bottom:60px}
+.meta div{display:flex;flex-direction:column;gap:8px}
+.meta div p:last-child{font-size:20px;color:var(--acc);min-height:1.2em}
+.gal{display:flex;flex-direction:column;gap:40px;padding-top:20px;padding-bottom:80px}
+.cols{display:grid;gap:24px 40px}
+.cols>div{display:flex;flex-direction:column;gap:16px;padding-top:20px}
+.box{background:var(--card);border-radius:5px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.box .in{display:flex;gap:40px;justify-content:space-between;align-items:center}
+.box .in img{width:226px;flex:none}
+.sw{display:flex;gap:16px;flex-wrap:wrap}
+.sw div{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mut)}
+.sw i{display:block;width:120px;height:60px;border-radius:5px;border:1px solid var(--line)}
+.pic img{width:100%;height:auto;border-radius:5px}
+.pic.bleed{margin-inline:calc(var(--pad)*-1);overflow:hidden}
+.pic.bleed img{border-radius:0}
+.pic.wide img{max-width:none;margin-left:var(--ml)}
+.other{padding-top:60px;padding-bottom:60px;display:flex;flex-direction:column;gap:40px}
+.other h2{font-size:clamp(40px,5.56vw,80px)}
+
+footer .info{display:flex;justify-content:space-between;gap:40px;padding-top:60px;flex-wrap:wrap}
+footer .info>div{display:flex;flex-direction:column;gap:8px}
+footer .info b{font-size:20px;color:var(--ink2)}
+footer .info span,footer .info a{font-size:14px;color:var(--mut)}
+footer .info a:hover{color:var(--acc)}
+footer .lk{display:flex;gap:100px}
+footer .lk>div{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.mark{font:700 9.72vw/1.25 "Funnel Sans",sans-serif;color:var(--ink2);padding-block:20px;white-space:nowrap}
+@media(min-width:1440px){.mark{font-size:140px}}
+.copy{font-size:12px;color:var(--mut);padding-top:20px;padding-bottom:40px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ .about{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+ .about .c2{grid-column:2}
+ .about img{width:100%;height:auto;aspect-ratio:300/380}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .row h3{grid-column:1/-1}
+ .hard>div{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px}
+ .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+}
+@media(max-width:700px){
+ .about,.row,.soft,.cards,.c-a,.c-b,.c-c,.c-2,.cols{grid-template-columns:minmax(0,1fr)!important}
+ .about .c2{grid-column:auto}
+ .about .l1,.about .l2{font-size:19px}.about .l2{padding-top:0}
+ .about img{max-width:300px}
+ .row{gap:24px}
+ .hard>div{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0}
+ .hard p,.soft p{font-size:17px}
+ .card .im{--ar:3/2!important}
+ .box{padding:24px}.box .in{flex-direction:column;align-items:flex-start}.box .in img{width:140px}
+ .ph{padding-top:40px}.ph .h{flex-direction:column}.visit{margin-top:0}
+ .meta{gap:20px 40px}
+ footer .lk{gap:48px}footer .lk>div{align-items:flex-start}
+ h2{font-size:32px}
+ .sw i{width:96px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.sub .first{transition:none}.card .im img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="band"><a href="#" id="n-home">maryna khanina</a><a href="#projects" id="n-proj">projects</a></nav>
+
+<main id="home">
+ <section class="band hero"><h1>maryna khanina</h1><p class="tag">UX/UI &amp; Creative Designer</p></section>
+ <section class="band sub"><span class="first">Веб-дизайнер з понад 2 роками досвіду, </span>спеціалізуюся на створенні сайтів та інтерфейсів з акцентом на зручність користувача.</section>
+ <section class="band about rv">
+  <img src="img/photo.webp" alt="Марина Ханіна" width="300" height="380">
+  <div><p class="lbl">про мене</p><p class="l1">маю практику у проектуванні user flow, адаптивних веб-рішень і промо-лендингів, що допомагають брендам збільшувати охоплення й утримувати аудиторію. у графічному дизайні розробляю банери, пости, рекламні креативи та візуали для соціальних мереж і digital-кампаній, орієнтуючись на підвищення залучення та впізнаваності компанії.</p></div>
+  <div class="c2"><p class="l2">додатково володію навичками ретуші та фотообробки, створюю анімовану графіку для промо-матеріалів, роликів і відео.</p></div>
+ </section>
+ <section class="band rule row rv"><h3>досвід</h3>
+  <div class="ent"><p class="t">web дизайнер</p><p class="s">devpulse</p><p class="s">грудень 2024 – теперішній час</p><ul><li>розробка дизайна вебсайту компанії (devpulse.io), включаючи створення ui/ux прототипів та адаптивних макетів.</li><li>дизайн контенту для linkedin та інших соціальних мереж.</li><li>ретуш та обробка зображень для вебресурсів та промо-матеріалів.</li><li>монтаж відео-роликів на різні соціальні платформи.</li><li>розробка та друк матеріалів на заходи компанії.</li></ul></div>
+  <div class="ent"><p class="t">графічний дизайнер</p><p class="s">noir atelier | kick (онлайн-магазин)</p><p class="s">липень 2022 – вересень 2024</p><ul><li>розробка та ведення соціальних мереж (instagram, facebook).</li><li>дизайн банерів, постів, сторіз та анімаційного контенту.</li><li>адаптація візуального контенту під фірмовий стиль бренду.</li></ul></div>
+ </section>
+ <section class="band rule row rv"><h3>додаткова активність</h3>
+  <div class="ent"><p class="t">ux/ui дизайнер</p><p class="s" style="font-size:13px">(фріланс)</p><p class="s">вересень 2023 – теперішній час</p><ul><li>співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-пеків.</li><li>дизайн контенту для вебсайтів та рекламних кампаній.</li><li>ілюстрування книг, журналів, та контенту для соціальних медіа.</li><li>розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.</li></ul></div>
+  <div class="ent"><p class="t">волонтер-графічний дизайнер</p><p class="s">міжнародна організація "червоний хрест"</p><p class="s">2023</p><ul><li>створення графічного освітнього контенту для кампаній та заходів організації.</li></ul></div>
+ </section>
+ <section class="band rule row rv"><h3>education</h3>
+  <div class="ent"><p class="t">бакалавр з графічного дизайну</p><p class="s">it академія, одеса</p><p class="s">(грудень 2021 – березень 2025).</p></div>
+  <div class="ent"><p class="t">бакалавр з перекладу</p><p class="s">харківський національний університет імені в.н. каразіна</p><p class="s">(вересень 2020 – травень 2024).</p></div>
+ </section>
+ <section class="band rule row rv"><h3>сертифікація</h3>
+  <div class="ent"><p class="t">social media marketing (2021)</p></div>
+  <div class="ent"><p class="t">official autodesk 3ds max та maya -<br>3d-моделювання (2024)</p></div>
+ </section>
+ <section class="band rule row rv"><h3>мова</h3>
+  <div class="ent"><p class="t">українська</p><p class="s" style="font-size:13px">(рідна)</p></div>
+  <div class="ent"><p class="t">англійська</p><p class="s" style="font-size:13px">b2+</p></div>
+ </section>
+ <section class="band rule skills">
+  <h2>Hard Skills</h2>
+  <div class="hard rv" id="hard"></div>
+  <h2>Soft Skills</h2>
+  <div class="soft rv" id="soft"></div>
+ </section>
+ <section class="band grid">
+  <h2><a href="#projects">Projects</a></h2>
+  <div id="home-cards" class="grid" style="padding:0"></div>
+ </section>
+</main>
+
+<main id="projects" hidden>
+ <section class="band"><h1 class="title">selected work</h1></section>
+ <div class="band filters" id="filters" role="group" aria-label="Фільтр проєктів"></div>
+ <section class="band grid"><div class="cards c-2" id="proj-cards"></div></section>
+</main>
+
+<main id="case" hidden></main>
+
+<footer class="band rule">
+ <div class="info">
+  <div><b>marima.khanina55@gmail.com</b><span>based in: Kharkiv, Ukraine</span><span>available for: full-time &amp; half-time</span></div>
+  <div class="lk">
+   <div><b>pages</b><a href="#">home</a><a href="#projects">projects</a></div>
+   <div><b>socials</b><a href="https://www.instagram.com/163cm_e/">instagram</a><a href="https://www.behance.net/adbd60c7">behance</a><a href="https://www.linkedin.com/in/maryna-khanina-a3687a347/">linkedin</a></div>
+  </div>
+ </div>
+ <p class="mark">maryna khanina</p>
+ <p class="copy">© 2026 maryna khanina. all rights reserved</p>
+</footer>
+</div>
+
+<script>
+{
+const P={
+"devpulse": {
+"crumb": "devpulse",
+"title": "devpulse | software development website",
+"cover": "1_2708",
+"overview": "devPulse needed a website that reads as a credible, senior engineering partner and converts visitors into qualified discovery calls. As the web designer on the team, I owned the end-to-end UI/UX. From wireframes to adaptive, production-ready layouts, across the homepage, service pages, and data & AI offerings, working closely with the founders to keep the site fast, easy to update, and consistent as new pages were added.",
+"meta": [
+[
+"project type",
+"web design"
+],
+[
+"year",
+"2024 – 2026"
+],
+[
+"my role",
+"web designer"
+],
+[
+"tools",
+"wordpress (bebuilder)"
+]
+],
+"blocks": [
+{
+"t": "cols",
+"n": 3,
+"items": [
+[
+"Solution 1",
+"Designed a dark, editorial homepage with a rotating case-study carousel and trust signals (Clutch & Upwork ratings) placed above the fold to build credibility instantly."
+],
+[
+"Solution 2",
+"Built a reusable page system for service and industry pages — icon-led feature cards, breadcrumb navigation, and a consistent CTA pattern — so new pages ship fast without breaking the visual language."
+],
+[
+"Solution 3",
+"Designed content sections for research and thought-leadership pages, such as the MVP framework and user-research pages, balancing dense information with clear visual hierarchy."
+]
+]
+},
+{
+"t": "card",
+"label": "Result",
+"text": "The result is a scalable design system that lets devPulse launch new service and case-study pages fast while keeping a consistent, premium feel across the entire site."
+}
+],
+"visit": "https://devpulse.com",
+"thumb": "devpulse"
+},
+"fuarry": {
+"crumb": "Fuarry",
+"title": "fuarry | Adoption platform",
+"cover": "1_1622",
+"overview": "the primary aim of fuarry is to create a comprehensive, user-friendly platform that connects people across ukraine with animals in need of homes, fostering a culture of responsible pet ownership. we strive to ensure that every abandoned or displaced animal has a second chance at life by making adoption accessible, streamlining the process, and providing resources to support shelters.",
+"meta": [
+[
+"project type",
+"ux/ui design"
+],
+[
+"year",
+"2024"
+],
+[
+"my role",
+"lead designer"
+]
+],
+"blocks": [
+{
+"t": "cols",
+"n": 3,
+"items": [
+[
+"Solution 1",
+"I developed a streamlined system for posting and browsing animal adoption ads. This allows shelters, volunteers, and pet seekers to connect easily and ensures a transparent adoption process."
+],
+[
+"Solution 2",
+"A dedicated section facilitates recruiting volunteers, connecting them to shelters in need, and encouraging participation in online or in-person roles across Ukraine."
+],
+[
+"Solution 3",
+"The platform includes resources to support shelters, such as tools for fundraising and donations. It also raises awareness about animal welfare challenges in Ukraine and encourages collaboration to tackle them."
+]
+]
+},
+{
+"t": "card",
+"label": "Result",
+"text": "FUARRY was created to unite volunteers, shelters and ordinary people in the common cause of helping animals who are looking for a home or need help."
+},
+{
+"t": "card",
+"label": "Visual concept",
+"text": "FUARRY’s visual identity seamlessly integrates its core mission is helping animals in Ukraine with a modern and inviting aesthetic. The name FUARRY combines \"Furry\", symbolizing animals, and \"UA\", highlighting its Ukrainian roots, which is reflected in every element of the design. The visual concept reinforces FUARRY's mission of building trust, fostering connections, and creating a friendly, inclusive space for everyone involved in animal welfare.",
+"img": "1_1656"
+},
+{
+"t": "img",
+"id": "1_1659",
+"w": 1271,
+"h": 2618,
+"x": 80,
+"bleed": false
+},
+{
+"t": "cols",
+"n": 2,
+"items": [
+[
+"Segment 1",
+"Young adults aged 18–30, both men and women, who are single and without children. They primarily live in cities. This segment includes students and young professionals interested in volunteering, animal protection initiatives, ecology, and social networks. They may experience loneliness or difficulties finding their place in society, while remaining active, socially engaged, and willing to participate in volunteer projects."
+],
+[
+"Segment 2",
+"Families with children aged 30–35, including both men and women. They are married and live in suburbs or cities of different sizes. They typically work in stable companies or are involved in entrepreneurship. Their interests include travel, work, children's education, pets, and business. They are concerned about their children's future and family health and tend to be family-oriented, enjoy active recreation, and prioritize caring for their children."
+],
+[
+"Segment 3",
+"People aged 60 and above, both men and women, who may be divorced or married and often have adult children. They live in villages, small towns, small cities, or large cities and may rely on pensions or child support. Their interests include gardening, animal care, needlework, cooking, and maintaining social connections. They may face loneliness, illness, or financial instability and generally prefer a calm, domestic lifestyle with special attention to their health."
+],
+[
+"Segment 4",
+"Beneficiaries/sponsors/ interested persons aged 18–60, both men and women. They are interested in charity, the development of public projects, and innovations. Their motivations may include maintaining their social status and avoiding negative impacts on their reputation. They are generally active, involved in social and charity events, and interested in networking."
+]
+]
+},
+{
+"t": "img",
+"id": "1_1695",
+"w": 1282,
+"h": 964,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_1702",
+"w": 1255,
+"h": 515,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_1712",
+"w": 1282,
+"h": 748,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_1719",
+"w": 1297,
+"h": 563,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_1729",
+"w": 1440,
+"h": 1387,
+"x": 0,
+"bleed": true
+}
+],
+"visit": null,
+"thumb": "fuarry"
+},
+"moodtune": {
+"crumb": "moodtune",
+"title": "Moodtune | aI musical app",
+"cover": "1_3684",
+"overview": "MoodTune is a smart music application designed to create personalized playlists based on your current mood, activity, or event, using spatial analysis and AI-powered mood detection",
+"meta": [
+[
+"project type",
+"ui/ux design, branding"
+],
+[
+"year",
+"2024"
+],
+[
+"my role",
+"ux/ui designer"
+]
+],
+"blocks": [
+{
+"t": "cols",
+"n": 2,
+"items": [
+[
+"key features",
+"MoodTune holds strong business potential by combining the universal appeal of music with advanced AI-driven personalisation. Its adaptability for different occasions and demographics opens opportunities for global reach, while partnerships with music platforms, brands, and event organizers can drive additional revenue streams. Through subscription models, targeted promotions, and exclusive content, MoodTune transforms emotional connection into measurable business growth, positioning itself as both an innovative product and a scalable investment opportunity."
+],
+[
+"business value",
+"MoodTune offers a deeply personalized music experience through AI-generated playlists tailored to your emotions, analyzing your listening patterns and behavior to understand your mood. It provides smart recommendations and artist suggestions that evolve with you, creating the perfect soundtrack for your daily routines, special events, or spontaneous moments. Designed for users of all ages and musical preferences, MoodTune goes beyond streaming — it becomes your emotional companion through sound."
+]
+]
+},
+{
+"t": "img",
+"id": "1_3708",
+"w": 1440,
+"h": 600,
+"x": 0,
+"bleed": true
+},
+{
+"t": "img",
+"id": "1_3735",
+"w": 1440,
+"h": 727,
+"x": 0,
+"bleed": true
+},
+{
+"t": "img",
+"id": "1_3788",
+"w": 1440,
+"h": 704,
+"x": 0,
+"bleed": true
+},
+{
+"t": "img",
+"id": "1_3850",
+"w": 1440,
+"h": 773,
+"x": 0,
+"bleed": true
+},
+{
+"t": "img",
+"id": "1_4127",
+"w": 1440,
+"h": 793,
+"x": 0,
+"bleed": true
+},
+{
+"t": "img",
+"id": "1_4128",
+"w": 1280,
+"h": 958,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_4186",
+"w": 1440,
+"h": 1077,
+"x": 0,
+"bleed": true
+},
+{
+"t": "img",
+"id": "1_4285",
+"w": 1278,
+"h": 1016,
+"x": 81,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_4532",
+"w": 1290,
+"h": 580,
+"x": 75,
+"bleed": false
+}
+],
+"visit": null,
+"thumb": "moodtune"
+},
+"kick": {
+"crumb": "kick",
+"title": "kick | sneakers store",
+"cover": "1_2972",
+"overview": "KICK is a concept sneaker-store website created for sneaker enthusiasts in Ukraine seeking the latest, most exclusive releases from top brands. The main challenge was to reflect the energy of streetwear culture while keeping the shopping experience intuitive — from browsing New Arrivals and Limited Editions to checkout. I designed the full UI/UX: brand visual identity, homepage, catalog with filtering, product page, basket, and checkout flow.",
+"meta": [
+[
+"project type",
+"ui/ux design, web design"
+],
+[
+"year",
+"2025"
+],
+[
+"my role",
+"ux/ui designer"
+]
+],
+"blocks": [
+{
+"t": "swatches",
+"label": "visual identity",
+"text": "Modern minimalism with urban energy: a clean black-and-white base keeps the interface readable and structured, while a vibrant neon-green accent (#40FF00) draws attention to buttons, highlights, and promo banners. Bold sans-serif type (Dela Gothic One for display, Trial Rooftop for UI text) gives the brand an edgy, streetwear-driven feel.",
+"colors": [
+"#40FF00",
+"#1C1C1C",
+"#FFFFFF"
+]
+},
+{
+"t": "cols",
+"n": 3,
+"items": [
+[
+"Solution 1",
+"Built a bold visual identity: a black-and-white base with a vibrant neon-green (#40FF00) accent, paired with bold display type (Trial Rooftop) to capture streetwear energy."
+],
+[
+"Solution 2",
+"Designed a modular catalog with rich filtering (brand, size, price, color, availability), making it easy to browse New Arrivals, Popular Models, and Limited Editions."
+],
+[
+"Solution 3",
+"Mapped the full purchase flow end-to-end — product page, basket, and a 3-step checkout form — so users move from discovery to payment without friction."
+]
+]
+},
+{
+"t": "card",
+"label": "Result",
+"text": "The result is a complete 5-screen UI kit (Homepage, Catalog, Product Page, Basket, Checkout) with a consistent, energetic visual identity across the whole site."
+},
+{
+"t": "text",
+"label": "Architecture & Prototypes",
+"text": "The structure is clear and logical, making it easy for users to navigate through a variety of categories and features.The architecture of the KICK website is designed to provide an intuitive and seamless user experience, reflecting the brand’s dedication to sneaker culture and customer-centric functionality."
+},
+{
+"t": "img",
+"id": "1_3019",
+"w": 1281,
+"h": 1121,
+"x": 0,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_3046",
+"w": 1280,
+"h": 3680,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_3067",
+"w": 1280,
+"h": 927,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_3078",
+"w": 1280,
+"h": 1625,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_3088",
+"w": 1280,
+"h": 958,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_3098",
+"w": 1280,
+"h": 1417,
+"x": 80,
+"bleed": false
+}
+],
+"visit": null,
+"thumb": "kick"
+},
+"hootnotes": {
+"crumb": "hootnotes",
+"title": "Hootnotes | Notetaking Playground",
+"cover": "1_9282",
+"overview": "Hootnotes is a collaborative notetaking platform: a visual “Playground” where people bring ideas, notes and teammates together in real time. They can write, sketch, add stickies, comment and plan in one shared space, on desktop, tablet or mobile.",
+"meta": [
+[
+"project type",
+"web design, UI/UX, templates"
+],
+[
+"year",
+"2025-2026"
+],
+[
+"my role",
+"UI/UX designer (second designer on the team)"
+]
+],
+"blocks": [
+{
+"t": "cols",
+"n": 2,
+"items": [
+[
+"key features",
+"Hootnotes combines real-time co-editing with a flexible visual canvas. Users can drop pins anywhere and start threaded discussions in context, capture ideas with sticky notes and rich text, and start faster with ready-made templates for studying, projects and creative planning. The platform also includes AI support, a searchable library of 6.2M+ audio and media assets, and automatic organisation of uploaded zip files. Living mind maps that grow as you write or speak are coming soon."
+],
+[
+"my contribution",
+"As the second designer, I worked on the marketing website and on the platform’s internal templates. On the website, I helped shape page layouts and visual presentation, communicating the product’s features clearly and making the product feel friendly and approachable. For the platform, I designed ready-made templates for study notes, project planning and brainstorming. They give users a clear structure from the first click and lower the barrier to starting a new Playground."
+]
+]
+},
+{
+"t": "card",
+"label": "business value",
+"text": "Hootnotes serves students, educators, creative teams and professionals who need one space to think and work together. Its templates speed up onboarding and help new users see value quickly. A free entry point, a partner programme and business plans open the product to both individual users and organisations."
+},
+{
+"t": "img",
+"id": "1_9308",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_9310",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_9312",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_9314",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_9316",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_9318",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_9320",
+"w": 1280,
+"h": 787,
+"x": 80,
+"bleed": false
+}
+],
+"visit": "https://hootnotes.io",
+"thumb": "hootnotes"
+},
+"winzip": {
+"crumb": "winzip",
+"title": "WinZip System Utilities",
+"cover": "1_9809",
+"overview": "WinZip System Utilities Suite is a PC maintenance app that cleans junk files, updates drivers, removes leftovers from uninstalled apps and clears privacy traces. The original interface had grown dated and didn’t match modern Windows System.The goal of the redesign was to keep the same structure and content but make the app clearer, easier to scan and feel like a native part of Windows 11.",
+"meta": [
+[
+"project type",
+"web design/ redesign"
+],
+[
+"year",
+"2026"
+],
+[
+"my role",
+"web designer"
+]
+],
+"blocks": [
+{
+"t": "cols",
+"n": 2,
+"items": [
+[
+"Stage 1 — Open Exploration",
+"The project started with no formal brief and full creative freedom. The client wanted to see how far the product could go visually. I began with research: I looked at competing PC-maintenance and system-utility apps, collected references from modern monitoring dashboards, and identified weak spots in the current interface. Then I explored several concepts in both light and dark themes, testing new layouts, a new visual language and different ways to present system health. This stage was about opening up options and showing the client a range of possible directions for the product."
+],
+[
+"Stage 2 — Same Structure, New Look",
+"After reviewing the concepts, the client narrowed the scope. The product’s layout, structure and set of features had to stay exactly as they were, with no new functionality. The task became a visual redesign of the existing dashboard. I kept every element in its place: navigation on the left, system status, key metrics, shortcuts and the recommended action. Then I rebuilt them as a clear card-based interface. The status area turned into an “Overview panel” with a prominent call to action. The metrics, previously crammed into one line of text, became separate, easy-to-scan cards. Shortcuts and the recommended action got their own sections. The client liked the result, but before making a final decision they wanted to see one more direction."
+]
+]
+},
+{
+"t": "card",
+"label": "Result — Native Windows 11",
+"text": "At the final stage the client decided the app should feel like a native part of the operating system and follow Microsoft’s own design system. The references were the Windows 11 Settings app and Microsoft PC Manager, and the sources were the Windows UI Kit, the Fluent 2 / WinUI 3 guidelines and the WinUI 3 Gallery. The brand hero stayed, but its main action became a clear, high-contrast button. Midway through, the client added a strict window size of 878×549 px. I followed the platform’s own rule here: at this width, Windows navigation collapses to icons. That freed enough space to fit the full dashboard without cutting any content. The result is close to native without being a copy of Windows, and the product kept its own identity."
+}
+],
+"visit": null,
+"thumb": null
+},
+"oishi": {
+"crumb": "oishi",
+"title": "oishi | noodle brand identity",
+"cover": "1_8827",
+"overview": "OISHI is a Ukrainian instant noodle brand built around the idea of \"delicious\" (the name, inspired by Japanese, means exactly that). It's a quick, affordable alternative to home cooking that doesn't fall short of it in taste or quality. The brand targets students, people who spend a lot of time on the go, and travelers who need a quick bite without feeling like they're eating junk food: GMO-free, low in calories, and made with real ingredients. I developed the brand's complete identity: the logo system, color and typography palettes, patterns, packaging design, and marketing materials. The goal was to give a mass-market product from the instant noodle category a playful, hand-drawn character with a street-food vibe.",
+"meta": [
+[
+"project type",
+"brand identity & packaging"
+],
+[
+"year",
+"2024"
+],
+[
+"my role",
+"brand designer"
+]
+],
+"blocks": [
+{
+"t": "cols",
+"n": 3,
+"items": [
+[
+"Solution 1",
+"I designed a hand-lettered wordmark: the letters are formed from a wavy, noodle-like shape rendered in white, with a red circle placed inside the \"O\" as a nod to Japan. The logo is supported by a modular grid, clear-space rules, and a minimum size of 2 × 1 cm."
+],
+[
+"Solution 2",
+"I created a cohesive visual system: a bold black-and-white base with accents of red, orange, navy, and gold; two typefaces, Gill Sans for documentation and the display font Molot for packaging and advertising; handcrafted textures and patterns; and a cast of original illustrated characters."
+],
+[
+"Solution 3",
+"I applied the identity across every aspect of the brand: corporate stationery (business cards, letterheads, envelopes), a marketing campaign (posters, van branding, boxes, packing tape), and full packaging visualizations for the line of noodle cups."
+]
+]
+},
+{
+"t": "card",
+"label": "Result",
+"text": "The result is a cohesive, playful brand system, from the logo all the way to the branded van, that gives a mass-market instant noodle product a handcrafted feel, a sense of lightness, and strong shelf recognition."
+},
+{
+"t": "palette",
+"label": "brand colors & fonts",
+"img": "1_8858",
+"w": 1138,
+"h": 91,
+"text": "Typography: Gill Sans (Regular) for business documentation and body text · Molot (Bold Display) for packaging, posters, and outdoor advertising."
+},
+{
+"t": "img",
+"id": "1_8884",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8886",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8888",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8890",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8892",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8894",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8896",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8898",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8900",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8902",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8904",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8906",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8908",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8910",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8912",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8914",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8916",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+},
+{
+"t": "img",
+"id": "1_8918",
+"w": 1280,
+"h": 700,
+"x": 80,
+"bleed": false
+}
+],
+"visit": null,
+"thumb": "oishi"
+}
+};
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "hootnotes.webp", "kick.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
+const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
+const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
+const FILTERS=['all','ux/ui design','brand strategy','visual identity','art direction','packaging','digital'];
+const HARD=[['UI/UX Design','Проєктую інтуїтивні та зручні цифрові продукти, орієнтуючись на потреби користувача.'],['Web Design','Розробляю сучасні сайти, лендинги та digital-платформи з продуманою структурою й адаптивністю.'],['Mobile App Design','Створюю зрозумілі та функціональні інтерфейси для мобільних застосунків.'],['Design Systems','Будую масштабовані дизайн-системи, UI kits та component libraries для послідовного досвіду.'],['Prototyping','Перетворюю ідеї на інтерактивні прототипи та опрацьовую user flows перед розробкою.'],['Друковані та цифрові медіа','дизайн POS-матеріалів та для соцмереж, діджитал-кампаній, веб-ресурсів.'],['Ретуш і фотообробка','робота з RAW-файлами, кольорокорекція, ретуш портретів, продуктів і архітектури.'],['Відеомонтаж','нарізка, кольорокорекція, застосування ефектів, звуковий дизайн.'],['Adobe Creative Suite','<b>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Audition</b><small>високий рівень володіння.</small>'],['Figma','високий рівень володіння.'],['AI','<b>ChatGPT, Lovable, Remini, NanoBanana, ElevenLabs, Claude, Sora, Krea AI</b><small>знання та вміння працювати з різними AI платформами.</small>']];
+const SOFT=['Аналітичне та креативне мислення та здатність генерувати оригінальні ідеї.','Орієнтація на користувача та розуміння принципів UX/UI.','Адаптивність до змін та нових вимог.','Відмінна організація роботи і зосередженість на результаті.','Вміння ефективно комунікувати та доносити свою думку.','Емоційна зрілість та стійкість у робочих процесах.','Ініціативність і відповідальність за результат від ідеї до реалізації.','Орієнтація на користувача та розуміння принципів дизайна та маркетингу.'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const src=k=>IMGS.has(k+'.webp')?'img/'+k+'.webp':null;
+const thumb=k=>src(k)||src(P[k].cover);
+const card=k=>{const s=thumb(k);return `<a class="card rv" href="#${k}"><div class="im">${s?`<img src="${s}" alt="${esc(NAMES[k])}" loading="lazy">`:''}</div><div><p class="n">${esc(NAMES[k])}</p><p class="k">${esc(P[k].meta[0][1])}</p></div></a>`};
+
+$('hard').innerHTML=HARD.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+$('soft').innerHTML=SOFT.map((t,i)=>`<div><b>${i+1}</b><p>${t}</p></div>`).join('');
+const rows=[['c-a',['devpulse','fuarry']],['c-b',['moodtune','kick']],['c-c',['hootnotes','winzip','oishi']]];
+$('home-cards').innerHTML=rows.map(([c,ks])=>`<div class="cards ${c}">${ks.map(card).join('')}</div>`).join('');
+
+let filter='all';
+const drawProjects=()=>{
+ $('filters').innerHTML=FILTERS.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
+ $('proj-cards').innerHTML=ORDER.filter(k=>filter==='all'||TAGS[k].includes(filter)).map(card).join('');
+ observe();
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;drawProjects()});
+
+const block=b=>{
+ if(b.t==='cols')return `<div class="cols rv" style="grid-template-columns:repeat(${b.n},minmax(0,1fr))">${b.items.map(([l,t])=>`<div><p class="sm">${esc(l)}</p><p class="big">${esc(t)}</p></div>`).join('')}</div>`;
+ if(b.t==='card'){const s=b.img&&src(b.img);return `<div class="box rv"><p class="sm">${esc(b.label)}</p><div class="in"><p class="big">${esc(b.text)}</p>${s?`<img src="${s}" alt="" loading="lazy">`:''}</div></div>`}
+ if(b.t==='text')return `<div class="ovw rv" style="padding:20px 0 0"><p class="sm">${esc(b.label)}</p><p class="big">${esc(b.text)}</p></div>`;
+ if(b.t==='swatches')return `<div class="ovw rv" style="padding:0"><p class="sm">${esc(b.label)}</p><p class="big">${esc(b.text)}</p><div class="sw">${b.colors.map(c=>`<div><i style="background:${c}"></i>${c}</div>`).join('')}</div></div>`;
+ if(b.t==='palette'){const s=src(b.img);return `<div class="ovw rv" style="padding:0"><p class="sm">${esc(b.label)}</p>${s?`<img src="${s}" alt="" loading="lazy" style="width:${b.w/12.8}%">`:''}<p class="big">${esc(b.text)}</p></div>`}
+ if(b.t==='img'){const s=src(b.id);if(!s)return '';
+  const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':'pic';
+  const st=wide?`style="width:${b.w/14.4}%;--ml:${b.x/14.4*1.0}%"`:(!b.bleed&&b.w<1280?`style="width:${b.w/12.8}%"`:'');
+  return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
+ return '';
+};
+const drawCase=k=>{
+ const p=P[k], cv=src(p.cover)||thumb(k);
+ const others=ORDER.filter(x=>x!==k);const i=ORDER.indexOf(k);const nx=[1,2,3].map(d=>ORDER[(i+d)%ORDER.length]).filter(x=>x!==k);
+ $('case').innerHTML=`<section class="band ph"><p class="crumb"><a href="#projects">projects</a><span>•</span><span>${esc(p.crumb)}</span></p><div class="h"><h1>${esc(p.title)}</h1>${p.visit?`<a class="visit" href="${p.visit}">visit website</a>`:''}</div></section>
+ <section class="band cover"><div>${cv?`<img src="${cv}" alt="${esc(p.title)}">`:''}</div></section>
+ <section class="band ovw"><p class="sm">project overview</p><p class="big">${esc(p.overview)}</p></section>
+ <section class="band rule meta" id="meta">${p.meta.map(([a,b])=>`<div><p class="sm">${esc(a)}</p><p data-t="${esc(b)}">${RM()?esc(b):''}</p></div>`).join('')}</section>
+ <section class="band gal">${p.blocks.map(block).join('')}</section>
+ <section class="band rule other"><h2>other projects</h2><div class="cards c-c">${nx.map(card).join('')}</div></section>`;
+};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const observe=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+const route=()=>{
+ const h=location.hash.slice(1);
+ const view=P[h]?'case':h==='projects'?'projects':'home';
+ for(const m of ['home','projects','case'])$(m).hidden=m!==view;
+ if(view==='case'){drawCase(h);metaIo.observe($('meta'))}
+ if(view==='projects')drawProjects();
+ $('n-home').classList.toggle('on',view==='home');
+ $('n-proj').classList.toggle('on',view==='projects');
+ document.title=view==='case'?P[h].title+' — Maryna Khanina':'Maryna Khanina — portfolio';
+ window.scrollTo(0,0);
+ observe();
+};
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const typeText=(el,full,speed,cb)=>{let i=0;el.textContent='';el.classList.add('typing');
+ const step=()=>{el.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,speed);else{el.classList.remove('typing');cb&&cb()}};setTimeout(step,150)};
+const metaIo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;metaIo.unobserve(e.target);
+ if(RM())return;const ps=[...e.target.querySelectorAll('[data-t]')];
+ const next=j=>{if(j<ps.length)typeText(ps[j],ps[j].dataset.t,60,()=>next(j+1))};next(0)}),{threshold:.5});
+const first=document.querySelector('.sub .first'), full=first.textContent;
+const type=()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){first.classList.add('done');return}
+ let i=0;first.textContent='';first.classList.remove('done');first.classList.add('typing');
+ const step=()=>{first.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,45);else{first.classList.remove('typing');first.classList.add('done')}};
+ setTimeout(step,200);
+};
+const typeIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){typeIo.unobserve(first);type()}}),{threshold:.6});
+typeIo.observe(first);
+addEventListener('hashchange',()=>{if(location.hash.slice(1)===''||location.hash==='#'){typeIo.observe(first)}});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
