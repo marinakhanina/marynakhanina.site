@@ -72,7 +72,8 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .soft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .soft div{background:var(--card);border-radius:5px;padding:20px 24px;display:flex;flex-direction:column;gap:8px}
 .soft b{color:var(--acc);font-size:28px}
-.soft p{font-size:20px;line-height:1.4;color:var(--ink2)}
+.soft h3{margin:0;font-size:20px;line-height:1.3;font-weight:700;color:var(--ink2)}
+.soft p{font-size:20px;line-height:1.4;color:#a9a9a6}
 
 /* project cards */
 .grid{display:flex;flex-direction:column;gap:40px;padding-bottom:60px}
@@ -1046,7 +1047,16 @@ const HARD=[
 ["Ретуш і фотообробка", "Обробляю RAW-файли, роблю кольорокорекцію та ретуш портретів, продуктів і архітектури."],
 ["Відеомонтаж", "Монтую ролики: нарізка, кольорокорекція, ефекти та звуковий дизайн."]
 ];
-const SOFT=['Аналітичне та креативне мислення та здатність генерувати оригінальні ідеї.','Орієнтація на користувача та розуміння принципів UX/UI.','Адаптивність до змін та нових вимог.','Відмінна організація роботи і зосередженість на результаті.','Вміння ефективно комунікувати та доносити свою думку.','Емоційна зрілість та стійкість у робочих процесах.','Ініціативність і відповідальність за результат від ідеї до реалізації.','Орієнтація на користувача та розуміння принципів дизайна та маркетингу.'];
+const SOFT=[
+["Комунікація", "Пояснюю дизайн-рішення простою мовою й аргументую їх."],
+["Командна робота", "Працюю разом із засновниками та іншими дизайнерами."],
+["Робота з фідбеком", "Спокійно сприймаю правки й допрацьовую дизайн."],
+["Самостійність та ініціатива", "Беру відповідальність за результат від ідеї до реалізації."],
+["Орієнтація на користувача", "Ставлю потреби користувача в основу кожного рішення."],
+["Розуміння бізнесу", "Враховую цілі бізнесу та маркетингу, а не лише естетику."],
+["Адаптивність", "Легко підлаштовуюсь під нові вимоги та обмеження проєкту."],
+["Організованість", "Тримаю порядок у роботі та фокус на результаті."]
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const src=k=>IMGS.has(k+'.webp')?'img/'+k+'.webp':null;
@@ -1054,7 +1064,7 @@ const thumb=k=>src(k)||src(P[k].cover);
 const card=k=>{const s=thumb(k);return `<a class="card rv" href="#${k}"><div class="im">${s?`<img src="${s}" alt="${esc(NAMES[k])}" loading="lazy">`:''}</div><div><p class="n">${esc(NAMES[k])}</p><p class="k">${esc(P[k].meta[0][1])}</p></div></a>`};
 
 $('hard').innerHTML=HARD.map(([a,b])=>`<div class="rv"><b>${a}</b><p>${b}</p></div>`).join('');
-$('soft').innerHTML=SOFT.map((t,i)=>`<div class="rv"><b>${i+1}</b><p>${t}</p></div>`).join('');
+$('soft').innerHTML=SOFT.map(([h,t],i)=>`<div class="rv"><b>${i+1}</b><h3>${h}</h3><p>${t}</p></div>`).join('');
 const rows=[['c-a',['devpulse','fuarry']],['c-b',['moodtune','kick']],['c-c',['hootnotes','winzip','oishi']]];
 $('home-cards').innerHTML=rows.map(([c,ks])=>`<div class="cards ${c}">${ks.map(card).join('')}</div>`).join('');
 
