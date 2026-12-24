@@ -69,7 +69,6 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .hard b{font-size:20px;color:var(--ink2);line-height:1.3}
 .hard p{font-size:20px;line-height:1.4;color:var(--mut)}
 .hard p b{display:block}
-.hard p small{display:block;font-size:14px;margin-top:6px}
 .soft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .soft div{background:var(--card);border-radius:5px;padding:20px 24px;display:flex;flex-direction:column;gap:8px}
 .soft b{color:var(--acc);font-size:28px}
@@ -1034,7 +1033,19 @@ const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi']
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
 const FILTERS=['all','ux/ui design','brand strategy','visual identity','art direction','packaging','digital'];
-const HARD=[['UI/UX Design','Проєктую інтуїтивні та зручні цифрові продукти, орієнтуючись на потреби користувача.'],['Web Design','Розробляю сучасні сайти, лендинги та digital-платформи з продуманою структурою й адаптивністю.'],['Mobile App Design','Створюю зрозумілі та функціональні інтерфейси для мобільних застосунків.'],['Design Systems','Будую масштабовані дизайн-системи, UI kits та component libraries для послідовного досвіду.'],['Prototyping','Перетворюю ідеї на інтерактивні прототипи та опрацьовую user flows перед розробкою.'],['Друковані та цифрові медіа','дизайн POS-матеріалів та для соцмереж, діджитал-кампаній, веб-ресурсів.'],['Ретуш і фотообробка','робота з RAW-файлами, кольорокорекція, ретуш портретів, продуктів і архітектури.'],['Відеомонтаж','нарізка, кольорокорекція, застосування ефектів, звуковий дизайн.'],['Adobe Creative Suite','<b>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Audition</b><small>високий рівень володіння.</small>'],['Figma','високий рівень володіння.'],['AI','<b>ChatGPT, Lovable, Remini, NanoBanana, ElevenLabs, Claude, Sora, Krea AI</b><small>знання та вміння працювати з різними AI платформами.</small>']];
+const HARD=[
+["UI/UX Design", "Проєктую зручні інтерфейси під потреби користувача: від user flow до макетів."],
+["Web Design", "Проєктую сайти й лендинги з продуманою структурою та адаптивними макетами."],
+["AI", "<b>Claude, Claude Code, ChatGPT, Lovable, Remini, Nano Banana, ElevenLabs, Sora, Krea AI</b>Працюю з AI-інструментами для тексту, коду, зображень, відео та звуку."],
+["Figma", "Високий рівень володіння: макети, прототипи, компоненти та UI kits."],
+["Adobe Creative Cloud", "<b>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Audition</b>Високий рівень володіння: графіка, верстка, відео та звук."],
+["Mobile App Design", "Проєктую інтерфейси мобільних застосунків із простою навігацією та зрозумілими сценаріями."],
+["Design Systems", "Створюю дизайн-системи, UI kits і бібліотеки компонентів для цілісного продукту."],
+["Prototyping", "Збираю інтерактивні прототипи та опрацьовую user flow до початку розробки."],
+["Друковані та цифрові медіа", "Розробляю POS-матеріали, а також графіку для соцмереж, digital-кампаній і вебресурсів."],
+["Ретуш і фотообробка", "Обробляю RAW-файли, роблю кольорокорекцію та ретуш портретів, продуктів і архітектури."],
+["Відеомонтаж", "Монтую ролики: нарізка, кольорокорекція, ефекти та звуковий дизайн."]
+];
 const SOFT=['Аналітичне та креативне мислення та здатність генерувати оригінальні ідеї.','Орієнтація на користувача та розуміння принципів UX/UI.','Адаптивність до змін та нових вимог.','Відмінна організація роботи і зосередженість на результаті.','Вміння ефективно комунікувати та доносити свою думку.','Емоційна зрілість та стійкість у робочих процесах.','Ініціативність і відповідальність за результат від ідеї до реалізації.','Орієнтація на користувача та розуміння принципів дизайна та маркетингу.'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
