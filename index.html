@@ -130,10 +130,14 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 @media(hover:hover) and (pointer:fine){
  nav a:hover,.crumb a:hover,footer .info a:hover,.filters button:hover,.grid h2 a:hover{background-size:100% 1px}
  .visit:hover{background-size:100% 100%;color:#141414}
+ .hard>div:hover{background-color:var(--acc)}
+ .hard>div:hover :is(b,p){color:#000}
  .card:hover .n{color:var(--acc)}
  .card:hover .im img{transform:scale(1.06) translate(calc(var(--mx,0)*-2%),calc(var(--my,0)*-2%))}
 }
 .visit:focus-visible{background-size:100% 100%;color:#141414}
+.hard>div{transition:background-color .35s}
+.hard b,.hard p{transition:color .35s}
 .card .im{transition:scale .3s var(--out)}
 .card:active .im{scale:.985}
 
@@ -194,7 +198,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  h2{font-size:32px}
  .sw i{width:96px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
 </style>
 </head>
 <body>
