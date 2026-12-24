@@ -70,18 +70,19 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .hard p{font-size:20px;line-height:1.4;color:var(--mut)}
 .hard p b{display:block}
 /* soft skills: cards scroll past a pinned number that slips under their edge */
-.soft{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.soft{--left:29%;position:relative;display:grid;grid-template-columns:var(--left) minmax(0,1fr);gap:12px}
 .soft>*{grid-row:1}
-.code{position:absolute;inset:0 calc(50% + 6px) 0 0;margin:0;overflow:hidden;columns:2;column-gap:120px;column-fill:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#fff;opacity:.09;user-select:none;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 12% 88%,#0000);mask:linear-gradient(#0000,#000 12% 88%,#0000)}
-.count{--fs:min(30vw,420px);grid-column:1;position:sticky;top:calc(50vh - var(--fs)*.42);align-self:start;justify-self:end;margin-right:-.14em;display:flex;width:max-content;height:.84em;overflow:clip;font:300 var(--fs)/.84 "Funnel Sans",Arimo,sans-serif;letter-spacing:-.04em;color:#f6f5f152;user-select:none}
+.code{position:absolute;inset:0 calc(100% - var(--left)) 0 0;margin:0;overflow:hidden;columns:2;column-gap:40px;column-fill:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#fff;opacity:.09;user-select:none;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 12% 88%,#0000);mask:linear-gradient(#0000,#000 12% 88%,#0000)}
+.count{--fs:min(30vw,420px);grid-column:1;position:sticky;top:calc(50vh - var(--fs)*.42);align-self:start;margin-left:-.05em;display:flex;width:max-content;height:.84em;overflow:clip;font:300 var(--fs)/.84 "Funnel Sans",Arimo,sans-serif;letter-spacing:-.04em;color:#f6f5f152;user-select:none}
 .reel{display:flex;flex-direction:column;transform:translateY(calc(var(--n)*-.84em));transition:transform .7s var(--out)}
 .reel i{font-style:normal;height:.84em;flex:none}
 .cards-soft{grid-column:2;position:relative;display:grid;gap:12px}
-.cards-soft>div{position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:28px;border-radius:5px;background:var(--card)}
-.cards-soft>div::before{content:"";position:absolute;inset:12px;border:1px solid #6b6b6b;pointer-events:none;transition:border-color .35s;--c:conic-gradient(#000 0 0);-webkit-mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;-webkit-mask-repeat:no-repeat;mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;mask-repeat:no-repeat}
-.cards-soft p{font-size:20px;line-height:1.4;color:var(--ink2);max-width:30ch}
+.cards-soft>div{position:relative;min-height:212px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:28px;border-radius:5px;background:var(--card)}
+.cards-soft>div::before{content:"";position:absolute;inset:4px;border:1px solid var(--acc);opacity:0;pointer-events:none;transition:opacity .35s,inset .5s var(--out);--c:conic-gradient(#000 0 0);-webkit-mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;-webkit-mask-repeat:no-repeat;mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;mask-repeat:no-repeat}
+.cards-soft p{font-size:20px;line-height:1.4;color:var(--ink2);text-wrap:pretty}
+.cards-soft p span{display:block;margin-top:8px;color:#a9a9a6}
 .cards-soft h3{margin:0;font-size:28px;line-height:1.15;font-weight:400;letter-spacing:-.02em;color:var(--ink2);transition:color .35s}
-.cards-soft .on::before{border-color:var(--acc)}
+.cards-soft .on::before{opacity:1;inset:12px}
 .cards-soft .on h3{color:var(--acc)}
 
 /* project cards */
@@ -214,8 +215,8 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 }
 @media(max-width:700px){
- .soft{grid-template-columns:64px minmax(0,1fr);gap:10px}
- .count{--fs:64px;justify-self:start;margin:0}
+ .soft{--left:64px;gap:10px}
+ .count{--fs:64px;margin:0}
  .code{display:none}
  .cards-soft{gap:10px}
  .cards-soft>div{min-height:190px;padding:26px}
@@ -240,7 +241,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  h2{font-size:32px}
  .sw i{width:96px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}}
 </style>
 </head>
 <body>
@@ -1067,14 +1068,14 @@ const HARD=[
 ["Відеомонтаж", "Монтую ролики: нарізка, кольорокорекція, ефекти та звуковий дизайн."]
 ];
 const SOFT=[
-["Комунікація", "Пояснюю дизайн-рішення простою мовою й аргументую їх."],
-["Командна робота", "Працюю разом із засновниками та іншими дизайнерами."],
-["Робота з фідбеком", "Спокійно сприймаю правки й допрацьовую дизайн."],
-["Самостійність та ініціатива", "Беру відповідальність за результат від ідеї до реалізації."],
-["Орієнтація на користувача", "Ставлю потреби користувача в основу кожного рішення."],
-["Розуміння бізнесу", "Враховую цілі бізнесу та маркетингу, а не лише естетику."],
-["Адаптивність", "Легко підлаштовуюсь під нові вимоги та обмеження проєкту."],
-["Організованість", "Тримаю порядок у роботі та фокус на результаті."]
+["Комунікація", "Пояснюю дизайн-рішення простою мовою й аргументую їх.", "Показую замовнику кілька напрямів, щоб було з чого обирати."],
+["Командна робота", "Працюю разом із засновниками та іншими дизайнерами.", "У devpulse веду дизайн разом із засновниками, у hootnotes працювала другим дизайнером у команді."],
+["Робота з фідбеком", "Спокійно сприймаю правки й допрацьовую дизайн.", "Редизайн winzip уточнювала в кілька етапів, спираючись на відгуки клієнта."],
+["Самостійність та ініціатива", "Беру відповідальність за результат від ідеї до реалізації.", "Можу почати без готового брифу: досліджую конкурентів, збираю референси та пропоную концепції."],
+["Орієнтація на користувача", "Ставлю потреби користувача в основу кожного рішення.", "Визначаю сегменти аудиторії, продумую user flow і спрощую шлях до потрібної дії."],
+["Розуміння бізнесу", "Враховую цілі бізнесу та маркетингу, а не лише естетику.", "Проєктую сторінки так, щоб вони викликали довіру й приводили до звернень."],
+["Адаптивність", "Легко підлаштовуюсь під нові вимоги та обмеження проєкту.", "Коли для winzip зафіксували розмір вікна, розмістила весь дашборд без втрати контенту."],
+["Організованість", "Тримаю порядок у роботі та фокус на результаті.", "Збираю компоненти й сторінки в систему, щоб нові розділи з’являлися швидко та в одному стилі."]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -1083,7 +1084,7 @@ const thumb=k=>src(k)||src(P[k].cover);
 const card=k=>{const s=thumb(k);return `<a class="card rv" href="#${k}"><div class="im">${s?`<img src="${s}" alt="${esc(NAMES[k])}" loading="lazy">`:''}</div><div><p class="n">${esc(NAMES[k])}</p><p class="k">${esc(P[k].meta[0][1])}</p></div></a>`};
 
 $('hard').innerHTML=HARD.map(([a,b])=>`<div class="rv"><b>${a}</b><p>${b}</p></div>`).join('');
-$('soft').innerHTML=SOFT.map(([h,t])=>`<div class="rv"><p>${t}</p><h3>${h}</h3></div>`).join('');
+$('soft').innerHTML=SOFT.map(([h,t,more])=>`<div class="rv"><p>${t} <span>${more}</span></p><h3>${h}</h3></div>`).join('');
 $('reel').innerHTML=SOFT.map((_,i)=>`<i>${i+1}</i>`).join('');
 /* the faint code behind the cards is this page's own stylesheet */
 $('code').textContent=document.querySelector('style').textContent.trim().slice(0,16000);
@@ -1095,7 +1096,8 @@ const countSoft=()=>{
  const r=$('soft').getBoundingClientRect();if(!r.height)return;
  const start=160,end=Math.min(innerHeight-80-r.height,start-480);
  const p=Math.min(1,Math.max(0,(start-r.top)/(start-end)));
- const n=Math.min(softCards.length-1,Math.floor(p*softCards.length));
+ /* cards differ in height on phones, so find the one at this depth of the list */
+ const n=Math.max(0,softCards.findLastIndex(c=>c.offsetTop<=p*r.height));
  if(n===softNow)return;softNow=n;
  softCards.forEach((c,i)=>c.classList.toggle('on',i===n));
  $('reel').style.setProperty('--n',n);
