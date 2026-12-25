@@ -152,6 +152,18 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .logo img{width:min(56%,200px)}
 .gal .soft{margin-top:0}
 .part{display:flex;flex-direction:column;gap:40px;padding-top:40px}
+/* wireframe over the final screen: the edge between them moves by itself, a pointer takes it over */
+@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
+.wipes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wipes figure{margin:0;padding:28px 28px 24px;border-radius:5px;background:var(--card);display:flex;flex-direction:column;gap:24px}
+.wipes figcaption{font-size:20px;line-height:1.3;color:var(--ink2)}
+.wp{position:relative;touch-action:pan-y;user-select:none;cursor:ew-resize;aspect-ratio:400/811;animation:wipe 7s ease-in-out var(--dl) infinite alternate}
+.wp.held{animation:none}
+.wp img{display:block;width:100%;height:100%}
+.wp>div{position:absolute;inset:2.2% 5.1%;border-radius:12.5%/5.8%;overflow:hidden}
+.wp>div img{clip-path:inset(0 0 0 var(--x))}
+.wp>div::after{content:"";position:absolute;inset:0 auto 0 calc(var(--x) - 1px);width:2px;background:var(--acc)}
+@keyframes wipe{0%,12%{--x:0%}88%,to{--x:100%}}
 /* carousel: slides sit on a curve, JS sets --d (distance from the middle) on each. Tall mockups pan while in front */
 .caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);padding-block:20px;overflow:clip;outline:none}
 .caro:focus-visible .bar b{outline:2px solid var(--acc);outline-offset:6px}
@@ -163,6 +175,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .sl::after{content:"";position:absolute;inset:4px;z-index:2;border:1px solid var(--br);opacity:0;pointer-events:none;transition:opacity .35s,inset .5s var(--out);--c:conic-gradient(#000 0 0);-webkit-mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;-webkit-mask-repeat:no-repeat;mask:var(--c) 0 0/16px 16px,var(--c) 100% 0/16px 16px,var(--c) 0 100%/16px 16px,var(--c) 100% 100%/16px 16px;mask-repeat:no-repeat}
 .sl.on::after{opacity:1;inset:12px}
 .sl>img{position:absolute;inset:7cqh 5cqw;width:90cqw;height:86cqh;max-width:none;object-fit:contain}
+.sl.fill>img{inset:0;width:100%;height:100%;object-fit:cover}
 .sl .pan{position:absolute;inset:8cqh 0 auto;display:flex;justify-content:center;gap:4cqw}
 .sl .pan img{width:var(--iw);height:auto;flex:none;align-self:flex-start;animation:pan var(--t) linear infinite paused}
 .sl.on .pan img{animation-play-state:running}
@@ -291,6 +304,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .bar{gap:16px}.bar b{font-size:48px}.bar p{font-size:17px}.bar button{width:48px;height:48px}.bar button+button{margin-left:-6px}
  .tile .say{font-size:17px}
  .tile.row{grid-template-columns:minmax(0,1fr);gap:28px}
+ .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px;margin-top:-30px}.sw div{padding:12px;font-size:13px}
  .final,.final.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding:24px}
  .final.solo{padding-top:120px}.final.solo .top{position:absolute;top:24px;left:24px}
@@ -318,7 +332,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  h2{font-size:32px}
 }
 @media(max-width:360px){.sw{flex-wrap:wrap;height:auto}.sw div{flex:1 0 40%;min-height:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img{animation:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp{animation:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
 </style>
 </head>
 <body>
@@ -610,85 +624,112 @@ const P={
 "items": [
 [
 "key features",
-"MoodTune holds strong business potential by combining the universal appeal of music with advanced AI-driven personalisation. Its adaptability for different occasions and demographics opens opportunities for global reach, while partnerships with music platforms, brands, and event organizers can drive additional revenue streams. Through subscription models, targeted promotions, and exclusive content, MoodTune transforms emotional connection into measurable business growth, positioning itself as both an innovative product and a scalable investment opportunity."
+"MoodTune offers a deeply personalized music experience through AI-generated playlists tailored to your emotions, analyzing your listening patterns and behavior to understand your mood. It provides smart recommendations and artist suggestions that evolve with you, creating the perfect soundtrack for your daily routines, special events, or spontaneous moments. Designed for users of all ages and musical preferences, MoodTune goes beyond streaming — it becomes your emotional companion through sound."
 ],
 [
 "business value",
-"MoodTune offers a deeply personalized music experience through AI-generated playlists tailored to your emotions, analyzing your listening patterns and behavior to understand your mood. It provides smart recommendations and artist suggestions that evolve with you, creating the perfect soundtrack for your daily routines, special events, or spontaneous moments. Designed for users of all ages and musical preferences, MoodTune goes beyond streaming — it becomes your emotional companion through sound."
+"MoodTune holds strong business potential by combining the universal appeal of music with advanced AI-driven personalisation. Its adaptability for different occasions and demographics opens opportunities for global reach, while partnerships with music platforms, brands, and event organizers can drive additional revenue streams. Through subscription models, targeted promotions, and exclusive content, MoodTune transforms emotional connection into measurable business growth, positioning itself as both an innovative product and a scalable investment opportunity."
 ]
 ]
 },
 {
-"t": "img",
-"id": "1_3708",
-"w": 1440,
-"h": 600,
-"x": 0,
-"bleed": true
+"t": "count",
+"title": "how it works",
+"items": [
+[
+"pick a mood",
+"Choose one of nine moods, or let MoodTune detect yours by analysing the camera image."
+],
+[
+"or describe it",
+"Write a few words or emoji about how you feel or the atmosphere around you."
+],
+[
+"let AI analyse it",
+"MoodTune reads the input and picks the music, while one calm screen shows that the playlist is almost ready."
+],
+[
+"press play",
+"The playlist is ready to listen to, save to the library and share with friends."
+]
+]
 },
 {
-"t": "img",
-"id": "1_3735",
-"w": 1440,
-"h": 727,
-"x": 0,
-"bleed": true
+"t": "logo",
+"label": "logo",
+"text": "The switch design symbolizes control, personalization, and the ability to change your state, much like MoodTune allows users to do that.",
+"bg": "#e8023b",
+"img": "img/moodtune-logo.svg"
 },
 {
-"t": "img",
-"id": "1_3788",
-"w": 1440,
-"h": 704,
-"x": 0,
-"bleed": true
+"t": "swatches",
+"colors": [
+"#E8023B",
+"#7A132E",
+"#211C1D",
+"#FFFFFF"
+]
 },
 {
-"t": "img",
-"id": "1_3850",
-"w": 1440,
-"h": 773,
-"x": 0,
-"bleed": true
+"t": "wipe",
+"title": "from wireframe to interface",
+"items": [
+[
+"moodtune-home",
+"home"
+],
+[
+"moodtune-notif",
+"notifications"
+],
+[
+"moodtune-lib",
+"library"
+],
+[
+"moodtune-play",
+"player"
+]
+]
 },
 {
-"t": "img",
-"id": "1_4127",
-"w": 1440,
-"h": 793,
-"x": 0,
-"bleed": true
+"t": "caro",
+"label": "moodtune screens",
+"slides": [
+{
+"id": "moodtune-mood",
+"cap": "mood detection",
+"bg": "#ebebe0",
+"full": 1
 },
 {
-"t": "img",
-"id": "1_4128",
-"w": 1280,
-"h": 958,
-"x": 80,
-"bleed": false
+"id": "moodtune-main",
+"cap": "home and notifications",
+"bg": "#e8023b"
 },
 {
-"t": "img",
-"id": "1_4186",
-"w": 1440,
-"h": 1077,
-"x": 0,
-"bleed": true
+"id": "moodtune-listen",
+"cap": "library and player",
+"bg": "#e1ff2a"
 },
 {
-"t": "img",
-"id": "1_4285",
-"w": 1278,
-"h": 1016,
-"x": 81,
-"bleed": false
+"id": "moodtune-list",
+"cap": "playlist and settings",
+"bg": "#ebebe0"
 },
 {
-"t": "img",
-"id": "1_4532",
-"w": 1290,
-"h": 580,
-"x": 75,
-"bleed": false
+"id": "moodtune-start",
+"cap": "start, sign up and log in",
+"bg": "#e8023b"
+}
+]
+},
+{
+"t": "final",
+"label": "Result",
+"text": "The result is a mobile app concept that covers the whole path from sign-up and mood detection to a ready playlist, held together by one logo, one colour palette and one simple idea: a switch for your mood.",
+"bg": "#e8023b",
+"img": "moodtune-phones"
 }
 ],
 "visit": null,
@@ -1307,7 +1348,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1391,23 +1432,32 @@ const slide=(m,i)=>{
   return `<div class="sl story" data-i="${i}" style="--bg:${m.bg};--s:${m.sec||1.8}s">${f}</div>`}
  const img=(alt)=>`<img src="${src(m.id)}" alt="${alt}" draggable="false">`;
  const in_=m.tall?`<div class="pan">${Array.from({length:m.copies||1},(_,n)=>img(n?'':esc(m.cap))).join('')}</div>`:img(esc(m.cap));
- return `<div class="sl${m.tall?' tall':''}" data-i="${i}" style="--bg:${m.bg};--br:${lum(m.bg)>.25?'#141414':'#f6f5f1'};${m.pic?`background-image:url(${m.pic});background-size:100% 100%;`:''}--iw:${m.w||0}cqw;--t:12s">${in_}</div>`;
+ return `<div class="sl${m.tall?' tall':''}${m.full?' fill':''}" data-i="${i}" style="--bg:${m.bg};--br:${lum(m.bg)>.25?'#141414':'#f6f5f1'};${m.pic?`background-image:url(${m.pic});background-size:100% 100%;`:''}--iw:${m.w||0}cqw;--t:12s">${in_}</div>`;
 };
 const block=b=>{
  if(b.t==='tiles'){const n=b.items.length,c=n===1?'full row':n===2?'half':'third';
   return `<div class="tiles">${b.items.map(([l,t],i)=>`<div class="tile ${c}${i%2?' light':''} rv"><p class="top">${esc(l)}</p><p class="say">${esc(t)}</p></div>`).join('')}</div>`}
  if(b.t==='swatches')return `<div class="sw rv">${b.colors.map(c=>`<div style="background:${c};color:${lum(c)>.4?'#141414':'#fff'}">${c}</div>`).join('')}</div>`;
- if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
- if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${src(b.img)}" alt="" loading="lazy"></div></div>`;
+ if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}${b.bg&&lum(b.bg)<.35?';color:#fff':''}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
+ if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${b.img.includes('/')?b.img:src(b.img)}" alt="" loading="lazy"></div></div>`;
  if(b.t==='caro'){const c=`<div class="caro${b.tall?' upright':''} rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
   return b.title?`<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${c}</div>`:c}
  if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
+ if(b.t==='wipe')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="wipes">${b.items.map(([id,cap],i)=>`<figure class="rv"><div class="wp" style="--dl:${i*-1.1}s"><img src="${src(id)}" alt="${esc(cap)}, final interface" loading="lazy" draggable="false"><div><img src="${src(id+'-wire')}" alt="${esc(cap)}, wireframe" loading="lazy" draggable="false"></div></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
   const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
   const st=wide?`style="width:${b.w/14.4}%;--ml:${b.x/14.4*1.0}%"`:(!b.bleed&&b.w<1280?`style="width:${b.w/12.8}%"`:'');
   return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="${esc(b.alt||'')}" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
 };
+/* wireframe edge follows the pointer, and goes back to moving by itself after it leaves */
+document.addEventListener('pointermove',e=>{
+ const w=e.target.closest&&e.target.closest('.wp');
+ document.querySelectorAll('.wp.held').forEach(o=>{if(o!==w){o.classList.remove('held');o.style.removeProperty('--x')}});
+ if(!w)return;
+ const r=w.querySelector('div').getBoundingClientRect();
+ w.classList.add('held');w.style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');
+},{passive:true});
 /* carousel: drag, swipe, sideways scroll, arrow keys, buttons or a click on a side slide. It loops */
 const carousel=(el,slides)=>{
  const ring=el.querySelector('.ring'),sl=[...ring.children],n=sl.length,num=el.querySelector('.bar b'),cap=el.querySelector('.bar p');
