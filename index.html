@@ -169,9 +169,24 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .sl .pan img:nth-child(2){animation-delay:calc(var(--t)/-2)}
 /* down and straight back up, without a stop */
 @keyframes pan{0%,to{transform:none}50%{transform:translateY(calc(84cqh - 100%))}}
+.sl>:is(img,video){-webkit-user-drag:none}
+/* upright carousel: posts and stories. Frames of the front card change by themselves, like stories do */
+.upright{--w:min(46vh,350px)}
+.upright .ring{height:calc(var(--w)*16/9)}
+.story>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.story>img{opacity:0}
+.story>img.now{opacity:1}
+.story.sl::after{display:none}
+.bars{position:absolute;z-index:2;inset:10px 10px auto;display:flex;gap:4px;opacity:0;transition:opacity .3s;mix-blend-mode:difference}
+.story.on .bars{opacity:1}
+.bars i{flex:1;height:2px;border-radius:2px;background:linear-gradient(#fff,#fff) 0/0 100% no-repeat #fff6}
+.bars i.past{background-size:100% 100%}
+.bars i.now{background-size:100% 100%;animation:fill var(--s) linear}
+@keyframes fill{from{background-size:0 100%}}
 .bar{display:flex;align-items:center;gap:24px;padding:24px var(--pad) 0;max-width:1440px;margin:0 auto}
 .bar b{font:300 64px/1 "Funnel Sans",sans-serif;letter-spacing:-.04em;min-width:1.25em}
 .bar p{font-size:20px;line-height:1.3;flex:1}
+.bar p span{display:block;font-size:16px;color:var(--mut)}
 .bar button{all:unset;box-sizing:border-box;cursor:pointer;width:56px;height:56px;display:grid;place-items:center;border-radius:5px;background:var(--card);transition:background-color .35s,color .35s}
 .bar button+button{margin-left:-12px}
 .bar button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -270,6 +285,8 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .code{display:none}
  .caro{--w:82vw}
  .ring{height:calc(var(--w)*1.1)}
+ .upright{--w:62vw}
+ .upright .bar p{min-height:4.2em;display:flex;flex-direction:column;justify-content:center}
  .sl .pan img:only-child{width:min(var(--iw)*1.25,90cqw)}
  .bar{gap:16px}.bar b{font-size:48px}.bar p{font-size:17px}.bar button{width:48px;height:48px}.bar button+button{margin-left:-6px}
  .tile .say{font-size:17px}
@@ -301,7 +318,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  h2{font-size:32px}
 }
 @media(max-width:360px){.sw{flex-wrap:wrap;height:auto}.sw div{flex:1 0 40%;min-height:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img{animation:none}.sl.tall{overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img{animation:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
 </style>
 </head>
 <body>
@@ -787,6 +804,155 @@ const P={
 ]
 },
 {
+"t": "caro",
+"title": "digital & smm content",
+"label": "kick digital and smm content",
+"tall": 1,
+"slides": [
+{
+"id": "smm-wutang-1",
+"frames": [
+"smm-wutang-1",
+"smm-wutang-2",
+"smm-wutang-3",
+"smm-wutang-4"
+],
+"cap": "nike x wu-tang clan dunk",
+"kind": "stories",
+"bg": "#878e91"
+},
+{
+"id": "smm-killbill-1",
+"frames": [
+"smm-killbill-1",
+"smm-killbill-2",
+"smm-killbill-3",
+"smm-killbill-4"
+],
+"cap": "onitsuka tiger mexico 66",
+"kind": "stories",
+"bg": "#bb8913"
+},
+{
+"id": "smm-dunk-1",
+"frames": [
+"smm-dunk-1",
+"smm-dunk-2",
+"smm-dunk-3",
+"smm-dunk-4"
+],
+"cap": "sb dunk low pro chicago",
+"kind": "post",
+"bg": "#89171c",
+"sec": 0.8
+},
+{
+"id": "smm-play-1",
+"frames": [
+"smm-play-1",
+"smm-play-2",
+"smm-play-3",
+"smm-play-4"
+],
+"cap": "cdg play x converse chuck 70",
+"kind": "stories",
+"bg": "#e8182d"
+},
+{
+"id": "smm-halloween-1",
+"frames": [
+"smm-halloween-1",
+"smm-halloween-2",
+"smm-halloween-3",
+"smm-halloween-4"
+],
+"cap": "halloween collection",
+"kind": "stories",
+"bg": "#5b5a5c"
+},
+{
+"id": "smm-jordan-1",
+"frames": [
+"smm-jordan-1",
+"smm-jordan-2",
+"smm-jordan-3",
+"smm-jordan-4"
+],
+"cap": "air jordan 4 retro",
+"kind": "post",
+"bg": "#7e95ae"
+},
+{
+"id": "smm-whysosad-1",
+"frames": [
+"smm-whysosad-1",
+"smm-whysosad-2",
+"smm-whysosad-3",
+"smm-whysosad-4"
+],
+"cap": "why so sad? x dunk low sb",
+"kind": "stories",
+"bg": "#d5e8ef"
+},
+{
+"id": "smm-reels",
+"video": "img/smm-reels.mp4",
+"cap": "nike dunk sb low",
+"kind": "reels",
+"bg": "#f7f7f7"
+},
+{
+"id": "smm-blazer-1",
+"frames": [
+"smm-blazer-1",
+"smm-blazer-2",
+"smm-blazer-3",
+"smm-blazer-4"
+],
+"cap": "blazer mid ’77 washed denim",
+"kind": "stories",
+"bg": "#2f3f5e"
+},
+{
+"id": "smm-ads-1",
+"frames": [
+"smm-ads-1",
+"smm-ads-2",
+"smm-ads-3",
+"smm-ads-4",
+"smm-ads-5"
+],
+"cap": "ad creatives for kick",
+"kind": "ads",
+"bg": "#40ff00"
+},
+{
+"id": "smm-love-1",
+"frames": [
+"smm-love-1",
+"smm-love-2",
+"smm-love-3",
+"smm-love-4"
+],
+"cap": "dunk low sb city of love",
+"kind": "stories",
+"bg": "#634f39"
+},
+{
+"id": "smm-sandy-1",
+"frames": [
+"smm-sandy-1",
+"smm-sandy-2",
+"smm-sandy-3",
+"smm-sandy-4"
+],
+"cap": "sb dunk low sandy bodecker",
+"kind": "post",
+"bg": "#ffffff"
+}
+]
+},
+{
 "t": "final",
 "label": "Result",
 "text": "The result is a complete 5-screen UI kit (Homepage, Catalog, Product Page, Basket, Checkout) with a consistent, energetic visual identity across the whole site.",
@@ -1141,7 +1307,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1219,6 +1385,10 @@ const lum=c=>[.299,.587,.114].reduce((s,k,i)=>s+k*parseInt(c.substr(1+i*2,2),16)
 const two=n=>String(n).padStart(2,'0');
 const ARR='<svg class="arr" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56 54 10M16 10h38v38"/></svg>';
 const slide=(m,i)=>{
+ if(m.frames||m.video){
+  const f=m.video?`<video data-src="${m.video}" poster="${src(m.id)}" muted loop playsinline preload="none" aria-label="${esc(m.cap)}"></video>`
+   :`<div class="bars" aria-hidden="true">${m.frames.map(()=>'<i></i>').join('')}</div>${m.frames.map((k,n)=>`<img ${n?'data-':''}src="${src(k)}" alt="${n?'':esc(m.cap)}" draggable="false"${n?'':' class="now"'}>`).join('')}`;
+  return `<div class="sl story" data-i="${i}" style="--bg:${m.bg};--s:${m.sec||1.8}s">${f}</div>`}
  const img=(alt)=>`<img src="${src(m.id)}" alt="${alt}" draggable="false">`;
  const in_=m.tall?`<div class="pan">${Array.from({length:m.copies||1},(_,n)=>img(n?'':esc(m.cap))).join('')}</div>`:img(esc(m.cap));
  return `<div class="sl${m.tall?' tall':''}" data-i="${i}" style="--bg:${m.bg};--br:${lum(m.bg)>.25?'#141414':'#f6f5f1'};${m.pic?`background-image:url(${m.pic});background-size:100% 100%;`:''}--iw:${m.w||0}cqw;--t:12s">${in_}</div>`;
@@ -1229,7 +1399,8 @@ const block=b=>{
  if(b.t==='swatches')return `<div class="sw rv">${b.colors.map(c=>`<div style="background:${c};color:${lum(c)>.4?'#141414':'#fff'}">${c}</div>`).join('')}</div>`;
  if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
  if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${src(b.img)}" alt="" loading="lazy"></div></div>`;
- if(b.t==='caro')return `<div class="caro rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
+ if(b.t==='caro'){const c=`<div class="caro${b.tall?' upright':''} rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
+  return b.title?`<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${c}</div>`:c}
  if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
   const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
@@ -1240,15 +1411,33 @@ const block=b=>{
 /* carousel: drag, swipe, sideways scroll, arrow keys, buttons or a click on a side slide. It loops */
 const carousel=(el,slides)=>{
  const ring=el.querySelector('.ring'),sl=[...ring.children],n=sl.length,num=el.querySelector('.bar b'),cap=el.querySelector('.bar p');
+ const far=el.classList.contains('upright')?3.6:2.4;
  let pos=0,to=0,raf=0,last=0,now=-1,down=null,moved=false,wheel=0;
  const mod=x=>((x%n)+n)%n;
+ /* stories: load the frames of the front card and its neighbours, turn them while the card is in front and in view */
+ let turn=0;
+ const load=s=>s&&s.querySelectorAll('[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
+ const seen=()=>{const r=ring.getBoundingClientRect();return r.height&&r.bottom>80&&r.top<innerHeight-80};
+ const show=(s,n)=>{const im=s.querySelectorAll(':scope>img'),b=s.querySelectorAll('.bars i');
+  im.forEach((m,j)=>m.classList.toggle('now',j===n));b.forEach((m,j)=>{m.classList.toggle('past',j<n);m.classList.remove('now');if(j===n){void m.offsetWidth;m.classList.add('now')}});s.at=n};
+ const flip=(s,by)=>{const im=s.querySelectorAll(':scope>img'),n=((s.at||0)+by)%im.length;if(im[n].complete&&im[n].naturalWidth)show(s,n)};
+ const play=i=>{
+  const s=sl[i],v=s.querySelector('video');clearInterval(turn);
+  ring.querySelectorAll('video').forEach(x=>{if(x!==v){x.pause();if(x.readyState)x.currentTime=1.2}});
+  if(!s.classList.contains('story'))return;
+  [i,mod(i+1),mod(i-1)].forEach(j=>load(sl[j]));
+  if(v){const go=()=>{if(!el.isConnected){clearInterval(turn);return}seen()?v.play().catch(()=>{}):v.pause()};if(!RM()){go();turn=setInterval(go,400)}else v.controls=true;return}
+  show(s,s.at||0);
+  if(RM())return;
+  turn=setInterval(()=>{if(!el.isConnected){clearInterval(turn);return}if(seen()&&!down)flip(s,1)},(slides[i].sec||1.8)*1000);
+ };
  const draw=()=>{
   sl.forEach((s,i)=>{const d=mod(i-pos+n/2)-n/2,a=Math.abs(d);
    s.style.setProperty('--d',d.toFixed(4));s.style.setProperty('--a',Math.min(a,1.6).toFixed(4));
-   s.style.zIndex=20-Math.round(a*4);s.style.visibility=a>2.4?'hidden':''});
+   s.style.zIndex=20-Math.round(a*4);s.style.visibility=a>far?'hidden':''});
   const i=mod(Math.round(pos));if(i===now)return;now=i;
   sl.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i)});
-  num.textContent=two(i+1);cap.textContent=slides[i].cap;
+  num.textContent=two(i+1);cap.innerHTML=esc(slides[i].cap)+(slides[i].kind?`<span>${esc(slides[i].kind)}</span>`:'');play(i);
  };
  const step=t=>{
   const k=RM()?1:1-Math.exp(-Math.min(t-last,50)/(down?40:130));last=t;pos+=(to-pos)*k;
@@ -1275,7 +1464,7 @@ const carousel=(el,slides)=>{
   move(x)};
  ring.addEventListener('pointerup',up);ring.addEventListener('pointercancel',up);
  ring.addEventListener('click',e=>{if(moved)return;const s=e.target.closest('.sl');if(!s)return;
-  const d=Math.round(mod(s.dataset.i-to+n/2)-n/2);if(d)by(d)});
+  const d=Math.round(mod(s.dataset.i-to+n/2)-n/2);if(d)by(d);else if(s.querySelector('.bars')){flip(s,1);const i=now;now=-1;draw()}});
  ring.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
   move(to+e.deltaX/(sl[0].offsetWidth*.8));clearTimeout(wheel);wheel=setTimeout(()=>move(Math.round(to)),140)},{passive:false});
  /* long pages scroll at the same calm pace on every screen, 15% of the slide's height per second, moving from the first frame */
