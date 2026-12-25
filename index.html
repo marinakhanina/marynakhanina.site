@@ -164,7 +164,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .sl.on::after{opacity:1;inset:12px}
 .sl>img{position:absolute;inset:7cqh 5cqw;width:90cqw;height:86cqh;max-width:none;object-fit:contain}
 .sl .pan{position:absolute;inset:8cqh 0 auto;display:flex;justify-content:center;gap:4cqw}
-.sl .pan img{width:var(--iw);height:auto;flex:none;align-self:flex-start;animation:pan var(--t) cubic-bezier(.35,.2,.65,.8) infinite paused}
+.sl .pan img{width:var(--iw);height:auto;flex:none;align-self:flex-start;animation:pan var(--t) linear infinite paused}
 .sl.on .pan img{animation-play-state:running}
 .sl .pan img:nth-child(2){animation-delay:calc(var(--t)/-2)}
 /* down and straight back up, without a stop */
@@ -1278,9 +1278,9 @@ const carousel=(el,slides)=>{
   const d=Math.round(mod(s.dataset.i-to+n/2)-n/2);if(d)by(d)});
  ring.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
   move(to+e.deltaX/(sl[0].offsetWidth*.8));clearTimeout(wheel);wheel=setTimeout(()=>move(Math.round(to)),140)},{passive:false});
- /* long pages scroll at the same brisk pace on every screen: a third of the slide's height per second */
+ /* long pages scroll at the same calm pace on every screen, 15% of the slide's height per second, moving from the first frame */
  const pace=()=>ring.querySelectorAll('.pan').forEach(p=>{const h=ring.offsetHeight,d=p.offsetHeight-h*.84;
-  if(h&&d>0)p.style.setProperty('--t',2*Math.max(2.4,d/(h*.32)).toFixed(1)+'s')});
+  if(h&&d>0)p.style.setProperty('--t',2*Math.max(3,d/(h*.15)).toFixed(1)+'s')});
  ring.querySelectorAll('.pan img').forEach(m=>m.addEventListener('load',pace));addEventListener('resize',pace);pace();
  draw();
 };
