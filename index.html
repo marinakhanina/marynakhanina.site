@@ -152,6 +152,17 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .logo img{width:min(56%,200px)}
 .gal .soft{margin-top:0}
 .part{display:flex;flex-direction:column;gap:40px;padding-top:40px}
+/* illustrated characters: they lean out of their tiles under the pointer */
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cast>div{position:relative;height:620px;border-radius:5px;overflow:hidden;padding:24px}
+.cast p{position:relative;z-index:1;font-size:20px;line-height:1.4;max-width:15em;text-wrap:balance}
+.cast img{position:absolute;left:0;bottom:0;width:100%;height:78%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transition:transform .7s var(--out)}
+.cast>div:first-child img{object-position:0 100%;transform-origin:0 100%}
+.cast>div:nth-child(2) img{padding:0 12px 24px}
+/* packing tape: one pattern tile, running without end */
+.tape{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:#fff;height:var(--h);--h:clamp(110px,13vw,190px)}
+.tape i{display:block;height:100%;width:calc(100% + var(--h)*1.39506);background:0 0/auto 100% repeat-x;animation:tape 9s linear infinite}
+@keyframes tape{to{transform:translateX(calc(var(--h)*-1.39506))}}
 /* wireframe over the final screen: the edge between them moves by itself, a pointer takes it over */
 @property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
 .wipes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -226,6 +237,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 @media(hover:hover) and (pointer:fine){
  nav a:hover,.crumb a:hover,footer .info a:hover,.filters button:hover,.grid h2 a:hover{background-size:100% 1px}
  .visit:hover{background-size:100% 100%;color:#141414}
+ .cast>div:hover img{transform:scale(1.08) rotate(-1.5deg)}
  .tile:hover{--cap:#000;background-color:var(--acc);color:#000}
  .tile:hover .arr{translate:8px -8px}
  .hard>div:hover,.bar button:hover{background-color:var(--acc)}
@@ -304,6 +316,8 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .bar{gap:16px}.bar b{font-size:48px}.bar p{font-size:17px}.bar button{width:48px;height:48px}.bar button+button{margin-left:-6px}
  .tile .say{font-size:17px}
  .tile.row{grid-template-columns:minmax(0,1fr);gap:28px}
+ .cast{grid-template-columns:minmax(0,1fr);gap:10px}.cast>div{height:min(118vw,560px);padding:20px}.cast p{font-size:17px}
+ .sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{height:92px;padding:10px;font-size:12px}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px;margin-top:-30px}.sw div{padding:12px;font-size:13px}
  .final,.final.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding:24px}
@@ -331,8 +345,9 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  footer .lk{gap:48px}footer .lk>div{align-items:flex-start}
  h2{font-size:32px}
 }
+@media(max-width:1000px){.sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{min-height:92px}}
 @media(max-width:360px){.sw{flex-wrap:wrap;height:auto}.sw div{flex:1 0 40%;min-height:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp{animation:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp,.tape i{animation:none}.cast img{transition:none}.cast>div:hover img{transform:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
 </style>
 </head>
 <body>
@@ -1189,166 +1204,131 @@ const P={
 "t": "tiles",
 "items": [
 [
+"brand idea",
+"OISHI offers a quick and convenient way to eat in a busy modern life without giving up taste or quality. It is a tasty alternative to fast food that lets you enjoy the flavours of Asian cuisine even on the most hectic days."
+],
+[
+"target audience",
+"People who need quick and convenient food in the lively rhythm of modern life: students and young people, those who love Asian cuisine but have no time or place to cook it at home, travellers, and people who are often on the road."
+]
+]
+},
+{
+"t": "logo",
+"label": "logo",
+"text": "The company name itself is the main graphic element. Its wavy shape brings to mind the structure of noodles, the letters are filled with white, and the red circle inside the “O” is a reference to Japan. The word “Noodle” under the name shows what the company does.",
+"bg": "#c8a760",
+"img": "oishi-logo",
+"w": 78
+},
+{
+"t": "tiles",
+"items": [
+[
 "brand colors & fonts",
 "Typography: Gill Sans (Regular) for business documentation and body text · Molot (Bold Display) for packaging, posters, and outdoor advertising."
 ]
 ]
 },
 {
-"t": "img",
-"id": "1_8884",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"t": "swatches",
+"colors": [
+"#D92D15",
+"#E86432",
+"#2C3A5B",
+"#C8A760",
+"#FAF6E6",
+"#D9D9D9",
+"#FFFFFF",
+"#000000"
+]
 },
 {
-"t": "img",
-"id": "1_8886",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"t": "cast",
+"title": "brand characters",
+"items": [
+[
+"oishi-kabuki",
+"“Just try it, you won’t be able to stop”",
+"#d92d15"
+],
+[
+"oishi-rider",
+"“Enjoy it even on the road”",
+"#faf6e6"
+],
+[
+"oishi-robot",
+"“This one ate our noodles”",
+"#2c3a5b"
+]
+]
 },
 {
-"t": "img",
-"id": "1_8888",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"t": "tape",
+"img": "oishi-tape",
+"alt": "OISHI packing tape pattern with chopsticks and noodles"
 },
 {
-"t": "img",
-"id": "1_8890",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"t": "caro",
+"label": "oishi brand applications",
+"slides": [
+{
+"id": "oishi-pack",
+"cap": "noodle cups, three flavours",
+"bg": "#c27043",
+"full": 1
 },
 {
-"t": "img",
-"id": "1_8892",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-posters",
+"cap": "poster campaign",
+"bg": "#2c3a5b"
 },
 {
-"t": "img",
-"id": "1_8894",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-van",
+"cap": "delivery van",
+"bg": "#faf6e6"
 },
 {
-"t": "img",
-"id": "1_8896",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-cards",
+"cap": "business cards",
+"bg": "#e86432"
 },
 {
-"t": "img",
-"id": "1_8898",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-art",
+"cap": "illustrations for the flavours",
+"bg": "#ffffff"
 },
 {
-"t": "img",
-"id": "1_8900",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-envelopes",
+"cap": "c4 and dl envelopes",
+"bg": "#2c3a5b"
 },
 {
-"t": "img",
-"id": "1_8902",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-boxes",
+"cap": "shipping boxes with branded tape",
+"bg": "#faf6e6"
 },
 {
-"t": "img",
-"id": "1_8904",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8906",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8908",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8910",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8912",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8914",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8916",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
-},
-{
-"t": "img",
-"id": "1_8918",
-"w": 1280,
-"h": 700,
-"x": 80,
-"bleed": false
+"id": "oishi-letter",
+"cap": "letterhead",
+"bg": "#c8a760"
+}
+]
 },
 {
 "t": "final",
 "label": "Result",
-"text": "The result is a cohesive, playful brand system, from the logo all the way to the branded van, that gives a mass-market instant noodle product a handcrafted feel, a sense of lightness, and strong shelf recognition."
+"text": "The result is a cohesive, playful brand system, from the logo all the way to the branded van, that gives a mass-market instant noodle product a handcrafted feel, a sense of lightness, and strong shelf recognition.",
+"bg": "#e86432",
+"img": "oishi-cups"
 }
 ],
 "visit": null,
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1437,12 +1417,14 @@ const slide=(m,i)=>{
 const block=b=>{
  if(b.t==='tiles'){const n=b.items.length,c=n===1?'full row':n===2?'half':'third';
   return `<div class="tiles">${b.items.map(([l,t],i)=>`<div class="tile ${c}${i%2?' light':''} rv"><p class="top">${esc(l)}</p><p class="say">${esc(t)}</p></div>`).join('')}</div>`}
- if(b.t==='swatches')return `<div class="sw rv">${b.colors.map(c=>`<div style="background:${c};color:${lum(c)>.4?'#141414':'#fff'}">${c}</div>`).join('')}</div>`;
+ if(b.t==='swatches')return `<div class="sw${b.colors.length>5?' many':''} rv">${b.colors.map(c=>`<div style="background:${c};color:${lum(c)>.4?'#141414':'#fff'}">${c}</div>`).join('')}</div>`;
  if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}${b.bg&&lum(b.bg)<.35?';color:#fff':''}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
- if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${b.img.includes('/')?b.img:src(b.img)}" alt="" loading="lazy"></div></div>`;
+ if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${b.img.includes('/')?b.img:src(b.img)}" alt="" loading="lazy"${b.w?` style="width:${b.w}%"`:''}></div></div>`;
  if(b.t==='caro'){const c=`<div class="caro${b.tall?' upright':''} rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
   return b.title?`<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${c}</div>`:c}
  if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
+ if(b.t==='cast')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="cast">${b.items.map(([id,line,bg])=>`<div class="rv" style="background:${bg};color:${lum(bg)>.4?'#141414':'#fff'}"><p>${esc(line)}</p><img src="${src(id)}" alt="" loading="lazy"></div>`).join('')}</div></div>`;
+ if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
  if(b.t==='wipe')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="wipes">${b.items.map(([id,cap],i)=>`<figure class="rv"><div class="wp" style="--dl:${i*-1.1}s"><img src="${src(id)}" alt="${esc(cap)}, final interface" loading="lazy" draggable="false"><div><img src="${src(id+'-wire')}" alt="${esc(cap)}, wireframe" loading="lazy" draggable="false"></div></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
   const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
