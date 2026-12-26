@@ -159,6 +159,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .cast img{position:absolute;left:0;bottom:0;width:100%;height:78%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transition:transform .7s var(--out)}
 .cast>div:first-child img{object-position:0 100%;transform-origin:0 100%}
 .cast>div:nth-child(2) img{padding:0 12px 24px}
+.clip{display:block;width:100%;height:auto;border-radius:5px;background:#fff}
 /* packing tape: one pattern tile, running without end */
 .tape{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:#fff;height:var(--h);--h:clamp(110px,13vw,190px)}
 .tape i{display:block;height:100%;width:calc(100% + var(--h)*1.39506);background:0 0/auto 100% repeat-x;animation:tape 9s linear infinite}
@@ -461,9 +462,86 @@ const P={
 ]
 },
 {
+"t": "clip",
+"src": "img/devpulse-hero.mp4",
+"poster": "devpulse-hero",
+"w": 1440,
+"h": 796,
+"alt": "devPulse homepage: the hero carousel switching between four panels"
+},
+{
+"t": "logo",
+"label": "visual language",
+"text": "White and light grey surfaces, black type set in Hauora and generously rounded cards keep long technical pages calm and readable. A single orange accent marks every action, and abstract waves of light give each section its own mood.",
+"bg": "#fe591c",
+"img": "devpulse-mark"
+},
+{
+"t": "swatches",
+"colors": [
+"#FE591C",
+"#121212",
+"#F5F5F5",
+"#FFFFFF"
+]
+},
+{
+"t": "caro",
+"label": "devpulse pages",
+"slides": [
+{
+"id": "devpulse-home",
+"cap": "homepage",
+"bg": "#0b1a12",
+"w": 76,
+"tall": 1,
+"pic": "img/devpulse-bg1.webp"
+},
+{
+"id": "devpulse-services",
+"cap": "services",
+"bg": "#fe591c",
+"w": 72,
+"tall": 1
+},
+{
+"id": "devpulse-mobile",
+"cap": "mobile version",
+"bg": "#59664d",
+"w": 76,
+"tall": 1,
+"pic": "img/devpulse-bg2.webp"
+},
+{
+"id": "devpulse-data",
+"cap": "data & ai",
+"bg": "#0b1418",
+"w": 72,
+"tall": 1,
+"pic": "img/devpulse-bg3.webp"
+},
+{
+"id": "devpulse-cases",
+"cap": "case studies",
+"bg": "#fe591c",
+"w": 72,
+"tall": 1
+},
+{
+"id": "devpulse-insights",
+"cap": "insights",
+"bg": "#292929",
+"w": 72,
+"tall": 1
+}
+]
+},
+{
 "t": "final",
 "label": "Result",
-"text": "The result is a scalable design system that lets devPulse launch new service and case-study pages fast while keeping a consistent, premium feel across the entire site."
+"text": "The result is a scalable design system that lets devPulse launch new service and case-study pages fast while keeping a consistent, premium feel across the entire site.",
+"bg": "#fe591c",
+"img": "devpulse-phones"
 }
 ],
 "visit": "https://devpulse.com",
@@ -1328,7 +1406,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "devpulse-cases.webp", "devpulse-data.webp", "devpulse-hero.webp", "devpulse-home.webp", "devpulse-insights.webp", "devpulse-mark.webp", "devpulse-mobile.webp", "devpulse-phones.webp", "devpulse-services.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1425,6 +1503,7 @@ const block=b=>{
  if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
  if(b.t==='cast')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="cast">${b.items.map(([id,line,bg])=>`<div class="rv" style="background:${bg};color:${lum(bg)>.4?'#141414':'#fff'}"><p>${esc(line)}</p><img src="${src(id)}" alt="" loading="lazy"></div>`).join('')}</div></div>`;
  if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
+ if(b.t==='clip')return `<video class="clip rv" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
  if(b.t==='wipe')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="wipes">${b.items.map(([id,cap],i)=>`<figure class="rv"><div class="wp" style="--dl:${i*-1.1}s"><img src="${src(id)}" alt="${esc(cap)}, final interface" loading="lazy" draggable="false"><div><img src="${src(id+'-wire')}" alt="${esc(cap)}, wireframe" loading="lazy" draggable="false"></div></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
   const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
