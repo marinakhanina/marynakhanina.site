@@ -62,7 +62,8 @@ main[hidden]{display:none}
 .certs .top{grid-column:1/-1;margin-bottom:16px}
 .certs .num{margin:0;padding:0}
 .arr{position:absolute;top:24px;right:24px;width:72px;fill:none;stroke:currentColor;stroke-width:7;transition:translate .5s var(--out)}
-.skills{padding-top:60px;padding-bottom:70px;display:flex;flex-direction:column;gap:40px}
+.skills{padding-top:60px;padding-bottom:80px;display:flex;flex-direction:column;gap:40px}
+.skills>h2:not(:first-child){margin-top:40px}
 h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .hard>div{position:relative;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:center;min-height:110px;padding:20px 24px;border-radius:5px}
 .hard>div:nth-child(odd){background:var(--card)}
@@ -134,8 +135,9 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .meta{display:flex;flex-wrap:wrap;gap:24px 80px;padding-top:30px;padding-bottom:60px}
 .meta div{display:flex;flex-direction:column;gap:8px}
 .meta div p:last-child{font-size:20px;color:var(--acc);min-height:1.2em}
-/* one gap between all blocks, the same as inside the tile grid; only a block with its own title stands further apart */
-.gal{--g:12px;display:flex;flex-direction:column;gap:var(--g);padding-top:20px;padding-bottom:80px}
+/* two gaps: --g inside a group (texts, logo, colours), --gg between groups: carousel, pictures, titled parts, result */
+.gal{--g:12px;--gg:80px;display:flex;flex-direction:column;gap:var(--gg);padding-top:20px;padding-bottom:var(--gg)}
+.grp{display:flex;flex-direction:column;gap:var(--g)}
 .pic img{width:100%;height:auto;border-radius:5px}
 .pic.bleed{margin-inline:calc(var(--pad)*-1);overflow:hidden}
 .pic.bleed img{border-radius:0}
@@ -164,10 +166,9 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .logo{display:grid;place-items:center;border-radius:5px;padding:32px;min-height:260px}
 .logo img{width:min(56%,200px)}
 .gal .soft{margin-top:0}
-.part{display:flex;flex-direction:column;gap:var(--g);padding-top:calc(80px - var(--g))}
+.part{display:flex;flex-direction:column;gap:var(--g)}
 .part:first-child{padding-top:40px}
-.caro+.part{padding-top:56px}
-.part>h2{margin-bottom:calc(40px - var(--g))}
+.part>:is(h2,.tiles){margin-bottom:calc(40px - var(--g))}
 /* illustrated characters: they lean out of their tiles under the pointer */
 .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cast>div{position:relative;height:620px;border-radius:5px;overflow:hidden;padding:24px}
@@ -207,7 +208,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .wp>div::after{content:"";position:absolute;inset:0 auto 0 calc(var(--x) - 1px);width:2px;background:var(--acc)}
 @keyframes wipe{0%,12%{--x:0%}88%,to{--x:100%}}
 /* carousel: slides sit on a curve, JS sets --d (distance from the middle) on each. Tall mockups pan while in front */
-.caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);padding-bottom:calc(24px - var(--g));overflow:clip;outline:none}
+.caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);overflow:clip;outline:none}
 .caro:focus-visible .bar b{outline:2px solid var(--acc);outline-offset:6px}
 .ring{position:relative;height:calc(var(--w)*.625);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none}
 .ring.drag{cursor:grabbing}
@@ -353,7 +354,8 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .tile.row{grid-template-columns:minmax(0,1fr);gap:28px}
  .cast{grid-template-columns:minmax(0,1fr);gap:10px}.cast>div{height:min(118vw,560px);padding:20px}.cast p{font-size:17px}
  .sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{height:92px;padding:10px;font-size:12px}
- .gal{--g:10px}
+ .gal{--g:10px;--gg:56px}
+ .skills>h2:not(:first-child){margin-top:16px}
  .stick{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 20px 28px}.stick .say{font-size:17px}.stick .set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 14px;padding:0 4px}.stick img{grid-column:span 2;width:100%;height:84px}.stick img:is(:first-child,:nth-child(6)){grid-column:2/span 2}
  .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
@@ -1756,6 +1758,12 @@ const block=b=>{
   return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="${esc(b.alt||'')}" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
 };
+/* neighbouring texts, logo and colours form one group with narrow gaps; every other block stands on its own */
+const groups=bs=>{let out='',open=false;
+ for(const b of bs){const near=['tiles','logo','swatches'].includes(b.t);
+  if(near!==open){out+=near?'<div class="grp">':'</div>';open=near}
+  out+=block(b)}
+ return out+(open?'</div>':'')};
 /* site menu tabs */
 const pick=(el,i)=>{el.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));el.querySelectorAll('.shots img').forEach((m,j)=>m.classList.toggle('now',j===i));el.at=i};
 document.addEventListener('click',e=>{const b=e.target.closest('.tabs button');if(!b)return;const el=b.closest('.menu');el.held=true;pick(el,[...b.parentNode.children].indexOf(b))});
@@ -1844,7 +1852,7 @@ const drawCase=k=>{
  <section class="band cover"><div>${cv?`<img src="${cv}" alt="${esc(p.title)}">`:''}</div></section>
  <section class="band ovw rv"><p class="sm">project overview</p><p class="big">${esc(p.overview)}</p></section>
  <section class="band rule meta" id="meta">${p.meta.map(([a,b])=>`<div><p class="sm">${esc(a)}</p><p data-t="${esc(b)}">${RM()?esc(b):''}</p></div>`).join('')}</section>
- <section class="band gal">${p.blocks.map(block).join('')}</section>
+ <section class="band gal">${groups(p.blocks)}</section>
  <section class="band" style="padding-bottom:80px"><a class="card next rv" href="#${next}">${thumb(next)?`<div class="im"><img src="${thumb(next)}" alt="" loading="lazy"></div>`:""}<div><p class="top">next project</p><p class="n">${esc(NAMES[next])}</p>${ARR}</div></a></section>
  <section class="band rule other"><h2 class="up"><span>other projects</span></h2><div class="cards c-c">${nx.map(card).join('')}</div></section>`;
  const caros=p.blocks.filter(b=>b.t==='caro');
