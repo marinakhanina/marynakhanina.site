@@ -113,6 +113,14 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .ph h1{margin:0;font:700 clamp(40px,6.8vw,98px)/1.05 "Funnel Sans",sans-serif;letter-spacing:-.02em;color:var(--ink2);text-transform:capitalize;max-width:1180px}
 .visit{flex:none;display:flex;align-items:center;gap:14px;background:var(--acc);color:#141414;border-radius:5px;padding:18px 22px;font:500 20px/1.08 "Funnel Sans",sans-serif;margin-top:12px}
 .visit .arr{position:static;width:18px;stroke-width:8}
+/* stickers on one tile: they sway a little, and grow under the pointer */
+.stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;align-items:center;min-height:320px;padding:24px;border-radius:5px;color:#fff}
+.stick>div:first-child{align-self:stretch}
+.stick .top{margin:0 0 28px}
+.stick .say{font-size:20px;line-height:1.4;text-wrap:pretty}
+.stick .set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4%;align-items:center;padding:12px 24px}
+.stick img{display:block;width:100%;height:180px;object-fit:contain;rotate:var(--r);transition:scale .5s var(--out);animation:sway 3.6s ease-in-out var(--dl) infinite alternate}
+@keyframes sway{to{rotate:calc(var(--r)*-1);translate:0 -8px}}
 /* link to the live website, a bright row inside the case */
 .live{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:28px;border-radius:5px;background:var(--acc);color:#141414;transition:background-color .35s}
 .live .top{margin:0;font-size:16px;color:inherit}
@@ -261,6 +269,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 .tip.on{opacity:1;scale:1}
 @media(hover:hover) and (pointer:fine){
  nav a:hover,.crumb a:hover,footer .info a:hover,.filters button:hover,.grid h2 a:hover{background-size:100% 1px}
+ .stick img:hover{scale:1.14}
  .visit:hover,.live:hover{background-color:#f6f5f1;color:#141414}
  .visit:hover .arr{translate:3px -3px}.live:hover .arr{translate:8px -8px}
  .cast>div:hover img{transform:scale(1.08) rotate(-1.5deg)}
@@ -322,7 +331,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 }
 @media(max-width:1000px){
  .tiles>*{grid-column:span 6}
- .tiles>:is(div.half,.solo){grid-column:1/-1}
+ .tiles>:is(div.half,.solo,.full){grid-column:1/-1}
  .tiles>.logo{grid-column:1/-1}
  .tiles>.third,.tiles>.eight{grid-column:1/-1}
  .certs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -345,6 +354,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .cast{grid-template-columns:minmax(0,1fr);gap:10px}.cast>div{height:min(118vw,560px);padding:20px}.cast p{font-size:17px}
  .sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{height:92px;padding:10px;font-size:12px}
  .gal{--g:10px}
+ .stick{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 20px 28px}.stick .say{font-size:17px}.stick .set{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding:0 12px}.stick img{height:120px}
  .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px}.sw div{padding:12px;font-size:13px}
@@ -375,7 +385,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 }
 @media(max-width:1000px){.sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{min-height:92px}}
 @media(max-width:360px){.sw{flex-wrap:wrap;height:auto}.sw div{flex:1 0 40%;min-height:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp,.tape i,.pano img{animation:none}.pano{overflow-x:auto}.cast img,.shots img,.tabs button{transition:none}.cast>div:hover img{transform:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp,.tape i,.pano img,.stick img{animation:none}.pano{overflow-x:auto}.cast img,.shots img,.tabs button{transition:none}.cast>div:hover img{transform:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
 img.wait{visibility:hidden!important}
 </style>
 </head>
@@ -1396,6 +1406,18 @@ const P={
 ]
 },
 {
+"t": "stickers",
+"label": "stickers for the workspace",
+"text": "I drew six sticker packs for the Hootnotes workspace, each on its own topic, and one flowchart.",
+"bg": "#6750a2",
+"imgs": [
+"img/hootnotes-st-bulb.svg",
+"img/hootnotes-st-chat.svg",
+"img/hootnotes-st-ghost.svg",
+"img/hootnotes-st-chart.svg"
+]
+},
+{
 "t": "tiles",
 "items": [
 [
@@ -1721,6 +1743,7 @@ const block=b=>{
  if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
  if(b.t==='clip')return `<video class="clip rv" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
  if(b.t==='menu')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="menu rv"><div class="tabs">${b.items.map(([,t,n],i)=>`<button type="button" aria-pressed="${!i}"><b>${n}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="shots">${b.items.map(([id,t],i)=>`<img src="${src(id)}" alt="${esc(t)} menu opened" width="1600" height="1000" loading="lazy"${i?'':' class="now"'}>`).join('')}</div></div></div>`;
+ if(b.t==='stickers')return `<div class="stick rv" style="background:${b.bg}"><div><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="set">${b.imgs.map((m,i)=>`<img src="${m}" alt="" loading="lazy" style="--r:${[-7,5,-4,8][i%4]}deg;--dl:${i*-.9}s">`).join('')}</div></div>`;
  if(b.t==='live')return `<a class="live rv" href="${b.url}" target="_blank" rel="noopener"><span class="top">see it live</span><span class="end">${esc(b.text)}</span>${ARR}</a>`;
  if(b.t==='pano')return `<div class="pano"><img src="${src(b.img)}" alt="${esc(b.alt)}" loading="lazy" width="4608" height="960"></div>`;
  if(b.t==='wipe')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="wipes">${b.items.map(([id,cap],i)=>`<figure class="rv"><div class="wp" style="--dl:${i*-1.1}s"><img src="${src(id)}" alt="${esc(cap)}, final interface" loading="lazy" draggable="false"><div><img src="${src(id+'-wire')}" alt="${esc(cap)}, wireframe" loading="lazy" draggable="false"></div></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`;
