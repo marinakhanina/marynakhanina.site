@@ -121,9 +121,9 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .meta{display:flex;flex-wrap:wrap;gap:24px 80px;padding-top:30px;padding-bottom:60px}
 .meta div{display:flex;flex-direction:column;gap:8px}
 .meta div p:last-child{font-size:20px;color:var(--acc);min-height:1.2em}
-.gal{display:flex;flex-direction:column;gap:40px;padding-top:20px;padding-bottom:80px}
+/* one gap between all blocks, the same as inside the tile grid; only a block with its own title stands further apart */
+.gal{--g:12px;display:flex;flex-direction:column;gap:var(--g);padding-top:20px;padding-bottom:80px}
 .pic img{width:100%;height:auto;border-radius:5px}
-.pic.near{margin-top:-28px}
 .pic.bleed{margin-inline:calc(var(--pad)*-1);overflow:hidden}
 .pic.bleed img{border-radius:0}
 .pic.wide img{max-width:none;margin-left:var(--ml)}
@@ -133,7 +133,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .tile.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
 .tile.row .top{margin:0;display:block}
 /* brand colours: a strip whose bands widen under the pointer */
-.sw{display:flex;gap:12px;margin-top:-28px;height:180px}
+.sw{display:flex;gap:12px;height:180px}
 .sw div{flex:1;display:flex;align-items:flex-end;padding:20px 24px;border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff1f;font-size:16px;transition:flex-grow .6s var(--out)}
 /* closing panel */
 .final{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px 40px;min-height:640px;padding:40px;border-radius:5px;overflow:hidden;color:#141414}
@@ -151,7 +151,10 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .logo{display:grid;place-items:center;border-radius:5px;padding:32px;min-height:260px}
 .logo img{width:min(56%,200px)}
 .gal .soft{margin-top:0}
-.part{display:flex;flex-direction:column;gap:40px;padding-top:40px}
+.part{display:flex;flex-direction:column;gap:var(--g);padding-top:calc(80px - var(--g))}
+.part:first-child{padding-top:40px}
+.caro+.part{padding-top:56px}
+.part>h2{margin-bottom:calc(40px - var(--g))}
 /* illustrated characters: they lean out of their tiles under the pointer */
 .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cast>div{position:relative;height:620px;border-radius:5px;overflow:hidden;padding:24px}
@@ -171,7 +174,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .tabs b{font:300 64px/1 "Funnel Sans",sans-serif;letter-spacing:-.04em}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#141414}
 .tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.shots{position:relative;aspect-ratio:1.85;border-radius:5px;overflow:hidden;background:#fff}
+.shots{position:relative;aspect-ratio:1.6;border-radius:5px;overflow:hidden;background:#fff}
 .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .45s}
 .shots .now{opacity:1}
 /* packing tape: one pattern tile, running without end */
@@ -191,7 +194,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .wp>div::after{content:"";position:absolute;inset:0 auto 0 calc(var(--x) - 1px);width:2px;background:var(--acc)}
 @keyframes wipe{0%,12%{--x:0%}88%,to{--x:100%}}
 /* carousel: slides sit on a curve, JS sets --d (distance from the middle) on each. Tall mockups pan while in front */
-.caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);padding-block:20px;overflow:clip;outline:none}
+.caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);padding-bottom:calc(24px - var(--g));overflow:clip;outline:none}
 .caro:focus-visible .bar b{outline:2px solid var(--acc);outline-offset:6px}
 .ring{position:relative;height:calc(var(--w)*.625);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none}
 .ring.drag{cursor:grabbing}
@@ -335,9 +338,10 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .tile.row{grid-template-columns:minmax(0,1fr);gap:28px}
  .cast{grid-template-columns:minmax(0,1fr);gap:10px}.cast>div{height:min(118vw,560px);padding:20px}.cast p{font-size:17px}
  .sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{height:92px;padding:10px;font-size:12px}
- .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}.shots{aspect-ratio:1.15}
+ .gal{--g:10px}
+ .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
- .sw{gap:10px;height:120px;margin-top:-30px}.sw div{padding:12px;font-size:13px}
+ .sw{gap:10px;height:120px}.sw div{padding:12px;font-size:13px}
  .final,.final.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding:24px}
  .final.solo{padding-top:120px}.final.solo .top{position:absolute;top:24px;left:24px}
  .final img{grid-area:auto;width:100%}
@@ -1684,7 +1688,7 @@ const block=b=>{
  if(b.t==='pano')return `<div class="pano"><img src="${src(b.img)}" alt="${esc(b.alt)}" loading="lazy" width="4608" height="960"></div>`;
  if(b.t==='wipe')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="wipes">${b.items.map(([id,cap],i)=>`<figure class="rv"><div class="wp" style="--dl:${i*-1.1}s"><img src="${src(id)}" alt="${esc(cap)}, final interface" loading="lazy" draggable="false"><div><img src="${src(id+'-wire')}" alt="${esc(cap)}, wireframe" loading="lazy" draggable="false"></div></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
-  const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
+  const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':'pic';
   const st=wide?`style="width:${b.w/14.4}%;--ml:${b.x/14.4*1.0}%"`:(!b.bleed&&b.w<1280?`style="width:${b.w/12.8}%"`:'');
   return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="${esc(b.alt||'')}" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
