@@ -118,8 +118,8 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .stick>div:first-child{align-self:stretch}
 .stick .top{margin:0 0 28px}
 .stick .say{font-size:20px;line-height:1.4;text-wrap:pretty}
-.stick .set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4%;align-items:center;padding:12px 24px}
-.stick img{display:block;width:100%;height:180px;object-fit:contain;rotate:var(--r);transition:scale .5s var(--out);animation:sway 3.6s ease-in-out var(--dl) infinite alternate}
+.stick .set{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:36px 5%;padding:20px 24px}
+.stick img{display:block;width:21%;height:128px;object-fit:contain;rotate:var(--r);transition:scale .5s var(--out);animation:sway 3.6s ease-in-out var(--dl) infinite alternate}
 @keyframes sway{to{rotate:calc(var(--r)*-1);translate:0 -8px}}
 /* link to the live website, a bright row inside the case */
 .live{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:28px;border-radius:5px;background:var(--acc);color:#141414;transition:background-color .35s}
@@ -354,7 +354,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .cast{grid-template-columns:minmax(0,1fr);gap:10px}.cast>div{height:min(118vw,560px);padding:20px}.cast p{font-size:17px}
  .sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{height:92px;padding:10px;font-size:12px}
  .gal{--g:10px}
- .stick{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 20px 28px}.stick .say{font-size:17px}.stick .set{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding:0 12px}.stick img{height:120px}
+ .stick{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 20px 28px}.stick .say{font-size:17px}.stick .set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 14px;padding:0 4px}.stick img{grid-column:span 2;width:100%;height:84px}.stick img:is(:first-child,:nth-child(6)){grid-column:2/span 2}
  .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px}.sw div{padding:12px;font-size:13px}
@@ -1411,10 +1411,13 @@ const P={
 "text": "I drew six sticker packs for the Hootnotes workspace, each on its own topic, and one flowchart.",
 "bg": "#6750a2",
 "imgs": [
-"img/hootnotes-st-bulb.svg",
-"img/hootnotes-st-chat.svg",
-"img/hootnotes-st-ghost.svg",
-"img/hootnotes-st-chart.svg"
+"img/hootnotes-st-hourglass.svg",
+"img/hootnotes-st-books.svg",
+"img/hootnotes-st-plane.svg",
+"img/hootnotes-st-ban.svg",
+"img/hootnotes-st-star.svg",
+"img/hootnotes-st-folder.svg",
+"img/hootnotes-st-pods.svg"
 ]
 },
 {
