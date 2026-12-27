@@ -366,6 +366,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 @media(max-width:1000px){.sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{min-height:92px}}
 @media(max-width:360px){.sw{flex-wrap:wrap;height:auto}.sw div{flex:1 0 40%;min-height:80px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp,.tape i,.pano img{animation:none}.pano{overflow-x:auto}.cast img,.shots img,.tabs button{transition:none}.cast>div:hover img{transform:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
+img.wait{visibility:hidden!important}
 </style>
 </head>
 <body>
@@ -435,6 +436,15 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 <div class="tip" id="tip" aria-hidden="true">view case</div>
 
 <script>
+/* a picture that failed to load (weak connection, dropped request) is asked for again, up to 6 times, and stays invisible meanwhile */
+const again=m=>{
+ const n=+m.dataset.try||0,u=(m.getAttribute('src')||'').split('?')[0];if(!u||n>5)return;
+ m.dataset.try=n+1;m.classList.add('wait');
+ setTimeout(()=>{if(m.isConnected)m.src=u+'?r='+(n+1)},500*2**n);
+};
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')again(e.target)},true);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.remove('wait')},true);
+document.querySelectorAll('img').forEach(m=>{if(m.complete&&m.getAttribute('src')&&!m.naturalWidth)again(m)});
 {
 const P={
 "devpulse": {
@@ -1652,9 +1662,9 @@ const ARR='<svg class="arr" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 5
 const slide=(m,i)=>{
  if(m.frames||m.video){
   const f=m.video?`<video data-src="${m.video}" poster="${src(m.id)}" muted loop playsinline preload="none" aria-label="${esc(m.cap)}"></video>`
-   :`<div class="bars" aria-hidden="true">${m.frames.map(()=>'<i></i>').join('')}</div>${m.frames.map((k,n)=>`<img ${n?'data-':''}src="${src(k)}" alt="${n?'':esc(m.cap)}" draggable="false"${n?'':' class="now"'}>`).join('')}`;
+   :`<div class="bars" aria-hidden="true">${m.frames.map(()=>'<i></i>').join('')}</div>${m.frames.map((k,n)=>`<img ${n?'data-':''}src="${src(k)}" alt="${n?'':esc(m.cap)}" loading="lazy" draggable="false"${n?'':' class="now"'}>`).join('')}`;
   return `<div class="sl story" data-i="${i}" style="--bg:${m.bg};--s:${m.sec||1.8}s">${f}</div>`}
- const img=(alt)=>`<img src="${src(m.id)}" alt="${alt}" draggable="false">`;
+ const img=(alt)=>`<img src="${src(m.id)}" alt="${alt}" loading="lazy" draggable="false">`;
  const in_=m.tall?`<div class="pan">${Array.from({length:m.copies||1},(_,n)=>img(n?'':esc(m.cap))).join('')}</div>`:img(esc(m.cap));
  return `<div class="sl${m.tall?' tall':''}${m.full?' fill':''}" data-i="${i}" style="--bg:${m.bg};--br:${lum(m.bg)>.25?'#141414':'#f6f5f1'};${m.pic?`background-image:url(${m.pic});background-size:100% 100%;`:''}--iw:${m.w||0}cqw;--t:12s">${in_}</div>`;
 };
@@ -1700,13 +1710,15 @@ const carousel=(el,slides)=>{
  let pos=0,to=0,raf=0,last=0,now=-1,down=null,moved=false,wheel=0;
  const mod=x=>((x%n)+n)%n;
  /* stories: load the frames of the front card and its neighbours, turn them while the card is in front and in view */
- let turn=0;
+ let turn=0,turned=false;
  const load=s=>s&&s.querySelectorAll('[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
  const seen=()=>{const r=ring.getBoundingClientRect();return r.height&&r.bottom>80&&r.top<innerHeight-80};
  const show=(s,n)=>{const im=s.querySelectorAll(':scope>img'),b=s.querySelectorAll('.bars i');
   im.forEach((m,j)=>m.classList.toggle('now',j===n));b.forEach((m,j)=>{m.classList.toggle('past',j<n);m.classList.remove('now');if(j===n){void m.offsetWidth;m.classList.add('now')}});s.at=n};
  const flip=(s,by)=>{const im=s.querySelectorAll(':scope>img'),n=((s.at||0)+by)%im.length;if(im[n].complete&&im[n].naturalWidth)show(s,n)};
  const play=i=>{
+  if(turned)[0,1,-1,2,-2].forEach(d=>sl[mod(i+d)].querySelectorAll('img').forEach(m=>{m.loading='eager'}));
+  turned=true;
   const s=sl[i],v=s.querySelector('video');clearInterval(turn);
   ring.querySelectorAll('video').forEach(x=>{if(x!==v){x.pause();if(x.readyState)x.currentTime=1.2}});
   if(!s.classList.contains('story'))return;
