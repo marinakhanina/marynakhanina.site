@@ -160,6 +160,16 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .cast>div:first-child img{object-position:0 100%;transform-origin:0 100%}
 .cast>div:nth-child(2) img{padding:0 12px 24px}
 .clip{display:block;width:100%;height:auto;border-radius:5px;background:#fff}
+/* site menu: a tab per section with its page count, the opened menu below. Turns by itself until a tab is picked */
+.menu{display:grid;gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:20px;padding:20px 24px;border-radius:5px;background:var(--card);color:var(--ink2);font-size:20px;line-height:1.3;transition:background-color .35s,color .35s}
+.tabs b{font:300 64px/1 "Funnel Sans",sans-serif;letter-spacing:-.04em}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#141414}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.shots{position:relative;aspect-ratio:1.85;border-radius:5px;overflow:hidden;background:#fff}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .45s}
+.shots .now{opacity:1}
 /* packing tape: one pattern tile, running without end */
 .tape{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:#fff;height:var(--h);--h:clamp(110px,13vw,190px)}
 .tape i{display:block;height:100%;width:calc(100% + var(--h)*1.39506);background:0 0/auto 100% repeat-x;animation:tape 9s linear infinite}
@@ -319,6 +329,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .tile.row{grid-template-columns:minmax(0,1fr);gap:28px}
  .cast{grid-template-columns:minmax(0,1fr);gap:10px}.cast>div{height:min(118vw,560px);padding:20px}.cast p{font-size:17px}
  .sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{height:92px;padding:10px;font-size:12px}
+ .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}.shots{aspect-ratio:1.15}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px;margin-top:-30px}.sw div{padding:12px;font-size:13px}
  .final,.final.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding:24px}
@@ -348,7 +359,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
 }
 @media(max-width:1000px){.sw.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto}.sw.many div{min-height:92px}}
 @media(max-width:360px){.sw{flex-wrap:wrap;height:auto}.sw div{flex:1 0 40%;min-height:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp,.tape i{animation:none}.cast img{transition:none}.cast>div:hover img{transform:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sub .first,.card .im,.card .im img,.card:hover .im img,.visit,.reel,.sl::after,.bar button,.sw div,.next,.next .top,.hard>div::before,.cards-soft>div::before,.arr,.tile,.tile .top,.tile .org,.hard>div,.hard b,.hard p,nav a,footer .info a{transition:none}.card:hover .im img{transform:none}.tip{display:none}.sl .pan img,.wp,.tape i{animation:none}.cast img,.shots img,.tabs button{transition:none}.cast>div:hover img{transform:none}.sl.tall{overflow-y:auto}.bars i.now{animation:none}}
 </style>
 </head>
 <body>
@@ -424,7 +435,7 @@ const P={
 "crumb": "devpulse",
 "title": "devpulse | software development website",
 "cover": "1_2708",
-"overview": "devPulse needed a website that reads as a credible, senior engineering partner and converts visitors into qualified discovery calls. I owned it end to end: I designed the site and built it myself, working directly in WordPress with BeBuilder instead of Figma. That covers the adaptive, production-ready layouts of the homepage, service pages, and data & AI offerings, made in close work with the founders to keep the site fast, easy to update, and consistent as new pages were added.",
+"overview": "devPulse needed a website that reads as a credible, senior engineering partner and converts visitors into qualified discovery calls. I owned it end to end: I designed the site and assembled it by hand, on my own and without a developer, working directly in WordPress with BeBuilder instead of Figma. That covers the adaptive, production-ready layouts of the homepage, service pages, and data & AI offerings, made in close work with the founders to keep the site fast, easy to update, and consistent as new pages were added.",
 "meta": [
 [
 "project type",
@@ -468,6 +479,46 @@ const P={
 "w": 1440,
 "h": 796,
 "alt": "devPulse homepage: the hero carousel switching between four panels"
+},
+{
+"t": "menu",
+"title": "78 pages, assembled by hand",
+"items": [
+[
+"devpulse-menu-services",
+"services",
+28
+],
+[
+"devpulse-menu-industries",
+"industries",
+7
+],
+[
+"devpulse-menu-data",
+"data & ai",
+8
+],
+[
+"devpulse-menu-cases",
+"case studies",
+26
+],
+[
+"devpulse-menu-insights",
+"insights",
+5
+]
+]
+},
+{
+"t": "tiles",
+"items": [
+[
+"how it was built",
+"I put the whole site together myself in BeBuilder, without a developer: the pages, the mega menu that keeps them all within reach, and the mobile version. I also add new pages on my own."
+]
+]
 },
 {
 "t": "logo",
@@ -1406,7 +1457,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "devpulse-cases.webp", "devpulse-legacy.webp", "devpulse-hero.webp", "devpulse-home.webp", "devpulse-leave.webp", "devpulse-mark.webp", "devpulse-mobile.webp", "devpulse-phones.webp", "devpulse-services.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "devpulse-menu-services.webp", "devpulse-menu-industries.webp", "devpulse-menu-data.webp", "devpulse-menu-cases.webp", "devpulse-menu-insights.webp", "devpulse-cases.webp", "devpulse-legacy.webp", "devpulse-hero.webp", "devpulse-home.webp", "devpulse-leave.webp", "devpulse-mark.webp", "devpulse-mobile.webp", "devpulse-phones.webp", "devpulse-services.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1504,6 +1555,7 @@ const block=b=>{
  if(b.t==='cast')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="cast">${b.items.map(([id,line,bg])=>`<div class="rv" style="background:${bg};color:${lum(bg)>.4?'#141414':'#fff'}"><p>${esc(line)}</p><img src="${src(id)}" alt="" loading="lazy"></div>`).join('')}</div></div>`;
  if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
  if(b.t==='clip')return `<video class="clip rv" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
+ if(b.t==='menu')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="menu rv"><div class="tabs">${b.items.map(([,t,n],i)=>`<button type="button" aria-pressed="${!i}"><b>${n}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="shots">${b.items.map(([id,t],i)=>`<img src="${src(id)}" alt="${esc(t)} menu opened" width="1600" height="1000" loading="lazy"${i?'':' class="now"'}>`).join('')}</div></div></div>`;
  if(b.t==='wipe')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="wipes">${b.items.map(([id,cap],i)=>`<figure class="rv"><div class="wp" style="--dl:${i*-1.1}s"><img src="${src(id)}" alt="${esc(cap)}, final interface" loading="lazy" draggable="false"><div><img src="${src(id+'-wire')}" alt="${esc(cap)}, wireframe" loading="lazy" draggable="false"></div></div><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></div>`;
  if(b.t==='img'){const s=src(b.id);if(!s)return '';
   const wide=b.bleed&&b.w>1440, cls=b.bleed?'pic bleed':b.near?'pic near':'pic';
@@ -1511,6 +1563,12 @@ const block=b=>{
   return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="${esc(b.alt||'')}" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
 };
+/* site menu tabs */
+const pick=(el,i)=>{el.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));el.querySelectorAll('.shots img').forEach((m,j)=>m.classList.toggle('now',j===i));el.at=i};
+document.addEventListener('click',e=>{const b=e.target.closest('.tabs button');if(!b)return;const el=b.closest('.menu');el.held=true;pick(el,[...b.parentNode.children].indexOf(b))});
+setInterval(()=>{const el=document.querySelector('.menu');if(!el||el.held||RM()||el.matches(':hover'))return;
+ const r=el.getBoundingClientRect();if(r.bottom<200||r.top>innerHeight-200)return;
+ const n=((el.at||0)+1)%el.querySelectorAll('.shots img').length,m=el.querySelectorAll('.shots img')[n];m.loading='eager';if(m.complete&&m.naturalWidth)pick(el,n)},2600);
 /* wireframe edge follows the pointer, and goes back to moving by itself after it leaves */
 document.addEventListener('pointermove',e=>{
  const w=e.target.closest&&e.target.closest('.wp');
