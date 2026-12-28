@@ -1518,16 +1518,26 @@ const P={
 {
 "t": "clip",
 "title": "disk explorer",
-"intro": [
-"in progress",
-"I am also improving Disk Explorer, the tool that shows what takes up space on a drive. This is my interactive prototype: the chart grows while the drive is being scanned, then opens folder by folder or by file type, and several files can be renamed at once with a set of rules."
-],
 "src": "img/winzip-disk.mp4",
 "fresh": 1,
 "poster": "winzip-disk",
 "w": 1400,
 "h": 878,
-"alt": "Disk Explorer prototype: scanning a drive, opening folders, selecting files and renaming them by rules"
+"alt": "Disk Explorer prototype: scanning a drive, opening folders, selecting files and renaming them by rules",
+"intros": [
+[
+"before",
+"Disk Explorer looked outdated and worked more like a regular Windows folder than a part of the app. It had no complete interface of its own."
+],
+[
+"my task",
+"As the designer, I had to think through the complete interface and the way a person uses it: from choosing a drive and scanning it to finding what takes up space and deciding what to do with it."
+],
+[
+"new version, in progress",
+"The chart grows while the drive is being scanned, then opens folder by folder or by file type. Files can be moved, copied, deleted or renamed in groups without leaving the app. The video shows my interactive prototype."
+]
+]
 },
 {
 "t": "caro",
@@ -1835,7 +1845,7 @@ const block=b=>{
  if(b.t==='cast')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="cast">${b.items.map(([id,line,bg])=>`<div class="rv" style="background:${bg};color:${lum(bg)>.4?'#141414':'#fff'}"><p>${esc(line)}</p><img src="${src(id)}" alt="" loading="lazy"></div>`).join('')}</div></div>`;
  if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
  if(b.t==='ba')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><figure class="ba rv" style="background:${b.bg}"><div class="wp" style="--dl:0s"><img src="${src(b.was)}" alt="${esc(b.alt)}, before" loading="lazy" draggable="false"><div><img src="${src(b.now)}" alt="${esc(b.alt)}, after" loading="lazy" draggable="false"></div></div><figcaption><span>before</span><span>after</span></figcaption></figure></div>`;
- if(b.t==='clip'&&b.title)return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${block({t:'tiles',items:[b.intro]})}${block({...b,title:''})}</div>`;
+ if(b.t==='clip'&&b.title)return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${block({t:'tiles',items:b.intros})}${block({...b,title:''})}</div>`;
  if(b.t==='clip')return `<video class="clip rv${b.fresh?' fresh':''}" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':b.fresh?'preload="auto"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
  if(b.t==='menu')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="menu rv"><div class="tabs">${b.items.map(([,t,n],i)=>`<button type="button" aria-pressed="${!i}"><b>${n}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="shots">${b.items.map(([id,t],i)=>`<img src="${src(id)}" alt="${esc(t)} menu opened" width="1600" height="1000" loading="lazy"${i?'':' class="now"'}>`).join('')}</div></div></div>`;
  if(b.t==='stickers')return `<div class="stick rv" style="background:${b.bg}"><div><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="set">${b.imgs.map((m,i)=>`<img src="${m}" alt="" loading="lazy" style="--r:${[-7,5,-4,8][i%4]}deg;--dl:${i*-.9}s">`).join('')}</div></div>`;
