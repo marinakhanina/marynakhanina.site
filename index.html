@@ -194,12 +194,11 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .45s}
 .shots .now{opacity:1}
 /* two rows of posts running towards each other */
-.wall{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;display:grid;gap:12px;--w:clamp(170px,18vw,250px)}
-.wall div{display:flex;gap:12px;width:max-content;animation:wall 60s linear infinite}
+.wall{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;display:grid;gap:var(--q);--q:12px;--w:clamp(230px,23vw,360px)}
+.wall div{display:flex;gap:var(--q);width:max-content;animation:wall 75s linear infinite;will-change:transform}
 .wall div+div{animation-direction:reverse}
 .wall img{width:var(--w);height:auto;aspect-ratio:4/5;border-radius:5px;display:block}
-.wall:hover div{animation-play-state:paused}
-@keyframes wall{to{transform:translateX(calc(-50% - 6px))}}
+@keyframes wall{to{transform:translateX(calc(-50% - var(--q)/2))}}
 /* bracelets: a band widens under the pointer and shows more of itself */
 .bands{display:flex;gap:12px;height:300px}
 .bands div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:24px;border-radius:5px;transition:flex-grow .6s var(--out)}
@@ -381,7 +380,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .skills>h2:not(:first-child){margin-top:16px}
  .stick{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 20px 28px}.stick .say{font-size:17px}.stick .set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 14px;padding:0 4px}.stick img{grid-column:span 2;width:100%;height:84px}.stick img:is(:first-child,:nth-child(6)){grid-column:2/span 2}
  .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}
- .wall{gap:10px}.wall div{gap:10px}.bands{flex-direction:column;height:auto;gap:10px}.bands div{flex:none;flex-direction:row;align-items:center;gap:16px;padding:20px}.bands p:last-child{font-size:17px;text-align:right}
+ .wall{--q:10px}.bands{flex-direction:column;height:auto;gap:10px}.bands div{flex:none;flex-direction:row;align-items:center;gap:16px;padding:20px}.bands p:last-child{font-size:17px;text-align:right}
  .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ba{padding:16px 16px 14px}.ba figcaption{margin-top:12px;font-size:17px}.final.edge{padding-right:24px}.final.edge img{width:calc(100% + 24px);height:auto}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px}.sw div{padding:12px;font-size:13px}
  .final,.final.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding:24px}
@@ -1964,7 +1963,7 @@ const SOFT=[
 ["Комунікація", "Пояснюю дизайн-рішення простою мовою й аргументую їх.", "Показую замовнику кілька напрямів, щоб було з чого обирати."],
 ["Командна робота", "Працюю разом із засновниками та іншими дизайнерами.", "У devpulse веду дизайн разом із засновниками, у hootnotes працювала другим дизайнером у команді."],
 ["Робота з фідбеком", "Спокійно сприймаю правки й допрацьовую дизайн.", "Редизайн winzip уточнювала в кілька етапів, спираючись на відгуки клієнта."],
-["Самостійність та ініціатива", "Беру відповідальність за результат від ідеї до реалізації.", "Можу почати без готового брифу: досліджую конкурентів, збираю референси та пропоную концепції."],
+["Критичне мислення", "Не беру перше рішення за готове: ставлю запитання й перевіряю, чи воно працює.", "Disk Explorer у winzip раніше працював як звичайна папка Windows, тож я заново продумала його інтерфейс і шлях користувача."],
 ["Орієнтація на користувача", "Ставлю потреби користувача в основу кожного рішення.", "Визначаю сегменти аудиторії, продумую user flow і спрощую шлях до потрібної дії."],
 ["Розуміння бізнесу", "Враховую цілі бізнесу та маркетингу, а не лише естетику.", "Проєктую сторінки так, щоб вони викликали довіру й приводили до звернень."],
 ["Адаптивність", "Легко підлаштовуюсь під нові вимоги та обмеження проєкту.", "Якщо задача змінюється посеред роботи, перебудовую дизайн і зберігаю головне."],
