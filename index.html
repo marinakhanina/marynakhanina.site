@@ -168,7 +168,7 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .gal .soft{margin-top:0}
 .part{display:flex;flex-direction:column;gap:var(--g)}
 .part:first-child{padding-top:40px}
-.part>:is(h2,.tiles){margin-bottom:calc(40px - var(--g))}
+.part>:is(h2,.tiles:has(+.caro)){margin-bottom:calc(40px - var(--g))}
 /* illustrated characters: they lean out of their tiles under the pointer */
 .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cast>div{position:relative;height:620px;border-radius:5px;overflow:hidden;padding:24px}
@@ -206,6 +206,14 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .wp>div{position:absolute;inset:2.2% 5.1%;border-radius:12.5%/5.8%;overflow:hidden}
 .wp>div img{clip-path:inset(0 0 0 var(--x))}
 .wp>div::after{content:"";position:absolute;inset:0 auto 0 calc(var(--x) - 1px);width:2px;background:var(--acc)}
+/* the same edge over one wide window: old version on the left, new one on the right */
+.ba{margin:0;padding:40px 40px 24px;border-radius:5px;color:#141414}
+.ba .wp{max-width:1040px;margin:0 auto;aspect-ratio:1752/1098;border-radius:1cqw;overflow:hidden}
+.ba .wp>div{inset:0;border-radius:0}
+.ba .wp img{object-fit:fill}
+.ba figcaption{display:flex;justify-content:space-between;max-width:1040px;margin:20px auto 0;font-size:20px;line-height:1.3}
+.final.edge{padding-right:0}
+.final.edge img{width:auto;max-width:none;height:clamp(520px,44vw,640px);justify-self:start}
 @keyframes wipe{0%,12%{--x:0%}88%,to{--x:100%}}
 /* carousel: slides sit on a curve, JS sets --d (distance from the middle) on each. Tall mockups pan while in front */
 .caro{--w:min(62vw,880px);width:100vw;margin-left:calc(50% - 50vw);overflow:clip;outline:none}
@@ -358,7 +366,7 @@ nav a,.crumb a,footer .info a,.filters button,.grid h2 a{background:linear-gradi
  .skills>h2:not(:first-child){margin-top:16px}
  .stick{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px 20px 28px}.stick .say{font-size:17px}.stick .set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 14px;padding:0 4px}.stick img{grid-column:span 2;width:100%;height:84px}.stick img:is(:first-child,:nth-child(6)){grid-column:2/span 2}
  .menu,.tabs{gap:10px}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 3;padding:14px 16px;gap:10px;font-size:17px}.tabs button:nth-child(n+3){grid-column:span 2;padding:14px 12px;font-size:15px}.tabs b{font-size:44px}
- .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
+ .wipes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ba{padding:16px 16px 14px}.ba figcaption{margin-top:12px;font-size:17px}.final.edge{padding-right:24px}.final.edge img{width:calc(100% + 24px);height:auto}.wipes figure{padding:16px 16px 14px;gap:14px}.wipes figcaption{font-size:17px}
  .sw{gap:10px;height:120px}.sw div{padding:12px;font-size:13px}
  .final,.final.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding:24px}
  .final.solo{padding-top:120px}.final.solo .top{position:absolute;top:24px;left:24px}
@@ -1445,12 +1453,12 @@ const P={
 "winzip": {
 "crumb": "winzip",
 "title": "WinZip System Utilities",
-"cover": "1_9809",
-"overview": "WinZip System Utilities Suite is a PC maintenance app that cleans junk files, updates drivers, removes leftovers from uninstalled apps and clears privacy traces. The original interface had grown dated and didn’t match modern Windows System.The goal of the redesign was to keep the same structure and content but make the app clearer, easier to scan and feel like a native part of Windows 11.",
+"cover": "winzip-cover",
+"overview": "WinZip System Utilities Suite is a PC maintenance app that cleans junk files, updates drivers, removes leftovers from uninstalled apps and clears privacy traces. The original interface had grown dated and didn’t match modern Windows. The goal of the redesign was to keep the same structure and content but make the app clearer, easier to scan and feel like a native part of Windows 11. The redesign has not been released yet.",
 "meta": [
 [
 "project type",
-"web design/ redesign"
+"app redesign, UX/UI"
 ],
 [
 "year",
@@ -1479,10 +1487,87 @@ const P={
 "At the final stage the client decided the app should feel like a native part of the operating system and follow Microsoft’s own design system. The references were the Windows 11 Settings app and Microsoft PC Manager, and the sources were the Windows UI Kit, the Fluent 2 / WinUI 3 guidelines and the WinUI 3 Gallery. The brand hero stayed, but its main action became a clear, high-contrast button. Midway through, the client added a strict window size of 878×549 px. I followed the platform’s own rule here: at this width, Windows navigation collapses to icons. That freed enough space to fit the full dashboard without cutting any content. The result is close to native without being a copy of Windows, and the product kept its own identity."
 ]
 ]
+},
+{
+"t": "ba",
+"title": "before and after",
+"was": "winzip-was",
+"now": "winzip-now",
+"bg": "#dbe7f7",
+"alt": "WinZip System Utilities dashboard"
+},
+{
+"t": "logo",
+"label": "visual language",
+"text": "Calm grey surfaces, thin outlines and simple line icons come from Windows 11. One blue marks the numbers, the links and the main panel, so the eye goes straight to what needs attention.",
+"img": "img/winzip-logo.png",
+"bg": "#fbfbfb",
+"w": 70
+},
+{
+"t": "swatches",
+"colors": [
+"#0F6CBD",
+"#1B1B1B",
+"#F1F3F8",
+"#FAFAFA"
+]
+},
+{
+"t": "clip",
+"title": "disk explorer",
+"intro": [
+"in progress",
+"I am also improving Disk Explorer, the tool that shows what takes up space on a drive. This is my interactive prototype: the chart grows while the drive is being scanned, then opens folder by folder or by file type, and several files can be renamed at once with a set of rules."
+],
+"src": "img/winzip-disk.mp4",
+"poster": "winzip-disk",
+"w": 1400,
+"h": 878,
+"alt": "Disk Explorer prototype: scanning a drive, opening folders, selecting files and renaming them by rules"
+},
+{
+"t": "caro",
+"label": "Disk Explorer screens",
+"slides": [
+{
+"id": "winzip-drives",
+"cap": "choosing a drive",
+"bg": "#dbe7f7"
+},
+{
+"id": "winzip-types",
+"cap": "space by file type",
+"bg": "#e3dff6"
+},
+{
+"id": "winzip-select",
+"cap": "several files selected",
+"bg": "#e4e8ee"
+},
+{
+"id": "winzip-rule",
+"cap": "new renaming rule with a live preview",
+"bg": "#f3dfe9"
+},
+{
+"id": "winzip-rename",
+"cap": "list of rules and new names",
+"bg": "#f3ecd6"
+}
+]
+},
+{
+"t": "final",
+"label": "Result",
+"text": "The dashboard now feels like part of Windows 11 and keeps its own character. Every feature stayed in place, and the main problem is clear at first glance.",
+"img": "winzip-nav",
+"bg": "#0f5cb8",
+"edge": 1
 }
 ],
-"visit": null,
-"thumb": null
+"visit": "https://www.winzipsystemtools.com/system-utilities/",
+"thumb": "winzip"
 },
 "oishi": {
 "crumb": "oishi",
@@ -1649,7 +1734,7 @@ const P={
 "thumb": "oishi"
 }
 };
-const IMGS=new Set(["1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "hootnotes-cover.webp", "hootnotes-one.webp", "hootnotes-steps.webp", "hootnotes-pop.webp", "hootnotes-pops.webp", "hootnotes-pricing.webp", "hootnotes-mobile.webp", "hootnotes-phones.webp", "dpc-yet-1.webp", "dpc-yet-2.webp", "dpc-yet-3.webp", "dpc-yet-4.webp", "dpc-yet-5.webp", "dpc-yet-6.webp", "dpc-yet-7.webp", "dpc-yet-8.webp", "dpc-security-1.webp", "dpc-security-2.webp", "dpc-security-3.webp", "dpc-security-4.webp", "dpc-security-5.webp", "dpc-ai-1.webp", "dpc-ai-2.webp", "dpc-ai-3.webp", "dpc-ai-4.webp", "dpc-ai-5.webp", "dpc-ai-6.webp", "dpc-geo-1.webp", "dpc-solar-1.webp", "dpc-solar-2.webp", "dpc-solar-3.webp", "dpc-solar-4.webp", "dpc-solar-5.webp", "dpc-flag-1.webp", "dpc-inbox-1.webp", "dpc-inbox-2.webp", "dpc-story.webp", "devpulse-menu-services.webp", "devpulse-menu-industries.webp", "devpulse-menu-data.webp", "devpulse-menu-cases.webp", "devpulse-menu-insights.webp", "devpulse-cases.webp", "devpulse-legacy.webp", "devpulse-hero.webp", "devpulse-home.webp", "devpulse-leave.webp", "devpulse-mark.webp", "devpulse-mobile.webp", "devpulse-phones.webp", "devpulse-services.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
+const IMGS=new Set(["winzip.webp", "winzip-cover.webp", "winzip-was.webp", "winzip-now.webp", "winzip-nav.webp", "winzip-disk.webp", "winzip-drives.webp", "winzip-types.webp", "winzip-select.webp", "winzip-rule.webp", "winzip-rename.webp", "1_1622.webp", "devpulse.webp", "fuarry.webp", "fuarry-about.webp", "fuarry-adopt.webp", "fuarry-contacts.webp", "fuarry-donate.webp", "fuarry-events.webp", "fuarry-home.webp", "fuarry-logo.webp", "fuarry-mobile.webp", "fuarry-news.webp", "fuarry-shelters.webp", "hootnotes.webp", "kick.webp", "kick-home.webp", "kick-catalog.webp", "kick-product.webp", "kick-basket.webp", "kick-checkout.webp", "kick-structure.webp", "kick-phones.webp", "hootnotes-cover.webp", "hootnotes-one.webp", "hootnotes-steps.webp", "hootnotes-pop.webp", "hootnotes-pops.webp", "hootnotes-pricing.webp", "hootnotes-mobile.webp", "hootnotes-phones.webp", "dpc-yet-1.webp", "dpc-yet-2.webp", "dpc-yet-3.webp", "dpc-yet-4.webp", "dpc-yet-5.webp", "dpc-yet-6.webp", "dpc-yet-7.webp", "dpc-yet-8.webp", "dpc-security-1.webp", "dpc-security-2.webp", "dpc-security-3.webp", "dpc-security-4.webp", "dpc-security-5.webp", "dpc-ai-1.webp", "dpc-ai-2.webp", "dpc-ai-3.webp", "dpc-ai-4.webp", "dpc-ai-5.webp", "dpc-ai-6.webp", "dpc-geo-1.webp", "dpc-solar-1.webp", "dpc-solar-2.webp", "dpc-solar-3.webp", "dpc-solar-4.webp", "dpc-solar-5.webp", "dpc-flag-1.webp", "dpc-inbox-1.webp", "dpc-inbox-2.webp", "dpc-story.webp", "devpulse-menu-services.webp", "devpulse-menu-industries.webp", "devpulse-menu-data.webp", "devpulse-menu-cases.webp", "devpulse-menu-insights.webp", "devpulse-cases.webp", "devpulse-legacy.webp", "devpulse-hero.webp", "devpulse-home.webp", "devpulse-leave.webp", "devpulse-mark.webp", "devpulse-mobile.webp", "devpulse-phones.webp", "devpulse-services.webp", "oishi-art.webp", "oishi-boxes.webp", "oishi-cards.webp", "oishi-cups.webp", "oishi-envelopes.webp", "oishi-kabuki.webp", "oishi-letter.webp", "oishi-logo.webp", "oishi-pack.webp", "oishi-posters.webp", "oishi-rider.webp", "oishi-robot.webp", "oishi-tape.webp", "oishi-van.webp", "moodtune-home-wire.webp", "moodtune-home.webp", "moodtune-lib-wire.webp", "moodtune-lib.webp", "moodtune-list.webp", "moodtune-listen.webp", "moodtune-main.webp", "moodtune-mood.webp", "moodtune-notif-wire.webp", "moodtune-notif.webp", "moodtune-phones.webp", "moodtune-play-wire.webp", "moodtune-play.webp", "moodtune-start.webp", "smm-wutang-1.webp", "smm-wutang-2.webp", "smm-wutang-3.webp", "smm-wutang-4.webp", "smm-killbill-1.webp", "smm-killbill-2.webp", "smm-killbill-3.webp", "smm-killbill-4.webp", "smm-dunk-1.webp", "smm-dunk-2.webp", "smm-dunk-3.webp", "smm-dunk-4.webp", "smm-play-1.webp", "smm-play-2.webp", "smm-play-3.webp", "smm-play-4.webp", "smm-halloween-1.webp", "smm-halloween-2.webp", "smm-halloween-3.webp", "smm-halloween-4.webp", "smm-jordan-1.webp", "smm-jordan-2.webp", "smm-jordan-3.webp", "smm-jordan-4.webp", "smm-whysosad-1.webp", "smm-whysosad-2.webp", "smm-whysosad-3.webp", "smm-whysosad-4.webp", "smm-reels.webp", "smm-blazer-1.webp", "smm-blazer-2.webp", "smm-blazer-3.webp", "smm-blazer-4.webp", "smm-ads-1.webp", "smm-ads-2.webp", "smm-ads-3.webp", "smm-ads-4.webp", "smm-ads-5.webp", "smm-love-1.webp", "smm-love-2.webp", "smm-love-3.webp", "smm-love-4.webp", "smm-sandy-1.webp", "smm-sandy-2.webp", "smm-sandy-3.webp", "smm-sandy-4.webp", "moodtune.webp", "oishi.webp", "photo.webp"]);
 const ORDER=['devpulse','fuarry','moodtune','kick','hootnotes','winzip','oishi'];
 const NAMES={devpulse:'devpulse | IT company website',fuarry:'fuarry | adoption platform',moodtune:'moodtune | ai musical app',kick:'kick | sneakers store',hootnotes:'hootnotes | notetaking playground',winzip:'winzip system utilities',oishi:'oishi | instant noodle'};
 const TAGS={devpulse:['ux/ui design','digital'],fuarry:['ux/ui design','brand strategy'],moodtune:['ux/ui design','visual identity'],kick:['ux/ui design','visual identity','digital'],hootnotes:['ux/ui design','digital'],winzip:['ux/ui design','digital'],oishi:['visual identity','packaging','art direction']};
@@ -1739,13 +1824,15 @@ const block=b=>{
  if(b.t==='tiles'){const n=b.items.length,c=n===1?'full row':n===2?'half':'third';
   return `<div class="tiles">${b.items.map(([l,t],i)=>`<div class="tile ${c}${i%2?' light':''} rv"><p class="top">${esc(l)}</p><p class="say">${esc(t)}</p></div>`).join('')}</div>`}
  if(b.t==='swatches')return `<div class="sw${b.colors.length>5?' many':''} rv">${b.colors.map(c=>`<div style="background:${c};color:${lum(c)>.4?'#141414':'#fff'}">${c}</div>`).join('')}</div>`;
- if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'} rv" style="background:${b.bg||'var(--acc)'}${b.bg&&lum(b.bg)<.35?';color:#fff':''}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
+ if(b.t==='final'){const s=b.img&&src(b.img);return `<div class="final${s?'':' solo'}${b.edge?' edge':''} rv" style="background:${b.bg||'var(--acc)'}${b.bg&&lum(b.bg)<.35?';color:#fff':''}"><p class="top">${esc(b.label)}</p><p class="end">${esc(b.text).replace(/\d+-\w+/g,'<span style="white-space:nowrap">$&</span>')}</p>${s?`<img src="${s}" alt="" loading="lazy">`:ARR}</div>`}
  if(b.t==='logo')return `<div class="tiles"><div class="tile eight rv"><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="logo third rv" style="background:${b.bg}"><img src="${b.img.includes('/')?b.img:src(b.img)}" alt="" loading="lazy"${b.w?` style="width:${b.w}%"`:''}></div></div>`;
  if(b.t==='caro'){const c=`<div class="caro${b.tall?' upright':''}${b.post?' post':''} rv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(b.label)}"><div class="ring">${b.slides.map(slide).join('')}</div><div class="bar"><b aria-hidden="true">01</b><p aria-live="polite"></p><button type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></div>`;
   return b.title?`<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${b.intro?block({t:'tiles',items:[b.intro]}):''}${c}</div>`:c}
  if(b.t==='count')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="soft"><div class="count" aria-hidden="true"><span>0</span><span class="reel">${b.items.map((_,i)=>`<i>${i+1}</i>`).join('')}</span></div><div class="cards-soft">${b.items.map(([h,t])=>`<div class="rv"><p>${esc(t)}</p><h3>${esc(h)}</h3></div>`).join('')}</div></div></div>`;
  if(b.t==='cast')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="cast">${b.items.map(([id,line,bg])=>`<div class="rv" style="background:${bg};color:${lum(bg)>.4?'#141414':'#fff'}"><p>${esc(line)}</p><img src="${src(id)}" alt="" loading="lazy"></div>`).join('')}</div></div>`;
  if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
+ if(b.t==='ba')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><figure class="ba rv" style="background:${b.bg}"><div class="wp" style="--dl:0s"><img src="${src(b.was)}" alt="${esc(b.alt)}, before" loading="lazy" draggable="false"><div><img src="${src(b.now)}" alt="${esc(b.alt)}, after" loading="lazy" draggable="false"></div></div><figcaption><span>before</span><span>after</span></figcaption></figure></div>`;
+ if(b.t==='clip'&&b.title)return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${block({t:'tiles',items:[b.intro]})}${block({...b,title:''})}</div>`;
  if(b.t==='clip')return `<video class="clip rv" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
  if(b.t==='menu')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="menu rv"><div class="tabs">${b.items.map(([,t,n],i)=>`<button type="button" aria-pressed="${!i}"><b>${n}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="shots">${b.items.map(([id,t],i)=>`<img src="${src(id)}" alt="${esc(t)} menu opened" width="1600" height="1000" loading="lazy"${i?'':' class="now"'}>`).join('')}</div></div></div>`;
  if(b.t==='stickers')return `<div class="stick rv" style="background:${b.bg}"><div><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="set">${b.imgs.map((m,i)=>`<img src="${m}" alt="" loading="lazy" style="--r:${[-7,5,-4,8][i%4]}deg;--dl:${i*-.9}s">`).join('')}</div></div>`;
