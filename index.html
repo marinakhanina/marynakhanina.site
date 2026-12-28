@@ -1758,9 +1758,10 @@ const block=b=>{
   return `<div class="${cls}${wide?' wide':''} rv"><img src="${s}" alt="${esc(b.alt||'')}" loading="lazy" width="${b.w}" height="${b.h}" ${wide?st:''} ${!wide?st:''}></div>`}
  return '';
 };
-/* neighbouring texts, logo and colours form one group with narrow gaps; every other block stands on its own */
+/* neighbouring texts, logo and colours form one group with narrow gaps, stickers open a new one; every other block stands on its own */
 const groups=bs=>{let out='',open=false;
- for(const b of bs){const near=['tiles','logo','swatches'].includes(b.t);
+ for(const b of bs){const near=['tiles','logo','swatches','stickers'].includes(b.t);
+  if(open&&b.t==='stickers'){out+='</div>';open=false}
   if(near!==open){out+=near?'<div class="grp">':'</div>';open=near}
   out+=block(b)}
  return out+(open?'</div>':'')};
