@@ -126,6 +126,8 @@ h2{margin:0;font:700 40px/1.1 "Funnel Sans",sans-serif;color:var(--ink2)}
 .live{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:28px;border-radius:5px;background:var(--acc);color:#141414;transition:background-color .35s}
 .live .top{margin:0;font-size:16px;color:inherit}
 .live .end{font:700 clamp(28px,6vw,84px)/1 "Funnel Sans",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+/* this thumbnail has spare background on top for the squarer cards */
+.im img[src$="winzip.webp"]{object-position:50% 100%}
 .cover{padding-block:30px}
 .cover div{aspect-ratio:1280/701;border-radius:5px;overflow:hidden;background:var(--card)}
 .cover img{width:100%;height:100%;object-fit:cover}
@@ -1521,6 +1523,7 @@ const P={
 "I am also improving Disk Explorer, the tool that shows what takes up space on a drive. This is my interactive prototype: the chart grows while the drive is being scanned, then opens folder by folder or by file type, and several files can be renamed at once with a set of rules."
 ],
 "src": "img/winzip-disk.mp4",
+"fresh": 1,
 "poster": "winzip-disk",
 "w": 1400,
 "h": 878,
@@ -1833,7 +1836,7 @@ const block=b=>{
  if(b.t==='tape')return `<div class="tape" role="img" aria-label="${esc(b.alt)}"><i style="background-image:url(${src(b.img)})"></i></div>`;
  if(b.t==='ba')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><figure class="ba rv" style="background:${b.bg}"><div class="wp" style="--dl:0s"><img src="${src(b.was)}" alt="${esc(b.alt)}, before" loading="lazy" draggable="false"><div><img src="${src(b.now)}" alt="${esc(b.alt)}, after" loading="lazy" draggable="false"></div></div><figcaption><span>before</span><span>after</span></figcaption></figure></div>`;
  if(b.t==='clip'&&b.title)return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2>${block({t:'tiles',items:[b.intro]})}${block({...b,title:''})}</div>`;
- if(b.t==='clip')return `<video class="clip rv" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
+ if(b.t==='clip')return `<video class="clip rv${b.fresh?' fresh':''}" src="${b.src}" poster="${src(b.poster)}" width="${b.w}" height="${b.h}" muted loop playsinline ${RM()?'controls preload="none"':b.fresh?'preload="auto"':'autoplay'} aria-label="${esc(b.alt)}"></video>`;
  if(b.t==='menu')return `<div class="part"><h2 class="up"><span>${esc(b.title)}</span></h2><div class="menu rv"><div class="tabs">${b.items.map(([,t,n],i)=>`<button type="button" aria-pressed="${!i}"><b>${n}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="shots">${b.items.map(([id,t],i)=>`<img src="${src(id)}" alt="${esc(t)} menu opened" width="1600" height="1000" loading="lazy"${i?'':' class="now"'}>`).join('')}</div></div></div>`;
  if(b.t==='stickers')return `<div class="stick rv" style="background:${b.bg}"><div><p class="top">${esc(b.label)}</p><p class="say">${esc(b.text)}</p></div><div class="set">${b.imgs.map((m,i)=>`<img src="${m}" alt="" loading="lazy" style="--r:${[-7,5,-4,8][i%4]}deg;--dl:${i*-.9}s">`).join('')}</div></div>`;
  if(b.t==='live')return `<a class="live rv" href="${b.url}" target="_blank" rel="noopener"><span class="top">see it live</span><span class="end">${esc(b.text)}</span>${ARR}</a>`;
@@ -1852,6 +1855,11 @@ const groups=bs=>{let out='',open=false;
   if(near!==open){out+=near?'<div class="grp">':'</div>';open=near}
   out+=block(b)}
  return out+(open?'</div>':'')};
+/* a story in a video starts from its first frame each time it comes into view */
+const freshIo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting,intersectionRatio:k})=>{
+ if(RM())return;
+ if(!isIntersecting){v.pause();v.currentTime=0}
+ else if(k>=.5&&v.paused)v.play().catch(()=>{})}),{threshold:[0,.5]});
 /* site menu tabs */
 const pick=(el,i)=>{el.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));el.querySelectorAll('.shots img').forEach((m,j)=>m.classList.toggle('now',j===i));el.at=i};
 document.addEventListener('click',e=>{const b=e.target.closest('.tabs button');if(!b)return;const el=b.closest('.menu');el.held=true;pick(el,[...b.parentNode.children].indexOf(b))});
@@ -1945,6 +1953,7 @@ const drawCase=k=>{
  <section class="band rule other"><h2 class="up"><span>other projects</span></h2><div class="cards c-c">${nx.map(card).join('')}</div></section>`;
  const caros=p.blocks.filter(b=>b.t==='caro');
  $('case').querySelectorAll('.caro').forEach((el,i)=>carousel(el,caros[i].slides));
+ freshIo.disconnect();$('case').querySelectorAll('.fresh').forEach(v=>freshIo.observe(v));
  const list=$('case').querySelector('.cards-soft');
  countCase=list&&counter(list,$('case').querySelector('.reel'));if(countCase)countCase();
 };
