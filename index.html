@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maryna Khanina — portfolio</title>
-<meta name="description" content="Портфоліо Maryna Khanina, UX/UI &amp; Creative Designer: досвід, навички та вибрані проєкти.">
+<meta name="description" content="Створюю сайти й застосунки, якими зручно користуватися, і візуал, який запам’ятовують. UX/UI та креативний дизайнер з понад 2 роками досвіду: від ідеї до готового продукту.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icon-apple.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marynakhanina.site/">
 <meta property="og:title" content="Maryna Khanina — portfolio">
-<meta property="og:description" content="Портфоліо Maryna Khanina, UX/UI &amp; Creative Designer: досвід, навички та вибрані проєкти.">
+<meta property="og:description" content="Створюю сайти й застосунки, якими зручно користуватися, і візуал, який запам’ятовують. UX/UI та креативний дизайнер з понад 2 роками досвіду: від ідеї до готового продукту.">
 <meta property="og:image" content="https://marynakhanina.site/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="2400">
@@ -38,6 +38,12 @@ p{margin:0}
 .rule::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line);transform-origin:0 50%}
 nav{view-transition-name:nav;display:flex;justify-content:space-between;align-items:center;height:60px;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5;background:#141414e6;backdrop-filter:blur(8px)}
 nav a.on{color:var(--acc)}
+nav .r{display:flex;align-items:center;gap:24px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:5px;background:var(--card)}
+.lang[hidden]{display:none}
+.lang button{border:0;border-radius:3px;padding:5px 9px;background:none;color:var(--mut);font:700 13px/1.2 Arimo,Arial,sans-serif;cursor:pointer;transition:background-color .25s,color .25s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--acc);color:#141414}
 main[hidden]{display:none}
 
 /* home */
@@ -430,7 +436,7 @@ img.wait{visibility:hidden!important}
 </head>
 <body>
 <div class="wrap">
-<nav class="band"><a href="#" id="n-home">maryna khanina</a><a href="#projects" id="n-proj">projects</a></nav>
+<nav class="band"><a href="#" id="n-home">maryna khanina</a><span class="r"><a href="#projects" id="n-proj">projects</a><span class="lang" id="lang" role="group" aria-label="мова / language"><button type="button" data-l="uk" aria-label="українська">ua</button><button type="button" data-l="en" aria-label="English">en</button></span></span></nav>
 
 <main id="home">
  <section class="band hero"><h1 class="up"><span>maryna</span> <span>khanina</span></h1><p class="tag">UX/UI &amp; Creative Designer</p></section>
@@ -474,7 +480,7 @@ img.wait{visibility:hidden!important}
 
 <main id="projects" hidden>
  <section class="band"><h1 class="title up"><span>selected work</span></h1></section>
- <div class="band filters" id="filters" role="group" aria-label="Фільтр проєктів"></div>
+ <div class="band filters" id="filters" role="group" aria-label="project filter"></div>
  <section class="band grid"><div class="cards c-2" id="proj-cards"></div></section>
 </main>
 
@@ -2253,6 +2259,7 @@ const route=y=>{
  $('n-home').classList.toggle('on',view==='home');
  $('n-proj').classList.toggle('on',view==='projects');
  document.title=view==='case'?P[h].title+' — Maryna Khanina':'Maryna Khanina — portfolio';
+ $('lang').hidden=view!=='home';document.documentElement.lang=view==='home'?lang:'en';
  scrollTo({top:y||0,behavior:'instant'});
  /* coming back: what was already seen stays in place instead of replaying */
  if(y!==undefined)$(view).querySelectorAll('.rv,.up').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)settle(el)});
@@ -2321,8 +2328,7 @@ const typeText=(el,full,speed,cb)=>{let i=0;const [a,z]=el.children;a.classList.
 const metaIo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;metaIo.unobserve(e.target);
  if(RM())return;const ps=[...e.target.querySelectorAll('[data-t]')];
  const next=j=>{if(j<ps.length)typeText(ps[j],ps[j].dataset.t,32,()=>next(j+1))};next(0)}),{threshold:.5});
-const first=document.querySelector('.sub .first'), full=first.textContent;
-let typing=0;
+const first=document.querySelector('.sub .first');let full=first.textContent,typing=0;
 const type=()=>{const id=++typing;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){first.classList.add('done');return}
  let i=0;first.textContent=full;first.style.minHeight=first.offsetHeight+'px';first.textContent='';first.classList.remove('done');first.classList.add('typing');
@@ -2331,6 +2337,107 @@ const type=()=>{const id=++typing;
 };
 const typeIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){typeIo.unobserve(first);type()}}),{threshold:.6});
 typeIo.observe(first);
+/* the home page in English: each Ukrainian text has a pair here; the cases are in English already.
+   ?lang=en opens the page in English straight away, so that link can be sent to recruiters */
+const EN={
+"Веб-дизайнер з понад 2 роками досвіду,": "Web designer with over 2 years of experience,",
+"спеціалізуюся на створенні сайтів та інтерфейсів з акцентом на зручність користувача.": "specializing in websites and interfaces that are easy and pleasant to use.",
+"про мене": "about me",
+"маю практику у проектуванні user flow, адаптивних веб-рішень і промо-лендингів, що допомагають брендам збільшувати охоплення й утримувати аудиторію. у графічному дизайні розробляю банери, пости, рекламні креативи та візуали для соціальних мереж і digital-кампаній, орієнтуючись на підвищення залучення та впізнаваності компанії.": "hands-on experience with user flows, responsive websites and promo landing pages that help brands grow their reach and keep their audience. in graphic design: banners, posts, ad creatives and visuals for social media and digital campaigns, made to raise engagement and brand recognition.",
+"додатково володію навичками ретуші та фотообробки, створюю анімовану графіку для промо-матеріалів, роликів і відео.": "also skilled in retouching and photo editing, with motion graphics for promo materials, reels and videos.",
+"досвід": "experience",
+"роки досвіду": "years of experience",
+"мова": "language",
+"рідна": "native",
+"українська": "ukrainian",
+"англійська": "english",
+"грудень 2024 – теперішній час": "december 2024 – present",
+"web дизайнер": "web designer",
+"розробка дизайна вебсайту компанії (devpulse.com), включаючи створення ui/ux прототипів та адаптивних макетів.": "designing the company website (devpulse.com), including ui/ux prototypes and responsive layouts.",
+"дизайн контенту для linkedin та інших соціальних мереж.": "designing content for linkedin and other social media.",
+"ретуш та обробка зображень для вебресурсів та промо-матеріалів.": "retouching and editing images for web and promo materials.",
+"монтаж відео-роликів на різні соціальні платформи.": "editing videos for different social platforms.",
+"розробка та друк матеріалів на заходи компанії.": "designing and printing materials for company events.",
+"листопад 2026 – теперішній час": "november 2026 – present",
+"ux/ui дизайнер": "ux/ui designer",
+"дизайн застосунку winzip system utilities.": "designing the winzip system utilities app.",
+"дизайн winzip suite, зокрема мобільної версії.": "designing winzip suite, including the mobile version.",
+"розробка ux/ui логіки.": "developing the ux/ui logic.",
+"липень 2022 – вересень 2024": "july 2022 – september 2024",
+"графічний дизайнер": "graphic designer",
+"noir atelier | kick (онлайн-магазин)": "noir atelier | kick (online store)",
+"розробка та ведення соціальних мереж (instagram, facebook).": "building and running social media (instagram, facebook).",
+"дизайн банерів, постів, сторіз та анімаційного контенту.": "designing banners, posts, stories and animated content.",
+"адаптація візуального контенту під фірмовий стиль бренду.": "adapting visual content to the brand style.",
+"додаткова активність": "additional activity",
+"вересень 2023 – теперішній час": "september 2023 – present",
+"(фріланс)": "(freelance)",
+"співпрацювала з malwarebytes, hootnotes – розробка веб-сторінок, стікер-паків.": "worked with malwarebytes and hootnotes on web pages and sticker packs.",
+"дизайн контенту для вебсайтів та рекламних кампаній.": "designing content for websites and ad campaigns.",
+"ілюстрування книг, журналів, та контенту для соціальних медіа.": "illustrating books, magazines and social media content.",
+"розробка логотипів, фірмового стилю, презентацій та інших бренд-матеріалів для клієнтів.": "creating logos, brand identities, presentations and other brand materials for clients.",
+"волонтер-графічний дизайнер": "volunteer graphic designer",
+"міжнародна організація \"червоний хрест\"": "red cross, international organization",
+"створення графічного освітнього контенту для кампаній та заходів організації.": "creating educational graphics for the organization’s campaigns and events.",
+"сертифікація": "certification",
+"official autodesk 3ds max та maya - 3d‑моделювання": "official autodesk 3ds max and maya - 3d‑modeling",
+"грудень 2021 – березень 2025": "december 2021 – march 2025",
+"бакалавр з графічного дизайну": "bachelor’s degree in graphic design",
+"it академія, одеса": "it academy, odesa",
+"вересень 2020 – травень 2024": "september 2020 – may 2024",
+"бакалавр з перекладу": "bachelor’s degree in translation",
+"харківський національний університет імені в.н. каразіна": "v.n. karazin kharkiv national university",
+"Проєктую зручні інтерфейси під потреби користувача: від user flow до макетів.": "I design clear interfaces around user needs, from user flows to final layouts.",
+"Проєктую сайти й лендинги з продуманою структурою та адаптивними макетами.": "I design websites and landing pages with a clear structure and responsive layouts.",
+"Працюю з AI-інструментами для тексту, коду, зображень, відео та звуку.": "I work with AI tools for text, code, images, video and sound.",
+"Високий рівень володіння: макети, прототипи, компоненти, UI kits і бібліотеки.": "Advanced level: layouts, prototypes, components, UI kits and libraries.",
+"Високий рівень володіння.": "Advanced level.",
+"Проєктую інтерфейси мобільних застосунків із простою навігацією та зрозумілими сценаріями.": "I design mobile app interfaces with simple navigation and clear user flows.",
+"Створюю дизайн-системи, UI kits і бібліотеки компонентів для цілісного продукту.": "I build design systems, UI kits and component libraries that keep a product consistent.",
+"Створюю макети сайтів, інтерактивні та HTML-прототипи, опрацьовую user flow.": "I create website layouts, interactive and HTML prototypes, and work out user flows.",
+"Друковані та цифрові медіа": "Print & Digital Media",
+"Розробляю POS-матеріали, а також графіку для соцмереж, digital-кампаній і вебресурсів.": "I design POS materials and graphics for social media, digital campaigns and websites.",
+"Ретуш і фотообробка": "Retouching & Photo Editing",
+"Обробляю RAW-файли, роблю кольорокорекцію та ретуш портретів, продуктів і архітектури.": "I process RAW files, correct color and retouch portraits, products and architecture.",
+"Відеомонтаж": "Video Editing",
+"Монтую ролики: нарізка, кольорокорекція, ефекти та звуковий дизайн.": "I edit videos: cutting, color correction, effects and sound design.",
+"Комунікація": "Communication",
+"Пояснюю дизайн-рішення простою мовою й аргументую їх.": "I explain design decisions in plain words and give reasons for them.",
+"Показую замовнику кілька напрямів, щоб було з чого обирати.": "I show clients several directions, so they have a real choice.",
+"Командна робота": "Teamwork",
+"Працюю разом із засновниками та іншими дизайнерами.": "I work side by side with founders and other designers.",
+"У devpulse веду дизайн разом із засновниками, у hootnotes працювала другим дизайнером у команді.": "At devpulse I lead design together with the founders; at hootnotes I was the second designer on the team.",
+"Робота з фідбеком": "Working with Feedback",
+"Спокійно сприймаю правки й допрацьовую дизайн.": "I take feedback calmly and keep improving the design.",
+"Редизайн winzip уточнювала в кілька етапів, спираючись на відгуки клієнта.": "I refined the winzip redesign in several rounds, based on the client’s feedback.",
+"Критичне мислення": "Critical Thinking",
+"Аналізую задачу з різних боків, перш ніж шукати рішення.": "I look at a task from different angles before searching for a solution.",
+"Ставлю запитання, перевіряю припущення й обираю те, що можу обґрунтувати, а не просто те, що гарно виглядає.": "I ask questions, test assumptions and choose what I can justify, not just what looks good.",
+"Орієнтація на користувача": "User Focus",
+"Ставлю потреби користувача в основу кожного рішення.": "I put user needs at the heart of every decision.",
+"Визначаю сегменти аудиторії, продумую user flow і спрощую шлях до потрібної дії.": "I define audience segments, plan the user flow and shorten the path to the right action.",
+"Розуміння бізнесу": "Business Understanding",
+"Враховую цілі бізнесу та маркетингу, а не лише естетику.": "I consider business and marketing goals, not only aesthetics.",
+"Проєктую сторінки так, щоб вони викликали довіру й приводили до звернень.": "I design pages that build trust and bring in inquiries.",
+"Адаптивність": "Adaptability",
+"Легко підлаштовуюсь під нові вимоги та обмеження проєкту.": "I adapt easily to new requirements and project limits.",
+"Якщо задача змінюється посеред роботи, перебудовую дизайн і зберігаю головне.": "If the task changes halfway, I rebuild the design and keep what matters most.",
+"Організованість": "Organization",
+"Тримаю порядок у роботі та фокус на результаті.": "I keep my work in order and stay focused on the result.",
+"Збираю компоненти й сторінки в систему, щоб нові розділи з’являлися швидко та в одному стилі.": "I bring components and pages into a system, so new sections appear quickly and in one style."
+};
+const texts=[];{const w=document.createTreeWalker($('home'),4);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(EN[k])texts.push([n,n.data,n.data.replace(k,()=>EN[k])])}}
+let lang='uk';
+const setLang=(l,save)=>{lang=l;typing++;first.classList.remove('typing');first.style.minHeight='';
+ for(const [n,uk,en] of texts)if(n.parentNode!==first)n.data=l==='en'?en:uk;
+ const [,uk,en]=texts[0];full=l==='en'?en:uk;first.textContent=full;if(save)first.classList.add('done');
+ for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===l);
+ document.documentElement.lang=$('home').hidden?'en':l;countSoft();
+ if(save)try{localStorage.setItem('lang',l)}catch(e){}
+};
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l,true)});
+{let l=new URLSearchParams(location.search).get('lang');if(!l)try{l=localStorage.getItem('lang')}catch(e){}
+setLang(l==='en'?'en':'uk')}
 route();observe();
 }
 </script>
