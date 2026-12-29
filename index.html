@@ -492,7 +492,8 @@ const again=m=>{
  setTimeout(()=>{if(m.isConnected)m.src=u+'?r='+(n+1)},500*2**n);
 };
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')again(e.target)},true);
-document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.remove('wait')},true);
+document.addEventListener('load',e=>{const m=e.target;if(m.tagName!=='IMG')return;m.classList.remove('wait');
+ const w=m.closest('.wall');if(w&&!w.dataset.on){w.dataset.on=1;w.querySelectorAll('img').forEach(i=>i.loading='eager')}},true); /* the first post of a moving row fetches the rest, so none slides in empty */
 document.querySelectorAll('img').forEach(m=>{if(m.complete&&m.getAttribute('src')&&!m.naturalWidth)again(m)});
 {
 const P={
