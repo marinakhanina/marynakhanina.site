@@ -1320,7 +1320,7 @@ const P={
 "img": "kick-phones"
 }
 ],
-"visit": null,
+"visit": "https://www.instagram.com/kick.ua/",
 "thumb": "kick"
 },
 "hootnotes": {
@@ -2149,7 +2149,7 @@ const carousel=(el,slides)=>{
 const drawCase=k=>{
  const p=P[k], cv=src(p.cover)||thumb(k);
  const i=ORDER.indexOf(k);const [next,...nx]=[1,2,3,4].map(d=>ORDER[(i+d)%ORDER.length]);
- $('case').innerHTML=`<section class="band ph"><p class="crumb"><a href="#projects">projects</a><span>•</span><span>${esc(p.crumb)}</span></p><div class="h"><h1 class="up"><span>${esc(p.title)}</span></h1>${p.visit?`<a class="visit" href="${p.visit}" target="_blank" rel="noopener">visit website${ARR}</a>`:''}</div></section>
+ $('case').innerHTML=`<section class="band ph"><p class="crumb"><a href="#projects">projects</a><span>•</span><span>${esc(p.crumb)}</span></p><div class="h"><h1 class="up"><span>${esc(p.title)}</span></h1>${p.visit?`<a class="visit" href="${p.visit}" target="_blank" rel="noopener">${/instagram\.com/.test(p.visit)?'view instagram':'visit website'}${ARR}</a>`:''}</div></section>
  <section class="band cover"><div>${cv?`<img src="${cv}" alt="${esc(p.title)}">`:''}</div></section>
  <section class="band ovw rv"><p class="sm">project overview</p><p class="big">${esc(p.overview)}</p></section>
  <section class="band rule meta" id="meta">${p.meta.map(([a,b])=>`<div><p class="sm">${esc(a)}</p><p data-t="${esc(b)}">${RM()?esc(b):''}</p></div>`).join('')}</section>
